@@ -59,7 +59,8 @@ kauden päättymisvuotta: `9cup.shtml?vuosi=2027` on syksyn 2026 9-cup. Sivulla 
 
 ## GitHub ja viikoittainen päivitys
 
-Repo: https://github.com/mikakalho/PP_Pool (yksityinen). `.github/workflows/update.yml` ajaa päivityksen
+Repo: https://github.com/mikakalho/PP_Pool (julkinen). **Pysyvä linkki kavereille: https://mikakalho.github.io/PP_Pool/**
+(GitHub Pages; `noindex`, ei näy hakukoneissa). `update.yml` julkaisee sivun joka ajolla, `pages.yml` kun `index.html` muuttuu omassa pushissa. `.github/workflows/update.yml` ajaa päivityksen
 maanantaisin (ja käsin: Actions → Päivitä tilastot → Run workflow): keräys, laskenta, esirenderöinti ja laitetesti.
 Jos tuloksia tuli lisää, se commitoi datan ja `index.html`:n repoon ja julkaisee jaettavan tiedoston
 Releases-sivulle (`pooltilastot-VVVV-KK-PP.html`). Jos testi epäonnistuu, mitään ei tallenneta ja GitHub
