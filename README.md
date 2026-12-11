@@ -1,6 +1,6 @@
 # PPP-porukan pooltilastot
 
-Yksi HTML-sivu (`index.html`) Pirkanmaan Pool-liigan tilastoista: Mika Kalho, Marko Lunden sekä joukkueet PPP 2, PP Pool Looneys ja PP Pahat (ent. PP Pahatar). Mukana runkosarja ja liigacup (+ losers cup). Data haetaan sivustolta pirkanmaanpool.fi.
+Yksi HTML-sivu (`index.html`) Pirkanmaan Pool-liigan tilastoista: Mika Kalho, Marko Lunden sekä joukkueet PPP 2, PP Pool Looneys ja PP Pahat (ent. PP Pahatar). Mukana runkosarja sekä liigacup ja 9-cup losers cupeineen. Data haetaan sivustolta pirkanmaanpool.fi.
 
 Julkaistu sivu: https://claude.ai/artifact/X7nty7D5qs7iNh52efSZ9L
 
@@ -56,3 +56,13 @@ vastaanottaja näkee, mikä versio on uusin.
 
 Cupit: liigacup (tammikuu) ja 9-cup (syksy) sekä kummankin losers cup. Sivuston osoitteissa vuosi tarkoittaa
 kauden päättymisvuotta: `9cup.shtml?vuosi=2027` on syksyn 2026 9-cup. Sivulla näytetään pelivuosi.
+
+## GitHub ja viikoittainen päivitys
+
+Repo: https://github.com/mikakalho/PP_Pool (yksityinen). `.github/workflows/update.yml` ajaa päivityksen
+maanantaisin (ja käsin: Actions → Päivitä tilastot → Run workflow): keräys, laskenta, esirenderöinti ja laitetesti.
+Jos tuloksia tuli lisää, se commitoi datan ja `index.html`:n repoon ja julkaisee jaettavan tiedoston
+Releases-sivulle (`pooltilastot-VVVV-KK-PP.html`). Jos testi epäonnistuu, mitään ei tallenneta ja GitHub
+lähettää sähköpostin; testikuvat löytyvät ajon Artifacts-kohdasta.
+
+Ennen omaa paikallista päivitystä: `git pull`, koska Action on voinut tallentaa uutta dataa.
