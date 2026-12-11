@@ -101,6 +101,9 @@ const cases = [
     if (keys.length > 1) {
       const k = keys[keys.length - 1];
       await page.click(`#picker .pk[data-k="${k}"]`);
+      if (eng !== 'webkit' && !(await page.evaluate(k => document.activeElement && document.activeElement.dataset.k === k, k)))
+        problems.push('valitsin: fokus katoaa');
+      if (/%2C/i.test(page.url())) problems.push('valitsin: linkissä %2C pilkun sijaan');
       const left = await page.evaluate(k => ({ dots: document.querySelectorAll('.dots i').length,
         want: D.config.default.filter(x => x !== k).reduce((a, x) => a + D.players[x].games_n, 0) }), k);
       if (left.dots !== left.want) problems.push(`valitsin: palloja ${left.dots}, odotettiin ${left.want}`);

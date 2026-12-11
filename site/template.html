@@ -83,12 +83,20 @@ svg text{font:600 14px Barlow,sans-serif;fill:var(--mute);paint-order:stroke;str
 .legend i.ln.dash{border-top-style:dashed}
 .legend i.ring{background:transparent;border:1.5px solid var(--lo)}
 .picker{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
-.pk{font:600 15px Barlow,sans-serif;color:var(--mute);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
-.pk[aria-pressed=true]{color:var(--ink);background:var(--panel);border-color:#5b9a83}
-.pk[aria-pressed=false] .dot{opacity:.35}
-.pk.link{border-style:dashed;font-weight:500}
+.pkh{font-size:14px;color:var(--mute);margin:0 0 6px}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.pickrow .picker{margin:0}
+.pk{font:600 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:1px solid #5b9a83;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.pk[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.pk[aria-pressed=true]::before{content:"✓ ";font-weight:700}
+.pk[aria-pressed=false]{color:var(--mute)}
+.pk[aria-pressed=false] .dot{opacity:.45}
+.pk[aria-disabled=true]{cursor:default}
+.pk.link{border-style:dashed;font-weight:500;color:var(--mute);min-width:15.5em}
+.pk.link.ok{border-style:solid;color:var(--ink)}
+.shareurl{margin:0 0 14px;max-width:40em}
 .pk:focus-visible{outline:3px solid var(--k);outline-offset:2px}
-.nojs .picker{display:none}
+.nojs .pickrow,.nojs .pkh{display:none}
 .quips{list-style:none;margin:0 0 14px;padding:10px 12px;background:#0f3d2e;border-radius:8px;font-size:14px;color:var(--mute);display:grid;gap:4px}
 .quips b{color:var(--ink);font-weight:600}
 tr.trk td{background:var(--pc)}
@@ -170,10 +178,13 @@ footer p{max-width:90ch}
 <div class="head">
 <div>
 <p class="eyebrow">Pirkanmaan Pool-liiga</p>
-<div class="picker" id="picker" role="group" aria-label="Näytettävät pelaajat"></div>
+<p class="pkh" id="pkh">Näytä pelaajat:</p>
+<div class="pickrow"><div class="picker" id="picker" role="group" aria-labelledby="pkh"></div><button type="button" class="pk link" id="share">Kopioi linkki tähän näkymään</button></div>
+<input id="shareurl" class="shareurl" readonly hidden aria-label="Linkki tähän näkymään">
+<p id="pkst" class="sr-only" role="status"></p>
 <h1 id="h1">PPP-porukan pooltilastot</h1>
 <p class="lede" id="lede">Pirkanmaan Pool-liigan runkosarjapelit ja joukkueet PPP 2, PP Pool Looneys ja PP Pahat.</p>
-<p class="small">Ottelu on kahden joukkueen kohtaaminen, jossa pelataan neljä peliä. Peli on kahden pelaajan kaksinpeli, joka ratkeaa neljään tai viiteen voitettuun erään.</p>
+<p class="small">Ottelu on kahden joukkueen kohtaaminen, jossa pelataan neljä peliä. Peli on kaksinpeli, joka ratkeaa neljään tai viiteen voitettuun erään.</p>
 </div>
 <div class="figs" id="figs"></div>
 </div>
@@ -185,7 +196,7 @@ footer p{max-width:90ch}
 <section class="band" id="paalut" aria-labelledby="msh"><div class="wrap">
 <p class="eyebrow">Merkkipaalut</p>
 <h2 id="msh">Seuraavat merkkipaalut</h2>
-<p class="mute">Luvut sisältävät maratontaulukon (<span class="mdate"></span>) ja sen jälkeen pelatut pelit. Järjestys sen mukaan, kuinka pieni osa välistä on jäljellä: valmistumassa oleva ensin. Perinteen mukaan paalun täyttäjä tarjoaa.</p>
+<p class="mute">Luvut sisältävät maratontaulukon (<span class="mdate"></span>) ja sen jälkeen pelatut pelit. Järjestys: lähimpänä valmistumista oleva paalu ensin. Perinteen mukaan merkkipaalun saavuttaja tarjoaa.</p>
 <div class="ms" id="ms"></div>
 <button type="button" class="more" id="msmore" aria-controls="ms" aria-expanded="false"></button>
 </div></section>
@@ -204,7 +215,7 @@ footer p{max-width:90ch}
 <p class="mute" id="vlede"></p>
 <div class="tabs" id="vt" role="group" aria-label="Valitse pelaaja"></div>
 <div class="search">
-<div><label for="q">Hae vastustaja</label><input id="q" type="search" list="ql" placeholder="esim. Tykkyläinen" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="search"><datalist id="ql"></datalist><p class="small" style="margin-top:8px">Etu- tai sukunimen alku riittää, eikä ääkkösillä ole väliä. Haku koskee valittua pelaajaa.</p></div>
+<div><label for="q">Hae vastustaja</label><input id="q" type="search" list="ql" placeholder="esim. Virtanen" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="search"><datalist id="ql"></datalist><p class="small" style="margin-top:8px">Etu- tai sukunimen alku riittää, eikä ääkkösillä ole väliä. Haku koskee valittua pelaajaa.</p></div>
 <div id="h2h" class="card h2h"></div>
 </div>
 <p id="h2hs" class="sr-only" role="status"></p>
@@ -215,7 +226,7 @@ footer p{max-width:90ch}
 <section class="band" id="hermot" aria-labelledby="hh"><div class="wrap">
 <p class="eyebrow">Hermot</p>
 <h2 id="hh">Hermot ratkaisuerässä</h2>
-<p class="mute">Ratkaisuerä tarkoittaa yhden erän eroa lopputuloksessa (4–3 tai 5–4). Mestaruussarjassa ja 1. divisioonassa pelataan viiteen voitettuun erään, 2. ja 3. divisioonassa neljään (1990-luvun puolivälissä alasarjoissa kolmeen). Pidempi peli palkitsee tasaisuutta, ja ylemmissä sarjoissa vastustajat ovat kovempia.</p>
+<p class="mute">Ratkaisuerä tarkoittaa yhden erän eroa lopputuloksessa (4–3, 5–4 tai 1990-luvulla 3–2). Mestaruussarjassa ja 1. divisioonassa pelataan viiteen voitettuun erään, 2. ja 3. divisioonassa neljään (1990-luvun puolivälissä alasarjoissa kolmeen). Pidempi peli palkitsee tasaisuutta, ja ylemmissä sarjoissa vastustajat ovat kovempia.</p>
 <div class="two" id="nerves"></div>
 </div></section>
 
@@ -244,7 +255,7 @@ footer p{max-width:90ch}
 <footer class="band"><div class="wrap">
 <p id="foot"></p>
 <p>Lähteet: pirkanmaanpool.fi: maratontaulukko (päivitetty <span class="mdate"></span>), pelaajien ja joukkueiden kausisivut sekä tulosarkisto. Tilastot ovat runkosarjasta, kuten maratontaulukossakin; liigacup, 9-cup ja niiden losers cupit ovat omassa osiossaan. Loppupelit eivät ole mukana. Syksyn 2018 9-cupista arkistossa on vain loppusijoitukset ja pelaajien omat pelit.</p>
-<p>Pelaajien pelit ovat sivuston arkistossa kaudesta 1995–96 alkaen, joukkueiden ottelut kaudesta 2003–04, joten PPP 2:n joukkuetilastot alkavat siitä. PP Pahat pelasi kaudet 2024–26 nimellä PP Pahatar. Luovutetut pelit lasketaan maratontaulukon tapaan voittoihin ja tappioihin, mutta tulosjakaumissa niitä ei ole. Maratonsijoitusten ”nyt”-arvio olettaa, että muiden pelaajien luvut ovat ennallaan. Tilastot ovat tarkkoja; selitykset (”pöytä kallistui”, ”liitu loppui”) ovat pelaajien omia.</p>
+<p>Pelaajien pelit ovat sivuston arkistossa kaudesta 1995–96 alkaen, joukkueiden ottelut kaudesta 2003–04, joten PPP 2:n joukkuetilastot alkavat siitä. PP Pahat pelasi kaudet 2024–26 nimellä PP Pahatar. Luovutetut pelit lasketaan maratontaulukon tapaan voittoihin ja tappioihin, mutta tulosjakaumissa niitä ei ole. Tilastot ovat tarkkoja; selitykset (”pöytä kallistui”, ”liitu loppui”) ovat pelaajien omia.</p>
 <p>Omat tilastot sivulle? Kysy Mikalta.</p>
 </div></footer>
 
@@ -264,6 +275,8 @@ const rng=(a,b)=>a===b?fd(a):`${fd(a)}–${fd(b)}`;
 const yrs=(a,b)=>a.slice(0,4)===b.slice(0,4)?a.slice(0,4):`${a.slice(0,4)}–${b.slice(0,4)}`;
 const lab=s=>s.replace('-20','–').replace('-19','–');
 const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const ill=n=>fi(n)+(n%1000===0?':een':n%100===0?':aan':':een'); // 200:aan, 150:een, 1 000:een
+const ONE={'voittoa':'yhden voiton','pelattua peliä':'yhden pelin','voitettua erää':'yhden erän','kautta liigassa':'yhden kauden'};
 const andJoin=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ja '+a[a.length-1];
 const MD=fd(D.marathonDate);
 document.querySelectorAll('.mdate').forEach(e=>e.textContent=MD);
@@ -288,28 +301,40 @@ const S=()=>SEL.map(k=>BY[k]);
 const quips=p=>{
  const out=[];
  const best=p.best[0],worst=p.worst[0];
- if(best&&best.w===best.n)out.push(`<b>Lempivastustaja:</b> ${esc(nm(best.name))}, saldo ${best.w}–0. Hän saattaa muistaa asian toisin.`);
- else if(best)out.push(`<b>Lempivastustaja:</b> ${esc(nm(best.name))}, ${best.w}–${best.n-best.w}.`);
- if(worst&&worst.w<worst.n/2)out.push(`<b>Nemesis:</b> ${esc(nm(worst.name))}, ${worst.w}–${worst.n-worst.w}. Tästä ei puhuta pelipäivinä.`);
- let gap=null;for(let i=1;i<p.seasons.length;i++){const a=+p.seasons[i-1].season.slice(0,4),b=+p.seasons[i].season.slice(0,4);if(b-a>=4&&(!gap||b-a>gap.n))gap={n:b-a-1,from:a+1,to:b}}
- if(gap)out.push(`<b>Paluu:</b> ${gap.n} kauden tauko (${gap.from}–${String(gap.to).slice(2)}), ja kädet muistivat silti, mihin liitua laitetaan.`);
- const top=p.scores[0];if(top){const [a,b]=top[0].split('-').map(Number);out.push(`<b>Lempitulos:</b> ${a}–${b}, ${top[1]} kertaa.${a<b?' Tappiotkin kasvattavat pelimäärää.':''}`)}
+ if(best)out.push(`<b>Lempivastustaja:</b> ${esc(nm(best.name))}, ${best.w}–${best.n-best.w}.${best.w===best.n&&best.n>=4?' Kiitos peleistä!':''}`);
+ if(worst&&worst.n>=4&&worst.n-worst.w>=3)out.push(`<b>Nemesis:</b> ${esc(nm(worst.name))}, ${worst.w}–${worst.n-worst.w}. Tästä ei puhuta pelipäivinä.`);
+ let gap=null;for(let i=1;i<p.seasons.length;i++){const a=+p.seasons[i-1].season.slice(0,4),b=+p.seasons[i].season.slice(0,4),n=b-a-1;if(n>=3&&(!gap||n>gap.n))gap={n,from:a+1,to:b,back:p.seasons[i]}}
+ if(gap){const g=gap.back.games,w=g.reduce((x,y)=>x+y,0);
+  out.push(`<b>Paluu:</b> ${gap.n} kauden tauon jälkeen ${w>=g.length/2?'takaisin, ja kädet muistivat heti, mihin liitua laitetaan.':'takaisin pöydän ääressä.'}`)}
+ const top=p.scores.find(([sc])=>{const [a,b]=sc.split('-').map(Number);return a>b});
+ if(top&&top[1]>=3){const [a,b]=top[0].split('-').map(Number);out.push(`<b>Lempitulos:</b> ${a}–${b}, ${top[1]} kertaa.`)}
  if(p.win_streak.current>=5)out.push(`<b>Vire:</b> ${p.win_streak.current} voittoa putkeen. Pöytää ei kannata nyt siirtää.`);
  return out;
 };
 
-// ---------- Pelaajavalitsin
-const renderPicker=()=>{
- $('picker').innerHTML=ALL.map(p=>`<button type="button" class="pk" data-k="${p.key}" aria-pressed="${SEL.includes(p.key)}">${dot(p)}${esc(nm(p.name))}</button>`).join('')+`<button type="button" class="pk link" id="copy">Kopioi linkki tähän näkymään</button>`;
-};
+// ---------- Pelaajavalitsin ja jakaminen
+// Napit rakennetaan kerran; valinnan muuttuessa päivitetään vain tila, jottei näppäimistön fokus katoa.
+$('picker').innerHTML=ALL.map(p=>`<button type="button" class="pk" data-k="${p.key}" aria-pressed="false">${dot(p)}${esc(nm(p.name))}</button>`).join('');
+const syncPicker=()=>$('picker').querySelectorAll('.pk').forEach(b=>{const on=SEL.includes(b.dataset.k),only=on&&SEL.length===1;
+ b.setAttribute('aria-pressed',on);if(only){b.setAttribute('aria-disabled','true');b.title='Vähintään yksi pelaaja pitää olla valittuna'}else{b.removeAttribute('aria-disabled');b.removeAttribute('title')}});
+const viewUrl=()=>{const u=location.href.split(/[?#]/)[0],def=D.config.default.join(',');return SEL.join(',')===def?u:`${u}?p=${SEL.join(',')}`};
 $('picker').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.id==='copy'){const u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent='Linkki kopioitu'},()=>{b.textContent=u});setTimeout(()=>b.textContent='Kopioi linkki tähän näkymään',2500);return}
+ const b=e.target.closest('.pk');if(!b)return;
  const k=b.dataset.k,on=SEL.includes(k);
- if(on&&SEL.length===1)return; // vähintään yksi pelaaja
+ if(on&&SEL.length===1){$('pkst').textContent='Vähintään yksi pelaaja pitää olla valittuna.';return}
  SEL=on?SEL.filter(x=>x!==k):ALL.map(p=>p.key).filter(x=>x===k||SEL.includes(x));
- try{const u=new URL(location.href);const def=D.config.default.join(',');if(SEL.join(',')===def)u.searchParams.delete('p');else u.searchParams.set('p',SEL.join(','));history.replaceState(null,'',u)}catch(e){}
+ try{history.replaceState(null,'',viewUrl())}catch(e){}
+ $('pkst').textContent='Näytetään: '+andJoin(S().map(p=>nm(p.name)))+'.';
  renderAll();
+});
+const touch=matchMedia('(pointer: coarse)').matches&&!!navigator.share;
+$('share').textContent=touch?'Jaa tämä näkymä':'Kopioi linkki tähän näkymään';
+$('share').addEventListener('click',()=>{
+ const u=viewUrl(),b=$('share'),box=$('shareurl');
+ const done=t=>{$('pkst').textContent=t;b.textContent=t;b.classList.add('ok');setTimeout(()=>{b.textContent=touch?'Jaa tämä näkymä':'Kopioi linkki tähän näkymään';b.classList.remove('ok')},2500)};
+ const manual=()=>{box.hidden=false;box.value=u;box.focus();box.select();$('pkst').textContent='Kopioi linkki kentästä.'};
+ if(touch){navigator.share({title:document.title,url:u}).catch(()=>{});return}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(()=>done('Linkki kopioitu'),manual);else manual();
 });
 
 // ---------- Otsikko, tunnusluvut ja urakäyrä
@@ -327,9 +352,9 @@ const renderHero=()=>{
  const near=mine.filter(m=>m!==pm&&m.left<=5&&m.label!=='kautta liigassa').sort((a,b)=>a.left-b.left).slice(0,2);
  const tot=sel.reduce((a,p)=>[a[0]+p.games_n,a[1]+p.wins],[0,0]);
  $('lede').textContent=`Pirkanmaan Pool-liigan runkosarjapelit ${fd(D.asOf)} asti. `+
-  (sel.length>1?`${andJoin(sel.map(p=>nm(p.name)))} ovat pelanneet yhteensä ${fi(tot[0])} peliä ja voittaneet niistä ${fi(tot[1])}.`:`${nm(sel[0].name)} on pelannut ${fi(tot[0])} peliä ja voittanut niistä ${fi(tot[1])}.`)+
-  (near.length?' '+near.map(m=>`${last(BY[m.key])} tarvitsee vielä ${fi(m.left)} ${PART[m.label]} ${fi(m.next)}:aan.`).join(' '):'');
- const tiles=sel.slice(0,3).map(p=>[fi(p.wins),`${dot(p)}${esc(last(p))}: voitot · ${p.games_n} peliä`]);
+  (sel.length>1?`${andJoin(sel.map(p=>nm(p.name)))} ovat pelanneet yhteensä ${fi(tot[0])} peliä ja voittaneet niistä ${fi(tot[1])}.`:(tot[0]===1?`${nm(sel[0].name)} on pelannut yhden pelin${tot[1]?' ja voittanut sen':''}.`:`${nm(sel[0].name)} on pelannut ${fi(tot[0])} peliä ja ${tot[1]?`voittanut niistä ${fi(tot[1])}`:'odottaa vielä ensimmäistä voittoaan'}.`))+
+  (near.length?' '+near.map(m=>`${last(BY[m.key])} tarvitsee ${m.left===1?'enää '+ONE[m.label]:'vielä '+fi(m.left)+' '+PART[m.label]} ${ill(m.next)}.`).join(' '):'');
+ const tiles=sel.slice(0,3).map(p=>[fi(p.wins),`${dot(p)}${esc(last(p))}: voitot (${p.games_n} ${pl(p.games_n,'peli','peliä')})`]);
  if(sel.length===1){const p=sel[0];tiles.push([pc(p.wins,p.games_n),'voittoprosentti uralla'],[fi(p.seasons_n),'kautta liigassa'])}
  tiles.push([sel.map(p=>p.win_streak.n).join(' / '),`${pl(sel.length,'pisin voittoputki','pisimmät voittoputket')}${sel.length>1?', '+sel.map(last).join(' / '):''}`]);
  $('figs').innerHTML=tiles.slice(0,4).map(([n,t])=>`<div class="fg"><span class="num">${n}</span><span>${t}</span></div>`).join('');
@@ -408,7 +433,7 @@ const oppRow=o=>`<tr><td>${esc(nm(o.name))}</td><td class="n">${o.n}</td><td cla
 const oppTable=(t,list,note)=>`<div class="card"><h3>${t}</h3>${list.length?`<div class="scroll"><table><thead><tr><th>Vastustaja</th><th class="n">Pelit</th><th class="n"><abbr title="voitot–häviöt">V–H</abbr></th><th class="n">Erät</th></tr></thead><tbody>${list.map(oppRow).join('')}</tbody></table></div>`:'<p class="mute">Ei vielä tarpeeksi pelejä.</p>'}${note?`<p class="small" style="margin:10px 0 0">${note}</p>`:''}</div>`;
 const renderOppAll=()=>{
  const sel=S();if(cur>=sel.length)cur=0;
- $('vlede').textContent=andJoin(sel.map(p=>`${last(p)} ${p.opponents_n}`)).replace(/^(\S+) (\d+)/,'$1 on kohdannut $2')+` eri ${pl(sel.length,'vastustajaa','vastustajaa')}. Harva on tullut vastaan yli kolmesti, koska joukkueet ja sarjatasot vaihtuvat.`;
+ $('vlede').textContent=(sel.length===1&&sel[0].opponents_n===1?`${last(sel[0])} on kohdannut yhden vastustajan.`:andJoin(sel.map(p=>`${last(p)} ${p.opponents_n}`)).replace(/^(\S+) (\d+)/,'$1 on kohdannut $2')+' eri vastustajaa.')+' Harva on tullut vastaan yli kolmesti, koska joukkueet ja sarjatasot vaihtuvat.';
  $('vt').innerHTML=sel.map((x,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}">${dot(x)}${esc(nm(x.name))}</button>`).join('');
  $('vt').hidden=sel.length<2;
  // Keskinäiset pelit valittujen välillä
@@ -430,7 +455,7 @@ const runSearch=()=>{
  if(!q){const o=p.most[0];$('h2h').innerHTML=o?`<p class="mute" style="margin:0">Kirjoita nimi, niin näet kaikki pelit, jotka ${esc(firstN(p))} on pelannut kyseistä pelaajaa vastaan. Esimerkiksi ${esc(nm(o.name))}: ${o.w}–${o.n-o.w}.</p>`:'';status('');return}
  const exact=p.log.filter(g=>fold(g[1])===q||fold(nm(g[1]))===q);
  const gs=exact.length?exact:p.log.filter(g=>matches(g[1],q));
- if(!gs.length){$('h2h').innerHTML=`<p style="margin:0">Ei pelejä hakusanalla ”${esc(raw)}”. ${esc(firstN(p))} ei ole pelannut runkosarjassa tämännimistä vastaan, tai nimi on kirjoitettu eri tavalla. Kokeile pelkkää sukunimen alkua${S().length>1?' tai valitse toinen pelaaja yltä':''}.</p>`;status('Ei osumia.');return}
+ if(!gs.length){$('h2h').innerHTML=`<p style="margin:0">Ei pelejä hakusanalla ”${esc(raw)}”. ${esc(firstN(p))} ei ole pelannut runkosarjassa ketään tämännimistä vastaan, tai nimi on kirjoitettu eri tavalla. Kokeile pelkkää sukunimen alkua${S().length>1?' tai valitse toinen pelaaja yltä':''}.</p>`;status('Ei osumia.');return}
  const names=[...new Set(gs.map(g=>g[1]))];
  if(names.length>1){
   const rec=n=>{const x=gs.filter(g=>g[1]===n);return [x.length,x.filter(g=>g[2]>g[3]).length]};
@@ -438,7 +463,7 @@ const runSearch=()=>{
   status(`${names.length} vastustajaa vastaa hakua.`);return}
  const w=gs.filter(g=>g[2]>g[3]).length,ef=gs.reduce((a,g)=>a+g[2],0),ea=gs.reduce((a,g)=>a+g[3],0);
  $('h2h').innerHTML=`<h3>${esc(nm(p.name))} vs ${esc(nm(names[0]))}</h3>
- <span class="num">${w}–${gs.length-w}</span> <span class="mute">voitot–tappiot, erät ${ef}–${ea}</span>
+ <span class="num">${w}–${gs.length-w}</span> <span class="mute">voitot–häviöt, erät ${ef}–${ea}</span>
  <div class="gl">${gs.map(g=>`<span class="${g[2]>g[3]?'w':''}">${fd(g[0])} ${g[2]}–${g[3]}${g[7]?' luov.':''}</span>`).join('')}</div>`;
  status(`${nm(p.name)} vs ${nm(names[0])}: ${w} ${pl(w,'voitto','voittoa')}, ${gs.length-w} ${pl(gs.length-w,'tappio','tappiota')}.`);
 };
@@ -450,23 +475,24 @@ $('q').addEventListener('search',runSearch);
 // ---------- Hermot
 const renderNerves=()=>{
  const sel=S();
- $('hh').textContent='Ratkaisuerissä '+andJoin(sel.map(p=>`${last(p)} ${pc(p.decider.w,p.decider.n)}`));
+ {const dd=sel.filter(p=>p.decider.n);$('hh').textContent=dd.length?'Ratkaisuerissä '+andJoin(dd.map(p=>`${last(p)} ${pc(p.decider.w,p.decider.n)}`)):'Hermot ratkaisuerässä'}
  $('nerves').innerHTML=sel.map(p=>{
   const sc=p.scores.slice().sort((a,b)=>{const [x1,y1]=a[0].split('-').map(Number),[x2,y2]=b[0].split('-').map(Number);return (y1>x1)-(y2>x2)||(x2-y2)-(x1-y1)||y1-y2});
   const mx=Math.max(1,...sc.map(s=>s[1]));
   const bars=sc.filter(s=>s[1]>=5).map(([s,n])=>{const [a,b]=s.split('-').map(Number);return `<div class="br" role="img" aria-label="${a}–${b}, ${a>b?'voitto':'tappio'}: ${n} ${pl(n,'peli','peliä')}"><span aria-hidden="true">${s.replace('-','–')}</span><span class="b${a>b?'':' lo'}" style="width:${100*n/mx}%"></span><span class="n" aria-hidden="true">${n}</span></div>`}).join('');
-  const r5=p.races['5'],r4=p.races['4'],dw=p.decider.n?p.decider.w/p.decider.n:0;
+  const r5=p.races['5'],r4=p.races['4'],r3=p.races['3']||{n:0},dw=p.decider.n?p.decider.w/p.decider.n:0;
   const mood=p.decider.n<8?'':dw>=.6?'Jäiset hermot.':dw>=.5?'Hermot pitävät.':dw>=.4?'Ratkaisuerä ei ole lempipaikka, mutta kyllä se siitä.':'Ratkaisuerässä pöytä tuntuu yllättävän pitkältä.';
   return `<div class="card" style="--c:${p.color}"><h3>${dot(p)}${esc(nm(p.name))}</h3>
   <div class="kv"><div><span class="num">${p.decider.w}/${p.decider.n}</span><span>ratkaisuerän voitot${mood?'. '+mood:''}</span></div>
-  <div><span class="num">${p.sweeps}</span><span>${pl(p.sweeps,'voitto','voittoa')} nollapelillä, itse nollattu ${p.swept} ${pl(p.swept,'kerran','kertaa')}</span></div>
+  <div><span class="num">${p.sweeps}</span><span>${pl(p.sweeps,'voitto','voittoa')} nollapelillä, itse nollattu ${p.swept===1?'kerran':p.swept+' kertaa'}</span></div>
   <div><span class="num">${pc(p.home.w,p.home.n)}</span><span>kotona (${p.home.w}/${p.home.n})</span></div>
   <div><span class="num">${pc(p.away.w,p.away.n)}</span><span>vieraissa (${p.away.w}/${p.away.n})</span></div>
   ${r5.n?`<div><span class="num">${pc(r5.w,r5.n)}</span><span>viiteen voittoon, mestaruussarja ja 1. divisioona (${r5.w}/${r5.n}), ratkaisuerät ${r5.dec.w}/${r5.dec.n}</span></div>`:''}
-  ${r4.n?`<div><span class="num">${pc(r4.w,r4.n)}</span><span>neljään voittoon, 2. ja 3. divisioona (${r4.w}/${r4.n}), ratkaisuerät ${r4.dec.w}/${r4.dec.n}</span></div>`:''}</div>
-  <details class="auto"><summary>Tulosjakauma <small>· tulokset, joita on vähintään 5</small></summary>
-  <p class="small" style="margin-bottom:6px">Täysi palkki on voitto, ääriviiva tappio.${p.walkovers?` ${p.walkovers} ${pl(p.walkovers,'luovutettu peli ei ole','luovutettua peliä eivät ole')} mukana.`:''}</p>
-  <div class="bars">${bars}</div></details></div>`}).join('');
+  ${r4.n?`<div><span class="num">${pc(r4.w,r4.n)}</span><span>neljään voittoon, 2. ja 3. divisioona (${r4.w}/${r4.n}), ratkaisuerät ${r4.dec.w}/${r4.dec.n}</span></div>`:''}
+  ${r3.n?`<div><span class="num">${pc(r3.w,r3.n)}</span><span>kolmeen voittoon, 2. divisioona 1995–97 (${r3.w}/${r3.n}), ratkaisuerät ${r3.dec.w}/${r3.dec.n}</span></div>`:''}</div>
+  ${bars?`<details class="auto"><summary>Tulosjakauma <small>· tulokset, joita on vähintään 5</small></summary>
+  <p class="small" style="margin-bottom:6px">Täysi palkki on voitto, ääriviiva tappio.${p.walkovers?` ${p.walkovers} ${pl(p.walkovers,'luovutettu peli ei ole','luovutettua peliä ei ole')} mukana.`:''}</p>
+  <div class="bars">${bars}</div></details>`:''}</div>`}).join('');
 };
 
 // ---------- Joukkueet
@@ -477,22 +503,24 @@ const seasonRows=t=>{const mx=Math.max(1,...t.seasons.map(s=>s.p));let out='',pr
   const live=s.season===D.currentSeason,cut=!live&&s.p<s.sched;
   out+=`<div class="tr"><span>${lab(s.season)}</span><small class="dv">${esc(s.division.replace(' divisioona',' div.'))}${s.name!==t.name?' · '+esc(s.name):''}</small>
  <div class="stack3" role="img" style="width:${100*s.p/mx}%" aria-label="${s.w} ${pl(s.w,'voitto','voittoa')}, ${s.d} ${pl(s.d,'tasapeli','tasapeliä')}, ${s.l} ${pl(s.l,'tappio','tappiota')}"><i style="width:${s.p?100*s.w/s.p:0}%;background:var(--w)"></i><i style="width:${s.p?100*s.d/s.p:0}%;background:var(--d)"></i><i style="width:${s.p?100*s.l/s.p:0}%;background:var(--tl)"></i></div>
- <span class="r">${s.w}-${s.d}-${s.l}${live?' *':cut?' †':''}</span></div>`;prev=s}
+ <span class="r">${s.w}–${s.d}–${s.l}${live?' *':cut?' †':''}</span></div>`;prev=s}
  return out};
 const legend=t=>{const live=t.seasons.some(s=>s.season===D.currentSeason),cut=t.seasons.some(s=>s.season!==D.currentSeason&&s.p<s.sched);
- return `<div class="legend"><span><i style="background:var(--w)"></i>voitto</span><span><i style="background:var(--d)"></i>tasapeli</span><span><i style="background:var(--tl);outline:1px solid var(--lo)"></i>tappio</span><span>V-T-H = voitot, tasapelit, tappiot</span>${live?'<span>* kausi käynnissä</span>':''}${cut?'<span>† kausi keskeytyi (koronarajoitukset)</span>':''}</div>`};
+ return `<div class="legend"><span><i style="background:var(--w)"></i>voitto</span><span><i style="background:var(--d)"></i>tasapeli</span><span><i style="background:var(--tl);outline:1px solid var(--lo)"></i>tappio</span><span>V–T–H = voitot, tasapelit, häviöt</span>${live?'<span>* kausi käynnissä</span>':''}${cut?'<span>† kausi keskeytyi (koronarajoitukset)</span>':''}</div>`};
 const plTable=t=>`<div class="scroll"><table><thead><tr><th>Pelaaja</th><th class="n">Kaudet</th><th class="n">Pelit</th><th class="n">Voitot</th><th class="n">%</th></tr></thead><tbody>${t.players.map(p=>`<tr${rowStyle(p.name)}><td>${esc(nm(p.name))}</td><td class="n">${p.seasons}</td><td class="n">${p.n}</td><td class="n">${p.w}</td><td class="n">${pc(p.w,p.n)}</td></tr>`).join('')}</tbody></table></div>`;
 const bigTxt=b=>b?`${b.score.replace('-','–')}${b.frames&&b.frames!=='None-None'?` (${b.frames.replace('-','–')})`:''}`:'–';
 const facts=t=>`<ul class="facts">
-<li><b>${t.w}-${t.d}-${t.l}</b> <span class="mute">ottelut yhteensä (V-T-H), pelit ${fi(t.gw)}–${fi(t.gl)}</span></li>
+<li><b>${t.w}–${t.d}–${t.l}</b> <span class="mute">ottelut yhteensä (V–T–H), pelit ${fi(t.gw)}–${fi(t.gl)}</span></li>
 ${t.unbeaten.n?`<li><b>${t.unbeaten.n}</b> <span class="mute">${pl(t.unbeaten.n,'ottelu','ottelua')} putkeen ilman tappiota, ${rng(t.unbeaten.from,t.unbeaten.to)}</span></li>`:''}
 ${t.win_streak.n?`<li><b>${t.win_streak.n}</b> <span class="mute">${pl(t.win_streak.n,'voitto','voittoa')} putkeen, ${rng(t.win_streak.from,t.win_streak.to)}</span></li>`:''}
 ${t.biggest?`<li><b>${bigTxt(t.biggest)}</b> <span class="mute">suurin voitto (erät suluissa), ${fd(t.biggest.date)} vs ${esc(t.biggest.opp)}</span></li>`:''}
 ${t.opponents.length?`<li><b>${t.opponents[0][1]}</b> <span class="mute">ottelua vs ${esc(t.opponents[0][0])}, yleisin vastustaja</span></li>`:''}</ul>`;
-const duoTxt=t=>t.duos.map(d=>{const a=BY[d.a],b=BY[d.b];return `${esc(last(a))} ja ${esc(last(b))} ovat pelanneet samassa ottelussa ${d.n} ${pl(d.n,'kerran','kertaa')}: joukkue voitti ${d.w}${d.d?`, pelasi tasan ${d.d}`:''}. Kaksikon yhteinen saldo näissä otteluissa on ${d.gw}/${d.gn} peliä.`}).join(' ');
+const duoTxt=t=>t.duos.map(d=>{const a=BY[d.a],b=BY[d.b],l=d.n-d.w-d.d;const res=d.n===1?(d.w?'joukkue voitti':d.d?'ottelu päättyi tasan':'joukkue hävisi'):d.w===0&&d.d===0?(d.n===2?'joukkue hävisi molemmat':'joukkue hävisi kaikki'):`joukkue voitti ${d.w}${d.d?`, pelasi tasan ${d.d}`:''}${l?` ja hävisi ${l}`:''}`;return `${esc(last(a))} ja ${esc(last(b))} ovat pelanneet samassa ottelussa ${d.n===1?'kerran':d.n+' kertaa'}: ${res}. Näissä otteluissa kaksikko voitti yhteensä ${d.gw} ${d.gw===1?"pelin":"peliä"} ${d.gn}:stä.`}).join(' ');
 const gapNote=t=>{const out=[];for(let i=1;i<t.seasons.length;i++){const a=sy(t.seasons[i-1].season)+1,b=sy(t.seasons[i].season);if(b-a<1)continue;
- const where=ALL.map(p=>{const tm=[...new Set(p.seasons.filter(s=>sy(s.season)>=a&&sy(s.season)<b).map(s=>s.team))];return tm.length&&p.teams.includes(t.name)?`${last(p)} ${tm.join(', ')}`:''}).filter(Boolean);
- out.push(`Kausina ${a}–${String(b).slice(2)} ${esc(t.name)} ei pelannut sarjassa${where.length?` (silloin ${esc(where.join(', '))})`:''}.`)}return out.join(' ')};
+ const byT={};ALL.filter(p=>p.teams.includes(t.name)).forEach(p=>[...new Set(p.seasons.filter(s=>sy(s.season)>=a&&sy(s.season)<b).map(s=>s.team))].forEach(tm=>(byT[tm]=byT[tm]||[]).push(last(p))));
+ const where=Object.entries(byT).map(([tm,ps])=>`${andJoin(ps)} pelasi${ps.length>1?'vat':''} joukkueessa ${tm}`);
+ const sea=[];for(let y=a;y<b;y++)sea.push(`${y}–${String(y+1).slice(2)}`);
+ out.push(`${sea.length>1?'Kausina':'Kaudella'} ${andJoin(sea)} ${esc(t.name)} ei pelannut sarjassa${where.length?` (silloin ${esc(where.join('; '))})`:''}.`)}return out.join(' ')};
 const roster=(t,title)=>t.roster.length?`<details class="auto"><summary>${title} <small>· ${t.roster.length} pelaajaa</small></summary><div class="scroll"><table><thead><tr><th>Pelaaja</th><th class="n"><abbr title="pelit">O</abbr></th><th class="n"><abbr title="voitot">V</abbr></th><th class="n"><abbr title="häviöt">H</abbr></th><th class="n">Erät</th></tr></thead><tbody>${t.roster.map(r=>`<tr${rowStyle(r.player)}><td>${esc(nm(r.player))}</td><td class="n">${r.o}</td><td class="n">${r.v}</td><td class="n">${r.h}</td><td class="n">${r.ef}–${r.ea}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:6px">O = pelatut pelit, V = voitot, H = häviöt.</p></details>`:'';
 const nxt=t=>t.next.length?`<p class="small" style="margin-top:10px">Seuraavaksi: ${t.next.map(n=>`${fd(n[0])} ${n[2]?'kotona':'vieraissa'} vs ${esc(n[1])}`).join(' · ')}</p>`:'';
 const renderTeams=()=>{
@@ -506,10 +534,10 @@ const renderTeams=()=>{
  <p class="small" style="margin-top:12px">${duoTxt(pp)} ${inRoster(pp)?'':`Kauden ${lab(ls2.season)} kokoonpanossa (${esc(ls2.division)}) ei pelaa kukaan seurattavista.`}</p></div>`;
  const lo=T.looneys,ph=T.pahat,lu=lo.unbeaten.current;
  $('others').innerHTML=`<div class="card"><h3>PP Pool Looneys${lo.seasons.length===1?', ensimmäinen kausi':''}</h3>
- <div class="kv"><div><span class="num">${lo.w}-${lo.d}-${lo.l}</span><span>${lo.seasons.length===1?'ottelut '+lab(lo.seasons[0].season):'ottelut yhteensä'} (V-T-H)</span></div><div><span class="num">${lo.gw}–${lo.gl}</span><span>pelit</span></div><div><span class="num">${lu||'–'}</span><span>${lu?pl(lu,'ottelu','ottelua')+' ilman tappiota nyt':'ei tappiotonta putkea nyt'}</span></div></div>
+ <div class="kv"><div><span class="num">${lo.w}–${lo.d}–${lo.l}</span><span>${lo.seasons.length===1?'ottelut '+lab(lo.seasons[0].season):'ottelut yhteensä'} (V–T–H)</span></div><div><span class="num">${lo.gw}–${lo.gl}</span><span>pelit</span></div><div><span class="num">${lu||'–'}</span><span>${lu?pl(lu,'ottelu','ottelua')+' ilman tappiota nyt':'ei tappiotonta putkea nyt'}</span></div></div>
  ${nxt(lo)}${roster(lo,`Kokoonpano ${lab(lo.seasons[lo.seasons.length-1].season)}`)}<p class="small" style="margin-top:10px">${lo.duos.length?duoTxt(lo)+' ':''}${lo.former_pahat&&lo.former_pahat.length?`Joukkueessa pelaavat myös entiset Pahattaret ${esc(andJoin(lo.former_pahat.map(nm)))}.`:''}</p></div>
  <div class="card"><h3>PP Pahat (ent. PP Pahatar)</h3>
- <div class="kv"><div><span class="num">${ph.w}-${ph.d}-${ph.l}</span><span>ottelut ${ph.seasons[0].season.slice(0,4)}–, V-T-H</span></div><div><span class="num">${ph.gw}–${ph.gl}</span><span>pelit</span></div>${ph.biggest?`<div><span class="num">${bigTxt(ph.biggest)}</span><span>suurin voitto (erät suluissa), ${fd(ph.biggest.date)} vs ${esc(ph.biggest.opp)}</span></div>`:''}</div>
+ <div class="kv"><div><span class="num">${ph.w}–${ph.d}–${ph.l}</span><span>ottelut ${ph.seasons[0].season.slice(0,4)}– (V–T–H)</span></div><div><span class="num">${ph.gw}–${ph.gl}</span><span>pelit</span></div>${ph.biggest?`<div><span class="num">${bigTxt(ph.biggest)}</span><span>suurin voitto (erät suluissa), ${fd(ph.biggest.date)} vs ${esc(ph.biggest.opp)}</span></div>`:''}</div>
  ${seasonRows(ph)}${legend(ph)}${nxt(ph)}${roster(ph,`Kokoonpano ${lab(ph.seasons[ph.seasons.length-1].season)}`)}${ph.duos.length?`<p class="small" style="margin-top:10px">${duoTxt(ph)}</p>`:''}</div>`;
 };
 
@@ -521,18 +549,18 @@ const renderCups=()=>{
  const pp2=C.teams.ppp2,parts=[];
  if(pp2.best)parts.push(`liigacupissa ${cr(pp2.best.rank,pp2.best.tied)}`);
  if(pp2.best9)parts.push(`9-cupissa ${cr(pp2.best9.rank,pp2.best9.tied)}`);
- if(pp2.best9l&&pp2.best9l.rank<=3)parts.push(`9-cupin losers cupissa ${pp2.best9l.rank}. (${pp2.best9l.years.join(', ')})`);
+ if(pp2.best9l&&pp2.best9l.rank<=3)parts.push(`9-cupin losers cupissa ${pp2.best9l.rank}.`);
  if(parts.length)$('ch').textContent=`PPP 2 parhaimmillaan ${andJoin(parts)}`;
- const titleTxt=(ts,lst,name)=>{if(!ts.length)return '';const n=ts[0][1],top=ts.filter(t=>t[1]===n).map(t=>t[0]);return ` ${name} on voittanut useimmin ${andJoin(top)} (${n} ${pl(n,'kerran','kertaa')}${top.length===2?' kumpikin':top.length>2?' kukin':''}), viimeksi ${lst.winner.join(', ')} ${lst.year}.`};
- $('clede').textContent=`Joukkueiden cupeja on kaksi: 8-pallon liigacup pelataan tammikuussa (arkistossa vuodesta ${C.since}) ja 9-cup syksyllä (vuodesta ${C.nine.since}). Kummassakin ensimmäisen ottelunsa hävinneet jatkavat losers cupissa. Koronan takia 9-cup syksyllä 2020 ja liigacup tammikuussa 2021 jäivät pelaamatta. Jos ottelu ratkeaa kesken, loput pelit keskeytetään (K); keskeytettyjä pelejä ei lasketa voitoiksi eikä tappioiksi.`+titleTxt(C.titles,C.last,'Liigacupin')+titleTxt(C.nine.titles,C.nine.last,'9-cupin');
+ const titleTxt=(ts,lst,name)=>{if(!ts.length)return '';const n=ts[0][1],top=ts.filter(t=>t[1]===n).map(t=>t[0]);const again=lst.winner.length===1&&top.length===1&&lst.winner[0]===top[0];return ` ${name} on voittanut useimmin ${andJoin(top)} (${n} ${pl(n,'kerran','kertaa')}${top.length===2?' kumpikin':top.length>2?' kukin':''})${again?`, myös viimeksi ${lst.year}`:`, viimeksi ${lst.winner.join(', ')} ${lst.year}`}.`};
+ $('clede').textContent=`Joukkueiden cupeja on kaksi: 8-pallon liigacup pelataan tammikuussa (arkistossa vuodesta ${C.since}) ja 9-cup syksyllä (vuodesta ${C.nine.since}). Kummassakin alkukierroksilla pudonneet jatkavat losers cupissa. Koronan takia 9-cup syksyllä 2020 ja liigacup tammikuussa 2021 jäivät pelaamatta. Jos ottelu ratkeaa kesken, loput pelit keskeytetään (K); keskeytettyjä pelejä ei lasketa voitoiksi eikä tappioiksi.`+titleTxt(C.titles,C.last,'Liigacupin')+titleTxt(C.nine.titles,C.nine.last,'9-cupin');
  const pblock=p=>{const c=C.players[p.key];if(!c)return '';const b8=c.by.liigacup,b9=c.by['9cup'];return `<h3 style="margin-top:6px">${dot(p)}${esc(nm(p.name))}</h3>
  ${c.log.length?`<div class="kv"><div><span class="num">${b8.w}–${b8.n-b8.w}</span><span>liigacupin pelit (V–H)</span></div><div><span class="num">${b9.w}–${b9.n-b9.w}</span><span>9-cupin pelit (V–H)</span></div><div><span class="num">${c.ef}–${c.ea}</span><span>erät, keskeytetyt mukana</span></div><div><span class="num">${c.years}</span><span>${pl(c.years,'cup','cupia')}${c.unfinished?`, ${c.unfinished} ${pl(c.unfinished,'keskeytetty peli','keskeytettyä peliä')}`:''}</span></div></div>
- <details class="auto"><summary>Cup-pelit <small>· ${c.log.length}</small></summary>${c.log.map(g=>`<div class="cg"><span>${g[0].slice(0,4)}</span><span>${esc(nm(g[4]))}<small>${kn(g[1])} · ${esc(g[2])} vs ${esc(g[3])}</small></span><span class="r ${g[7]?'l':g[5]>g[6]?'w':'l'}">${g[5]}–${g[6]}${g[7]?' K':''}<span class="sr-only">${g[7]?'keskeytetty':g[5]>g[6]?'voitto':'tappio'}</span></span></div>`).join('')}<p class="small" style="margin-top:6px">Vuosi on pelivuosi. Kirkas tulos = voitto, himmeä = tappio, K = keskeytetty ottelun jo ratkettua.</p></details>`:'<p class="mute">Ei cup-pelejä arkistossa. Vielä.</p>'}`};
- const trow=r=>`<div class="cg"><span>${r.year}</span><span>${kn(r.kind)}${r.name!=='PPP 2'&&r.name!=='PP Pool Looneys'?' · '+esc(r.name):''}<small>${r.matches.length?r.matches.map(m=>{const won=m[2]>m[3];return `<span class="chip${won?' w':''}">${m[5]?'W.O.':esc(m[1])} ${m[2]}–${m[3]}${m[4]?' K':''}<span class="sr-only">${won?', voitto':', tappio'}</span></span>`}).join(''):'ottelut eivät ole arkistossa'}</small></span><span class="r w">${r.done===false?'kesken':cr(r.rank,r.tied)}<small>/ ${r.entrants}</small></span></div>`;
+ <details class="auto"><summary>Cup-pelit <small>· ${c.log.length}</small></summary>${c.log.map(g=>`<div class="cg"><span>${g[0].slice(0,4)}</span><span>${esc(nm(g[4]))}<small>${kn(g[1])} · ${esc(g[2])} vs ${esc(g[3])}</small></span><span class="r ${g[7]?'l':g[5]>g[6]?'w':'l'}">${g[5]}–${g[6]}${g[7]?' K':''}<span class="sr-only">${g[7]?'keskeytetty':g[5]>g[6]?'voitto':'tappio'}</span></span></div>`).join('')}<p class="small" style="margin-top:6px">Vuosi on pelivuosi. Vaalea tulos = voitto, himmeä = tappio, K = keskeytetty ottelun jo ratkettua.</p></details>`:'<p class="mute">Ei cup-pelejä arkistossa. Vielä.</p>'}`};
+ const trow=r=>`<div class="cg"><span>${r.year}</span><span>${kn(r.kind)}${r.name!=='PPP 2'&&r.name!=='PP Pool Looneys'?' · '+esc(r.name):''}<small>${r.matches.length?r.matches.map(m=>{const won=!!m[6];return `<span class="chip${won?' w':''}">${m[5]?'W.O.':esc(m[1])} ${m[2]}–${m[3]}${m[4]?' K':''}<span class="sr-only">${won?', voitto':', tappio'}</span></span>`}).join(''):'ottelut eivät ole arkistossa'}</small></span><span class="r w">${r.done===false?'kesken':cr(r.rank,r.tied)}<small>/ ${r.entrants}</small></span></div>`;
  const bestKv=t=>[['best','liigacup'],['bestl','liigacupin losers cup'],['best9','9-cup'],['best9l','9-cupin losers cup']].filter(([k])=>t[k]).map(([k,l])=>`<div><span class="num">${cr(t[k].rank,t[k].tied)}</span><span>paras sija, ${l} (${t[k].years.join(', ')})</span></div>`).join('');
  const tcard=(key,title)=>{const t=C.teams[key];return `<h3 style="margin-top:22px">${title}</h3>${t.rows.length?`<div class="kv">${bestKv(t)}</div><details class="auto"><summary>Osallistumiset <small>· ${t.rows.length}</small></summary>${t.rows.map(trow).join('')}</details>`:'<p class="mute">Ei vielä cup-otteluita.</p>'}`};
  $('cup').innerHTML=`<div class="card"><h3>Pelaajat</h3><p class="small">Kaikki cupit yhteensä, myös muiden joukkueiden nimissä pelatut.</p>${S().map(pblock).join('')}</div>
- <div class="card"><h3>Joukkueet</h3><p class="small">Sijoitus / joukkueita; vuosi on pelivuosi. Samalla kierroksella pudonneet jakavat sijan. Vaalea ottelu = voitettu, W.O. = luovutus, K = keskeytetty ottelun jo ratkettua.</p>${tcard('ppp2','PPP 2')}${tcard('pahat','PP Pahat (ent. PP Pahatar)')}${tcard('looneys','PP Pool Looneys')}</div>`;
+ <div class="card"><h3>Joukkueet</h3><p class="small">Sijoitus / joukkueita; vuosi on pelivuosi. Samalla kierroksella pudonneet jakavat sijan. Vaalea ottelu = voitettu (tasapelissä ratkaisevat erät), W.O. = luovutus, K = keskeytetty ottelun jo ratkettua.</p>${tcard('ppp2','PPP 2')}${tcard('pahat','PP Pahat (ent. PP Pahatar)')}${tcard('looneys','PP Pool Looneys')}</div>`;
 };
 
 // ---------- Maratontaulukko
@@ -542,21 +570,21 @@ const renderMarathon=()=>{
  const up=sel.map(p=>[p,p.ranks.v[0]-p.ranks.v[1]]).sort((a,b)=>b[1]-a[1])[0];
  $('mh').textContent=up&&up[1]>0?`Maratontaulukossa ${last(up[0])} nousee arviolta sijalle ${up[0].ranks.v[1]}`:`Maratontaulukossa ${last(sel[0])} on sijalla ${sel[0].ranks.v[0]}`;
  $('mlede').textContent=`Maratontaulukossa on ${fi(lg.players)} pelaajaa ja ${fi(lg.games)} peliä vuodesta 1990. Vähintään 200 voittoa on ${lg.v200} pelaajalla. Taulukko järjestetään voittojen mukaan.`;
- const rk=p=>`<li><b>${dot(p)}${esc(nm(p.name))}</b><br><span class="mute">Sija voitoissa ${p.ranks.v[0]} → noin ${p.ranks.v[1]} · pelimäärässä ${p.ranks.o[0]} → ${p.ranks.o[1]} · voitetuissa erissä ${p.ranks.ef[0]} → ${p.ranks.ef[1]}</span><br><span class="small">Maratontaulukon jälkeen ${p.since_marathon.w}/${p.since_marathon.n} voittoa.</span></li>`;
+ const rk=p=>`<li><b>${dot(p)}${esc(nm(p.name))}</b><br><span class="mute">Sija voitoissa ${p.ranks.v[0]} → noin ${p.ranks.v[1]} · pelimäärässä ${p.ranks.o[0]} → ${p.ranks.o[1]} · voitetuissa erissä ${p.ranks.ef[0]} → ${p.ranks.ef[1]}</span><br><span class="small">Taulukon päivityksen jälkeen ${p.since_marathon.w} ${pl(p.since_marathon.w,'voitto','voittoa')} ${p.since_marathon.n} pelistä.</span></li>`;
  const mine=sel.slice().sort((a,b)=>a.marathon.rank-b.marathon.rank);
  $('mar').innerHTML=`<div class="card"><h3>Kärki ${MD}</h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Pelaaja</th><th class="n"><abbr title="kaudet">K</abbr></th><th class="n"><abbr title="pelit">O</abbr></th><th class="n"><abbr title="voitot">V</abbr></th><th class="n">V %</th></tr></thead><tbody id="mtb">
  ${D.top.map((r,i)=>`<tr${i>=TOPN&&!marOpen?' hidden':''}><td class="n">${r.r}</td><td>${esc(nm(r.name))}<br><span class="small">${esc(r.team)}</span></td><td class="n">${r.k}</td><td class="n">${r.o}</td><td class="n">${r.v}</td><td class="n">${pc(r.v,r.o)}</td></tr>`).join('')}
  ${mine.map(p=>`<tr${rowStyle(p.name)}><td class="n">${p.marathon.rank}</td><td>${esc(nm(p.name))}<br><span class="small">${esc(p.marathon.team)}</span></td><td class="n">${p.marathon.k}</td><td class="n">${p.marathon.o}</td><td class="n">${p.marathon.v}</td><td class="n">${pc(p.marathon.v,p.marathon.o)}</td></tr>`).join('')}
  </tbody></table></div><p class="small" style="margin-top:6px">K = kaudet, O = pelatut pelit, V = voitot.</p>${D.top.length>TOPN?`<button type="button" class="more" id="mmore" aria-controls="mtb" aria-expanded="${marOpen}">${marOpen?'Piilota':'Näytä'} sijat ${TOPN+1}–${D.top.length}</button>`:''}</div>
  <div class="card"><h3>Sijoitus ${MD} → arvio tänään</h3><ul class="facts">${sel.map(rk).join('')}</ul>
- <p class="small" style="margin-top:14px">Arvio olettaa muiden pelaajien luvut ennalleen; todellisuudessa moni muukin on pelannut ${MD} jälkeen.</p></div>`;
+ <p class="small" style="margin-top:14px">Arvio olettaa, että muiden pelaajien luvut ovat ennallaan; todellisuudessa moni muukin on pelannut ${MD} jälkeen.</p></div>`;
  const mm=$('mmore');if(mm)mm.addEventListener('click',()=>{marOpen=!marOpen;renderMarathon()});
 };
 
 // ---------- Kaikki
 const wide=matchMedia('(min-width: 761px)').matches;
 const renderAll=()=>{
- renderPicker();renderHero();renderMilestones();renderSeasons();renderOppAll();renderNerves();renderTeams();renderCups();renderMarathon();
+ syncPicker();renderHero();renderMilestones();renderSeasons();renderOppAll();renderNerves();renderTeams();renderCups();renderMarathon();
  if(wide)document.querySelectorAll('details.auto').forEach(d=>d.open=true);
 };
 renderAll();

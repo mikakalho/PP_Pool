@@ -83,15 +83,15 @@ def player_stats(name, games, mar):
     olist = [{"name": k, **v} for k, v in opp.items()]
     most = sorted(olist, key=lambda o: (-o["n"], -o["w"]))[:10]
     q = [o for o in olist if o["n"] >= 3]
-    best = sorted(q, key=lambda o: (-o["w"] / o["n"], -o["n"], -(o["ef"] - o["ea"])))[:5]
-    worst = sorted(q, key=lambda o: (o["w"] / o["n"], -o["n"], o["ef"] - o["ea"]))[:5]
+    best = sorted((o for o in q if o["w"] > o["n"] / 2), key=lambda o: (-o["w"] / o["n"], -o["n"], -(o["ef"] - o["ea"])))[:5]
+    worst = sorted((o for o in q if o["w"] < o["n"] / 2), key=lambda o: (o["w"] / o["n"], -o["n"], o["ef"] - o["ea"]))[:5]
     scores = C.Counter(f'{x["for"]}-{x["against"]}' for x in g if not x["walkover"])
     dec = [x for x in g if abs(x["for"] - x["against"]) == 1]
     home = [x for x in g if x["home"]]
     away = [x for x in g if not x["home"]]
     old = [x for x in g if x["date"] <= MARATHON_DATE]
     races = {}
-    for r in (5, 4):
+    for r in (5, 4, 3):
         rg = [x for x in g if race_to(x["division"], x["season"]) == r]
         races[r] = {"n": len(rg), "w": sum(x["win"] for x in rg), "ef": sum(x["for"] for x in rg),
                     "ea": sum(x["against"] for x in rg),
@@ -195,6 +195,20 @@ def played(kind, year):
     return year - 1 if kind.startswith("9") else year
 
 
+def advanced(m, home):
+    """Voittiko joukkue cup-ottelun: pelivoitot, tasan ollessa erät, sitten spottipallot."""
+    us, them = (m["hp"], m["ap"]) if home else (m["ap"], m["hp"])
+    if us != them:
+        return us > them
+    uf, tf = (m["hf"], m["af"]) if home else (m["af"], m["hf"])
+    if uf is not None and tf is not None and uf != tf:
+        return uf > tf
+    sp = m.get("spot")
+    if sp and None not in sp:
+        return (sp[0] > sp[1]) if home else (sp[1] > sp[0])
+    return False
+
+
 def cup_stats(cups):
     P = {}
     for name, key in PLAYERS:
@@ -210,7 +224,8 @@ def cup_stats(cups):
                            1 if x["unfinished"] else 0, x["year"]] for x in g]}
     T = {}
     for name, key in TEAMS:
-        rows = sorted(cups["teams"][name], key=lambda r: (played(r["kind"], r["year"]), r["kind"]))
+        # pelijärjestys: saman vuoden tammikuun liigacup ennen syksyn 9-cupia
+        rows = sorted(cups["teams"][name], key=lambda r: (played(r["kind"], r["year"]), r["kind"].startswith("9"), r["kind"]))
 
         def best_of(kind):
             lc = [r for r in rows if r["kind"] == kind and r.get("done", True)]
@@ -224,7 +239,8 @@ def cup_stats(cups):
                             "matches": [[m["round"], m["away"] if m["home"] == r["name"] else m["home"],
                                          m["hp"] if m["home"] == r["name"] else m["ap"],
                                          m["ap"] if m["home"] == r["name"] else m["hp"],
-                                         1 if m["unfinished"] else 0, 1 if m["wo"] else 0] for m in r["matches"]]}
+                                         1 if m["unfinished"] else 0, 1 if m["wo"] else 0,
+                                         1 if advanced(m, m["home"] == r["name"]) else 0] for m in r["matches"]]}
                            for r in rows],
                   "best": best_of("liigacup"), "best9": best_of("9cup"), "best9l": best_of("9loserscup"),
                   "bestl": best_of("loserscup"), "liigacups": len(lc)}
@@ -312,7 +328,7 @@ def main():
         m = mar[p["name"]]
         others = [x for x in marathon if x["player"] != p["name"]]
         ranks[key] = {
-            "v": [1 + sum(x["v"] > m["v"] for x in others), 1 + sum(x["v"] > p["wins"] for x in others)],
+            "v": [m["rank"], 1 + sum(x["v"] > p["wins"] for x in others)],  # lähtösija sivuston mukaan (tasapisteet)
             "o": [1 + sum(x["o"] > m["o"] for x in others), 1 + sum(x["o"] > p["games_n"] for x in others)],
             "ef": [1 + sum(x["ef"] > m["ef"] for x in others), 1 + sum(x["ef"] > p["ef"] for x in others)],
         }
