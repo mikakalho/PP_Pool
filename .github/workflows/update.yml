@@ -1,6 +1,7 @@
 # Viikoittainen päivitys: hakee uudet tulokset pirkanmaanpool.fi:stä, laskee tilastot, esirenderöi sivun,
 # testaa sen 11 laite- ja selainyhdistelmällä ja tallentaa muutokset repoon.
-# Jos tiedot muuttuivat, jaettava tiedosto julkaistaan GitHub-releasena (Releases-sivu, lataa puhelimellakin).
+# Sivu julkaistaan joka ajolla GitHub Pagesiin: https://mikakalho.github.io/PP_Pool/
+# Jos tiedot muuttuivat, jaettava tiedosto julkaistaan lisäksi GitHub-releasena.
 # Käsin: Actions -> Päivitä tilastot -> Run workflow.
 name: Päivitä tilastot
 
@@ -11,6 +12,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: update
@@ -19,6 +22,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -79,6 +85,16 @@ jobs:
           gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$tag" "$f" --title "Pooltilastot $(date +%-d.%-m.%Y)" \
             --notes "Lataa tiedosto ja lähetä eteenpäin. $(git log -1 --format=%s)"
+
+      # Pysyvä linkki: julkaistaan vain index.html GitHub Pagesiin (https://mikakalho.github.io/PP_Pool/)
+      - name: Valmistele Pages
+        run: mkdir -p _site && cp index.html _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Julkaise Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
 
       - name: Testikuvat virhetilanteessa
         if: failure()
