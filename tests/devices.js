@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 
 const file = path.resolve(__dirname, '..', 'index.html');
-const url = 'file:///' + file.replace(/\\/g, '/');
+const url = require('url').pathToFileURL(file).href; // toimii Windowsissa ja Linuxissa (GitHub Actions)
 const shots = path.join(__dirname, 'shots');
 fs.mkdirSync(shots, { recursive: true });
 

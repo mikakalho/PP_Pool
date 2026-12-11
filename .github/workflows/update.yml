@@ -1,0 +1,87 @@
+# Viikoittainen päivitys: hakee uudet tulokset pirkanmaanpool.fi:stä, laskee tilastot, esirenderöi sivun,
+# testaa sen 11 laite- ja selainyhdistelmällä ja tallentaa muutokset repoon.
+# Jos tiedot muuttuivat, jaettava tiedosto julkaistaan GitHub-releasena (Releases-sivu, lataa puhelimellakin).
+# Käsin: Actions -> Päivitä tilastot -> Run workflow.
+name: Päivitä tilastot
+
+on:
+  schedule:
+    - cron: "0 5 * * 1" # maanantaisin klo 5 UTC (7 tai 8 Suomen aikaa)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      # Päättyneiden kausien sivut eivät muutu: säilytetään ne ajojen välillä, ettei sivustoa kuormiteta turhaan
+      - name: Välimuisti (päättyneet kaudet)
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit firefox
+
+      - name: Hae data
+        run: python scripts/scrape.py
+
+      - name: Laske tilastot ja esirenderöi
+        run: npm run build
+
+      - name: Laitetesti
+        run: npm test
+
+      - name: Tallenna muutokset
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json index.html
+          if git diff --cached --quiet -- data/; then
+            echo "Ei uusia tuloksia."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --cached --stat
+            git commit -m "Päivitys $(date +%F): uudet tulokset"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Julkaise jaettava tiedosto
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          f=$(ls jaettavat/pooltilastot-*.html | sort | tail -1)
+          tag=$(basename "$f" .html)
+          gh release delete "$tag" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$tag" "$f" --title "Pooltilastot $(date +%-d.%-m.%Y)" \
+            --notes "Lataa tiedosto ja lähetä eteenpäin. $(git log -1 --format=%s)"
+
+      - name: Testikuvat virhetilanteessa
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: testikuvat
+          path: tests/shots/

@@ -21,7 +21,7 @@ const WIDTH = 420; // puhelimen levyinen piirto: kaavio skaalautuu ylöspäin, e
   page.on('pageerror', e => errors.push(e.message));
   // Sivun skripti piirtää kaiken; fontit eivät vaikuta tallennettavaan HTML:ään
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-  await page.goto('file:///' + file.replace(/\\/g, '/'), { waitUntil: 'load' });
+  await page.goto(require('url').pathToFileURL(file).href, { waitUntil: 'load' });
   await page.waitForTimeout(1600); // merkkipaalujen palkit ehtivät täyteen leveyteen
   if (errors.length) throw new Error('JS-virhe esirenderöinnissä: ' + errors.join('; '));
 
