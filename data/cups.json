@@ -564,6 +564,118 @@
     "against": 2,
     "unfinished": false
    }
+  ],
+  "Liedes Asta": [
+   {
+    "date": "2002-01-05",
+    "kind": "liigacup",
+    "year": 2002,
+    "team": "Kalevan Helmi",
+    "opp_team": "Pool Garden",
+    "opponent": "Raitia Petri",
+    "for": 3,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2023-10-07",
+    "kind": "9cup",
+    "year": 2024,
+    "team": "Backyard Girls",
+    "opp_team": "Musta Ysi",
+    "opponent": "Rakkolainen Henrik",
+    "for": 4,
+    "against": 4,
+    "unfinished": true
+   },
+   {
+    "date": "2023-10-07",
+    "kind": "9cup",
+    "year": 2024,
+    "team": "Backyard Girls",
+    "opp_team": "VBK",
+    "opponent": "Tuominen Santtu",
+    "for": 3,
+    "against": 2,
+    "unfinished": true
+   },
+   {
+    "date": "2024-10-12",
+    "kind": "9cup",
+    "year": 2025,
+    "team": "PP Pahatar",
+    "opp_team": "Mustempi Ysi",
+    "opponent": "Haakana Fredy",
+    "for": 5,
+    "against": 2,
+    "unfinished": false
+   },
+   {
+    "date": "2025-01-04",
+    "kind": "liigacup",
+    "year": 2025,
+    "team": "PP Pahatar",
+    "opp_team": "BKS Starat",
+    "opponent": "Virkki Jyri",
+    "for": 2,
+    "against": 0,
+    "unfinished": true
+   },
+   {
+    "date": "2025-01-04",
+    "kind": "loserscup",
+    "year": 2025,
+    "team": "PP Pahatar",
+    "opp_team": "Pooligans",
+    "opponent": "Putaja Mikko",
+    "for": 2,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2025-10-11",
+    "kind": "9cup",
+    "year": 2026,
+    "team": "PP Pahatar",
+    "opp_team": "BKS Starat",
+    "opponent": "Haikara Roni",
+    "for": 3,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2026-01-03",
+    "kind": "liigacup",
+    "year": 2026,
+    "team": "PP Pahatar",
+    "opp_team": "Galaxie Losers",
+    "opponent": "Räisänen Sami",
+    "for": 4,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2026-01-03",
+    "kind": "loserscup",
+    "year": 2026,
+    "team": "PP Pahatar",
+    "opp_team": "BKS Superit",
+    "opponent": "Saarinen Vesa",
+    "for": 2,
+    "against": 3,
+    "unfinished": true
+   },
+   {
+    "date": "2026-01-03",
+    "kind": "loserscup",
+    "year": 2026,
+    "team": "PP Pahatar",
+    "opp_team": "Mikkolantie Pool",
+    "opponent": "Harakkamäki Henri",
+    "for": 5,
+    "against": 2,
+    "unfinished": false
+   }
   ]
  },
  "teams": {

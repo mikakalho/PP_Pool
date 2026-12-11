@@ -36,13 +36,10 @@ RAW.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (pool-stats hobby script)"}
 REFRESH = "--refresh" in sys.argv
 
-PLAYERS = ["Kalho Mika", "Lunden Marko"]
+CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+PLAYERS = [p["name"] for p in CONFIG["players"]]
 # Seurattava joukkue -> nimet, joilla se on pelannut (vanhin ensin)
-TEAMS = {
-    "PPP 2": ["PPP 2"],
-    "PP Pool Looneys": ["PP Pool Looneys"],
-    "PP Pahat": ["PP Pahatar", "PP Pahat"],  # nimenmuutos kaudelle 2026-27
-}
+TEAMS = {t["name"]: t["aliases"] for t in CONFIG["teams"]}
 DIVISIONS = {"mestis": "Mestaruussarja", "1divari": "1. divisioona", "2divari": "2. divisioona", "3divari": "3. divisioona"}
 CURRENT = None  # kuluvan kauden alkuvuosi, asetetaan main():ssa
 INDEX_MAX = None  # hakuindeksin uusimman kauden alkuvuosi

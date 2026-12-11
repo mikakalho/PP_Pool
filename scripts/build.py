@@ -16,9 +16,10 @@ sys.stderr.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MARATHON_DATE = None  # luetaan data/meta.json:sta
-PLAYERS = [("Kalho Mika", "kalho"), ("Lunden Marko", "lunden")]
+CONFIG = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+PLAYERS = [(p["name"], p["key"]) for p in CONFIG["players"]]
 NO_OPP = "Ei vastustajaa"  # pöytäkirjan tyhjä paikka, ei oikea pelaaja
-TEAMS = [("PPP 2", "ppp2"), ("PP Pool Looneys", "looneys"), ("PP Pahat", "pahat")]
+TEAMS = [(t["name"], t["key"]) for t in CONFIG["teams"]]
 
 
 def load(name):
@@ -26,18 +27,20 @@ def load(name):
 
 
 # Voittoraja: mestaruussarja ja 1. divisioona viiteen voitettuun erään, 2. ja 3. divisioona neljään.
-def race_to(division):
-    return 5 if division.startswith(("Mestaruussarja", "1.")) else 4
+def race_to(division, season=""):
+    if division.startswith(("Mestaruussarja", "1.")):
+        return 5
+    return 3 if season and season < "1997" else 4  # 1990-luvun puolivälissä alasarjoissa kolmeen
 
 
 def check_races(players):
     """Varoittaa peleistä, joiden tulos ei vastaa sarjatason voittorajaa (luovutuksia lukuun ottamatta)."""
     bad = [(n, x["date"], x["division"], f'{x["for"]}-{x["against"]}') for n, g in players.items() for x in g
-           if not x["walkover"] and max(x["for"], x["against"]) != race_to(x["division"])]
+           if not x["walkover"] and max(x["for"], x["against"]) != race_to(x["division"], x["season"])]
     if bad:
         print(f"  VAROITUS: {len(bad)} peliä ei vastaa voittorajaa, esim. {bad[:3]}")
     else:
-        print("  tarkistus ok: kaikki pelit päättyivät sarjatason voittorajaan (5 tai 4)")
+        print("  tarkistus ok: kaikki pelit päättyivät sarjatason voittorajaan")
 
 
 def step_for(v):
@@ -89,7 +92,7 @@ def player_stats(name, games, mar):
     old = [x for x in g if x["date"] <= MARATHON_DATE]
     races = {}
     for r in (5, 4):
-        rg = [x for x in g if race_to(x["division"]) == r]
+        rg = [x for x in g if race_to(x["division"], x["season"]) == r]
         races[r] = {"n": len(rg), "w": sum(x["win"] for x in rg), "ef": sum(x["for"] for x in rg),
                     "ea": sum(x["against"] for x in rg),
                     "dec": {"n": sum(1 for x in rg if abs(x["for"] - x["against"]) == 1),
@@ -259,24 +262,41 @@ def main():
 
     T = {key: team_stats(key, teams[name]) | {"name": name} for name, key in TEAMS}
 
-    # Kalho + Lunden samassa PPP 2:n ottelussa
-    both = [m for s in teams["PPP 2"] for m in s["matches"] if m["played"]
-            and {"Kalho Mika", "Lunden Marko"} <= {g["player"] for g in m["games"]}]
-    duo_games = [g for m in both for g in m["games"] if g["player"] in ("Kalho Mika", "Lunden Marko")]
-    T["ppp2"]["duo"] = {"n": len(both), "w": sum(m["for"] > m["against"] for m in both),
-                        "d": sum(m["for"] == m["against"] for m in both),
-                        "both_won": sum(1 for m in both if all(g["for"] > g["against"] for g in m["games"]
-                                        if g["player"] in ("Kalho Mika", "Lunden Marko"))),
-                        "gw": sum(g["for"] > g["against"] for g in duo_games), "gn": len(duo_games)}
+    # Seurattavien pelaajien parit samassa ottelussa, joukkueittain
+    for tname, tkey in TEAMS:
+        duos = []
+        for i, (a, ka) in enumerate(PLAYERS):
+            for b, kb in PLAYERS[i + 1:]:
+                both = [m for s in teams[tname] for m in s["matches"] if m["played"]
+                        and {a, b} <= {g["player"] for g in m["games"]}]
+                if not both:
+                    continue
+                gs = [g for m in both for g in m["games"] if g["player"] in (a, b)]
+                duos.append({"a": ka, "b": kb, "n": len(both), "w": sum(m["for"] > m["against"] for m in both),
+                             "d": sum(m["for"] == m["against"] for m in both),
+                             "gw": sum(g["for"] > g["against"] for g in gs), "gn": len(gs)})
+        T[tkey]["duos"] = sorted(duos, key=lambda d: -d["n"])
+
+    # Keskinäiset pelit seurattavien pelaajien välillä
+    keyof = dict(PLAYERS)
+    for name, key in PLAYERS:
+        h = {}
+        for x in players[name]:
+            k = keyof.get(x["opponent"])
+            if k:
+                r = h.setdefault(k, {"n": 0, "w": 0, "ef": 0, "ea": 0, "games": []})
+                r["n"] += 1; r["w"] += x["win"]; r["ef"] += x["for"]; r["ea"] += x["against"]
+                r["games"].append([x["date"], x["for"], x["against"]])
+        P[key]["h2h"] = h
 
     # Merkkipaalut
     M = []
     for key, p in P.items():
         who = p["name"].split()[1] + " " + p["name"].split()[0]
-        M += [milestone(who, "player", "voittoa", p["wins"]),
-              milestone(who, "player", "pelattua peliä", p["games_n"]),
-              milestone(who, "player", "voitettua erää", p["ef"]),
-              milestone(who, "player", "kautta liigassa", p["seasons_n"], 5)]
+        M += [milestone(who, "player", "voittoa", p["wins"]) | {"key": key},
+              milestone(who, "player", "pelattua peliä", p["games_n"]) | {"key": key},
+              milestone(who, "player", "voitettua erää", p["ef"]) | {"key": key},
+              milestone(who, "player", "kautta liigassa", p["seasons_n"], 5) | {"key": key}]
     for key, t in T.items():
         if t["p"] >= 50:
             M += [milestone(t["name"], "team", "ottelua", t["p"]),
@@ -308,7 +328,7 @@ def main():
     T["looneys"]["former_pahat"] = [r["player"] for r in T["looneys"]["roster"] if r["player"] in T["pahat"]["all_players"]]
     for t in T.values():
         del t["all_players"]
-    out = {"asOf": as_of, "scraped": meta["scraped"], "marathonDate": MARATHON_DATE,
+    out = {"config": {"players": CONFIG["players"], "default": CONFIG["default"]}, "asOf": as_of, "scraped": meta["scraped"], "marathonDate": MARATHON_DATE,
            "currentSeason": meta["current_season"], "cup": cup, "players": P, "teams": T, "milestones": M,
            "top": top, "league": league}
     js = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")

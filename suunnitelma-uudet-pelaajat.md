@@ -1,5 +1,8 @@
 # Suunnitelma: uusien pelaajien lisääminen sivulle
 
+**Toteutettu 11.12.2026** (Asta Liedes lisätty): vaiheet 1, 3, 4, 5, 6 ja 7. Vaihetta 2 (arkistoa edeltävät pelit)
+ei tarvittu, koska pelaajasivut ulottuvat kauteen 1995–96 asti ja Astan summat täsmäsivät. Ohje: README.md.
+
 Tilanne 11.12.2026. Sivu on rakennettu kahdelle pelaajalle (Mika Kalho ja Marko Lunden). Tämä suunnitelma
 kertoo, miten sivu muutetaan toimimaan millä tahansa pelaajamäärällä niin, että uuden pelaajan lisääminen
 on jatkossa yksi rivi asetustiedostoon.

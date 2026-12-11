@@ -67,3 +67,13 @@ Releases-sivulle (`pooltilastot-VVVV-KK-PP.html`). Jos testi epäonnistuu, mitä
 lähettää sähköpostin; testikuvat löytyvät ajon Artifacts-kohdasta.
 
 Ennen omaa paikallista päivitystä: `git pull`, koska Action on voinut tallentaa uutta dataa.
+
+## Uuden pelaajan lisääminen
+
+1. Lisää rivi `config.json`:n `players`-listaan: nimi täsmälleen kuten liigan sivuilla (sukunimi ensin), lyhyt
+   `key` linkkiä varten ja `ball` = biljardipallon numero (värit: 1 keltainen, 2 sininen, 3 koralli, 4 violetti,
+   5 oranssi, 9–13 vaaleat raitapallot). Lisää `key` myös `default`-listaan, jos pelaaja näytetään oletuksena.
+2. Aja `paivita.cmd` (tai commit + push ja odota maanantain päivitystä).
+3. Pelaajan oma linkki: `https://mikakalho.github.io/PP_Pool/?p=<key>`. Useampi: `?p=kalho,liedes`.
+
+Jos nimeä ei löydy tai summat eivät täsmää maratontaulukkoon, rakentaminen pysähtyy eikä mitään julkaista.

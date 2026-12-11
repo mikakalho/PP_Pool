@@ -96,6 +96,22 @@ const cases = [
       if (await page.$$eval('#mtb tr[hidden]', e => e.length)) problems.push('maratontaulukon lisärivit eivät aukea');
     }
 
+    // Pelaajavalitsin: yhden pelaajan poisto vähentää pelipalloja; oma linkki ?p=<avain> näyttää vain hänet
+    const keys = await page.evaluate(() => D.config.players.map(p => p.key));
+    if (keys.length > 1) {
+      const k = keys[keys.length - 1];
+      await page.click(`#picker .pk[data-k="${k}"]`);
+      const left = await page.evaluate(k => ({ dots: document.querySelectorAll('.dots i').length,
+        want: D.config.default.filter(x => x !== k).reduce((a, x) => a + D.players[x].games_n, 0) }), k);
+      if (left.dots !== left.want) problems.push(`valitsin: palloja ${left.dots}, odotettiin ${left.want}`);
+      await page.goto(url + '?p=' + k, { waitUntil: 'load' });
+      await page.waitForTimeout(400);
+      const one = await page.evaluate(k => ({ dots: document.querySelectorAll('.dots i').length, want: D.players[k].games_n,
+        h1: document.getElementById('h1').textContent, last: D.players[k].name.split(' ')[0] }), k);
+      if (one.dots !== one.want) problems.push(`oma linkki: palloja ${one.dots}, odotettiin ${one.want}`);
+      if (!one.h1.includes(one.last)) problems.push('oma linkki: otsikko ei koske pelaajaa');
+    }
+
     console.log(`${problems.length ? 'VIRHE' : 'ok   '}  ${name.padEnd(20)} ${eng.padEnd(8)} ${r.W}px`);
     for (const p of problems) console.log('         - ' + p);
     failures += problems.length ? 1 : 0;
