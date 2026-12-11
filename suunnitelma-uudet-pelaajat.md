@@ -90,7 +90,7 @@ toisistaan; vihreä (6) ja tummanpunainen (7) jätetään pois, koska ne katoava
 | 9 | valkoinen + keltainen raita (piirretään raitana) | |
 | 10 | valkoinen + sininen raita | |
 
-Raidalliset pallot (9–15) antavat lisää värejä yli viidelle pelaajalle. Värit tarkistetaan kontrastin ja
+Raidalliset pallot (9–15) antavat lisää värejä yli viidelle pelaajalle; alle 10 pelaajalle värejä riittää. Värit tarkistetaan kontrastin ja
 värisokeuden kannalta ennen käyttöönottoa (dataviz-ohjeen tarkistin).
 
 ### 3.5 Pelaajat, joiden ura alkaa ennen verkkoarkistoa
@@ -140,8 +140,7 @@ mitään ei julkaista.
 
 ## 6. Avoimet kysymykset
 
-1. Keitä pelaajia ollaan lisäämässä, ja montako heitä on suunnilleen tulossa?
+1. Keitä pelaajia ollaan lisäämässä? *Vastattu osittain 11.12.2026: alle 10 pelaajaa, kaikki joukkueista PPP 2, PP Pool Looneys ja PP Pahat. Luvat ja kiinnostus kysytään ensin.*
 2. Näytetäänkö oletuksena edelleen Kalho ja Lunden, vai valitaanko oletuspari toisin?
 3. Saavatko kaikki seurattavat pelaajat oman merkkipaalunsa otsikkoon, vai pysyykö otsikko oletusparin?
-4. Pitääkö joku pelaaja jättää pois julkiselta sivulta? Sivu on julkinen (linkillä), joten lisättäviltä
-   kannattaa kysyä lupa, vaikka tiedot ovat samoja kuin liigan omalla sivulla.
+4. Pitääkö joku pelaaja jättää pois julkiselta sivulta? *Luvat kysytään ennen lisäämistä.*
