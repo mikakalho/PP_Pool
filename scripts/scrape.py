@@ -1,14 +1,21 @@
 """Kerää Pirkanmaan Pool-liigan otteludatan valituille pelaajille ja joukkueille.
 
 Lähteet (www.pirkanmaanpool.fi):
-- maratonranking.shtml           -> maratontaulukko (yhteissummat 1990-2025)
-- cgi-bin/haku.cgi               -> pelaajan/joukkueen kaudet (hakuindeksi kattaa kaudet ..2024-25)
+- maratonranking.shtml           -> maratontaulukko (yhteissummat + päivityspäivä)
+- cgi-bin/haku.cgi               -> pelaajan/joukkueen kaudet (hakuindeksi on jäljessä 1-2 kautta)
+- rankinglistat.shtml            -> kuluva kausi; ?pva=01&kk=06&vuosi=Y -> kauden (Y-1)-Y loppuranking.
+                                    Näistä löytyvät kaudet, joita hakuindeksi ei vielä tunne.
 - cgi-bin/pelaaja.cgi            -> pelaajan runkosarjapelit kaudelta
 - cgi-bin/joukkue.cgi?tiedot=1   -> joukkueen ottelut + yksittäiset pelit kaudelta
 
-Käyttö:  python scripts/scrape.py
-Tulos:   data/raw/*.html (välimuisti), data/players.json, data/teams.json, data/marathon.json
+Välimuisti (data/raw/): vain päättyneiden kausien sivut. Kuluva kausi, haku, kuluva ranking ja
+maratontaulukko haetaan aina uudelleen.
+
+Käyttö:  python scripts/scrape.py             (normaali päivitys)
+         python scripts/scrape.py --refresh   (ohita koko välimuisti)
+Tulos:   data/players.json, data/teams.json, data/marathon.json, data/meta.json
 """
+import datetime
 import json
 import re
 import sys
@@ -19,38 +26,54 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # skandit Windowsin konsoliin
+sys.stderr.reconfigure(encoding="utf-8")
+
 BASE = "https://www.pirkanmaanpool.fi"
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 RAW.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (pool-stats hobby script)"}
+REFRESH = "--refresh" in sys.argv
 
 PLAYERS = ["Kalho Mika", "Lunden Marko"]
-# Kaudet, joita hakuindeksi ei vielä tunne (lisätty käsin rankinglistoista)
-EXTRA_PLAYER_SEASONS = {
-    "Kalho Mika": [("1divari2025", "", "PPP 2"), ("2divari2026", "", "PP Pool Looneys")],
-    "Lunden Marko": [("1divari2025", "", "PPP 2"), ("2divari2026", "", "PP Pool Looneys")],
-}
-EXTRA_TEAM_SEASONS = {
-    "PPP 2": [("1divari2025", ""), ("mestis2026", "")],
-    "PP Pool Looneys": [("2divari2026", "")],
-    # PP Pahatar -> PP Pahat (nimenmuutos kaudelle 2026-27)
-    "PP Pahat": [("PP Pahatar", "2divari2024", "A"), ("PP Pahatar", "3divari2025", ""), ("PP Pahat", "3divari2026", "")],
+# Seurattava joukkue -> nimet, joilla se on pelannut (vanhin ensin)
+TEAMS = {
+    "PPP 2": ["PPP 2"],
+    "PP Pool Looneys": ["PP Pool Looneys"],
+    "PP Pahat": ["PP Pahatar", "PP Pahat"],  # nimenmuutos kaudelle 2026-27
 }
 DIVISIONS = {"mestis": "Mestaruussarja", "1divari": "1. divisioona", "2divari": "2. divisioona", "3divari": "3. divisioona"}
+CURRENT = None  # kuluvan kauden alkuvuosi, asetetaan main():ssa
 
 
-def fetch(url, data=None):
+def season_year(sarja):
+    return int(re.search(r"(\d{4})$", sarja).group(1))
+
+
+def fetch(url, data=None, cache=True):
+    """Hakee sivun. cache=False hakee aina verkosta (ja päivittää välimuistitiedoston)."""
     key = hashlib.sha1((url + "|" + (data or "")).encode()).hexdigest()[:16]
     f = RAW / f"{key}.html"
-    if f.exists():
+    if cache and not REFRESH and f.exists():
         return f.read_text(encoding="utf-8")
     req = urllib.request.Request(url, data=data.encode("latin-1") if data else None, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        txt = r.read().decode("latin-1")
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                txt = r.read().decode("latin-1")
+            break
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(3)
     f.write_text(txt, encoding="utf-8")
     time.sleep(0.4)
     return txt
+
+
+def finished(sarja):
+    return season_year(sarja) < CURRENT
 
 
 class Rows(HTMLParser):
@@ -111,35 +134,57 @@ def division(sarja, lohko):
 
 def search(q):
     data = urllib.parse.urlencode({"pmpool_hakusanat": q, "x": 1, "y": 1}, encoding="latin-1")
-    return fetch(BASE + "/cgi-bin/haku.cgi", data)
+    return fetch(BASE + "/cgi-bin/haku.cgi", data, cache=False)
 
 
 def parse_qs_link(link):
-    return {k: v[0] if v else "" for k, v in urllib.parse.parse_qs(urllib.parse.urlparse(link).query, keep_blank_values=True, encoding="latin-1").items()}
+    return {k: v[0] if v else "" for k, v in urllib.parse.parse_qs(urllib.parse.urlparse(link.replace("&amp;", "&")).query, keep_blank_values=True, encoding="latin-1").items()}
+
+
+def links(html, script):
+    """Kaikkien sivun pelaaja.cgi- tai joukkue.cgi-linkkien parametrit."""
+    return [parse_qs_link("x?" + q) for q in re.findall(rf'href="[^"]*?{script}\.cgi\?([^"]+)"', html)]
+
+
+# ---------------------------------------------------------------- kausien löytäminen
+def discover():
+    """Palauttaa (kuluva kausi, rankinglistojen pelaajalinkit kausilta, joita hakuindeksi ei kata)."""
+    global CURRENT
+    cur_html = fetch(BASE + "/rankinglistat.shtml", cache=False)
+    cur_links = links(cur_html, "pelaaja")
+    CURRENT = max(season_year(l["sarja"]) for l in cur_links)
+    # Hakuindeksin uusin kausi
+    indexed = [season_year(l["sarja"]) for p in PLAYERS for l in links(search(p), "pelaaja")]
+    from_year = (max(indexed) if indexed else CURRENT - 3)
+    found = list(cur_links)
+    for vuosi in range(from_year + 1, CURRENT + 1):  # kevään ranking vuosi=Y -> kausi (Y-1)-Y
+        html = fetch(f"{BASE}/rankinglistat.shtml?lohko=&pva=01&kk=06&vuosi={vuosi}", cache=vuosi <= CURRENT)
+        found += links(html, "pelaaja")
+    print(f"kuluva kausi {CURRENT}-{CURRENT + 1}, hakuindeksi kattaa kaudet {from_year}-{from_year + 1} asti")
+    return found
+
+
+def uniq_sorted(items, key):
+    seen, out = set(), []
+    for it in items:
+        k = key(it)
+        if k not in seen:
+            seen.add(k); out.append(it)
+    return out
 
 
 # ---------------------------------------------------------------- pelaajat
-def player_seasons(name):
-    html = search(name)
-    links = re.findall(r'href="(/cgi-bin/pelaaja\.cgi\?[^"]+)"', html)
-    out = []
-    for l in links:
-        q = parse_qs_link(l.replace("&amp;", "&"))
-        if q.get("nimi") == name:
-            out.append((q["sarja"], q.get("lohko", ""), q["joukkue"]))
-    out += EXTRA_PLAYER_SEASONS.get(name, [])
-    seen, uniq = set(), []
-    for s in out:
-        if s[0] not in seen:
-            seen.add(s[0]); uniq.append(s)
-    return sorted(uniq, key=lambda s: season_label(s[0]))
+def player_seasons(name, ranking_links):
+    out = [(l["sarja"], l.get("lohko", ""), l["joukkue"]) for l in links(search(name), "pelaaja") if l.get("nimi") == name]
+    out += [(l["sarja"], l.get("lohko", ""), l["joukkue"]) for l in ranking_links if l.get("nimi") == name]
+    return sorted(uniq_sorted(out, lambda s: (s[0], s[2])), key=lambda s: season_year(s[0]))
 
 
 def player_games(name, sarja, lohko, team):
     url = BASE + "/cgi-bin/pelaaja.cgi?" + urllib.parse.urlencode(
         {"sarja": sarja, "lohko": lohko, "nimi": name, "joukkue": team}, encoding="latin-1")
     games = []
-    for c in rows_of(fetch(url)):
+    for c in rows_of(fetch(url, cache=finished(sarja))):
         c = [x for x in c]
         if len(c) >= 5 and DATE.match(c[1]) and SCORE.match(c[4]):
             home, away = c[2], c[3].lstrip("- ").strip()
@@ -159,26 +204,19 @@ def player_games(name, sarja, lohko, team):
 
 
 # ---------------------------------------------------------------- joukkueet
-def team_seasons(name):
+def team_seasons(key, ranking_links):
+    names = TEAMS[key]
     out = []
-    if name == "PPP 2":
-        for l in re.findall(r'href="(/cgi-bin/joukkue\.cgi\?[^"]+)"', search(name)):
-            q = parse_qs_link(l.replace("&amp;", "&"))
-            if q.get("nimi") == name:
-                out.append((name, q["sarja"], q.get("lohko", "")))
-    for t in EXTRA_TEAM_SEASONS[name]:
-        out.append(t if len(t) == 3 else (name, *t))
-    seen, uniq = set(), []
-    for t in out:
-        if t[1] not in seen:
-            seen.add(t[1]); uniq.append(t)
-    return sorted(uniq, key=lambda t: season_label(t[1]))
+    for n in names:
+        out += [(n, l["sarja"], l.get("lohko", "")) for l in links(search(n), "joukkue") if l.get("nimi") == n]
+    out += [(l["joukkue"], l["sarja"], l.get("lohko", "")) for l in ranking_links if l.get("joukkue") in names]
+    return sorted(uniq_sorted(out, lambda t: t[1]), key=lambda t: season_year(t[1]))
 
 
 def team_matches(team, sarja, lohko):
     url = BASE + "/cgi-bin/joukkue.cgi?" + urllib.parse.urlencode(
         {"nimi": team, "sarja": sarja, "lohko": lohko, "tiedot": 1}, encoding="latin-1")
-    html = fetch(url)
+    html = fetch(url, cache=finished(sarja))
     rows = rows_of(html)
     # HTMLParser emittoi sisäkkäiset rivit (yksittäiset pelit) ennen ulompaa? Ei: sisäkkäiset
     # taulut ovat erillisessä <tr>:ssä ottelurivin JÄLKEEN, joten järjestys säilyy.
@@ -210,43 +248,57 @@ def team_matches(team, sarja, lohko):
 
 # ---------------------------------------------------------------- maratontaulukko
 def marathon():
+    html = fetch(BASE + "/maratonranking.shtml", cache=False)
+    m = re.search(r"päivitetty\s+(\d{1,2})\.(\d{1,2})\.(\d{4})", html)
+    date = f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
     out = []
-    for c in rows_of(fetch(BASE + "/maratonranking.shtml")):
+    for c in rows_of(html):
         if len(c) >= 10 and re.match(r"^\d+$", c[3] or "") and c[1]:
             rank = c[0].rstrip(". ").strip()
             out.append({"rank": int(rank) if rank.isdigit() else None, "player": c[1], "team": c[2],
                         "k": int(c[3]), "o": int(c[4]), "v": int(c[5]), "lv": int(c[6]), "h": int(c[7]),
                         "ef": int(c[8]), "ea": int(c[9])})
-    return out
+    return date, out
+
+
+def write_json(name, obj):
+    with open(ROOT / "data" / name, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+        f.write("\n")
 
 
 def main():
-    data_dir = ROOT / "data"
-    m = marathon()
-    (data_dir / "marathon.json").write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"maraton: {len(m)} pelaajaa")
+    m_date, m = marathon()
+    write_json("marathon.json", m)
+    print(f"maraton: {len(m)} pelaajaa, päivitetty {m_date}")
+    if len(m) < 1000:
+        sys.exit("Maratontaulukon jäsennys epäonnistui (alle 1000 riviä): sivun rakenne on ehkä muuttunut.")
+
+    ranking_links = discover()
 
     players = {}
     for p in PLAYERS:
         games = []
-        for s in player_seasons(p):
+        for s in player_seasons(p, ranking_links):
             g = player_games(p, *s)
             print(f"  {p} {season_label(s[0])} {s[2]}: {len(g)} peliä")
             games += g
         games.sort(key=lambda g: g["date"])
         players[p] = games
-    (data_dir / "players.json").write_text(json.dumps(players, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_json("players.json", players)
 
     teams = {}
-    for t in ["PPP 2", "PP Pool Looneys", "PP Pahat"]:
+    for t in TEAMS:
         seasons = []
-        for name, sarja, lohko in team_seasons(t):
+        for name, sarja, lohko in team_seasons(t, ranking_links):
             s = team_matches(name, sarja, lohko)
             print(f"  {t} {s['season']} ({name}, {s['division']}): {len(s['matches'])} ottelua, "
                   f"{sum(len(x['games']) for x in s['matches'])} peliä")
             seasons.append(s)
         teams[t] = seasons
-    (data_dir / "teams.json").write_text(json.dumps(teams, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_json("teams.json", teams)
+    write_json("meta.json", {"marathon_date": m_date, "current_season": f"{CURRENT}-{CURRENT + 1}",
+                             "scraped": datetime.date.today().isoformat()})
 
 
 if __name__ == "__main__":

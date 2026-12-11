@@ -1,0 +1,14 @@
+{
+  "name": "pirkanmaan-pool-tilastot",
+  "private": true,
+  "description": "PPP-porukan pooltilastot: keräys pirkanmaanpool.fi:stä, laskenta ja yksi HTML-sivu",
+  "scripts": {
+    "scrape": "python scripts/scrape.py",
+    "build": "python scripts/build.py",
+    "test": "node tests/devices.js",
+    "update": "python scripts/scrape.py && python scripts/build.py && node tests/devices.js"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

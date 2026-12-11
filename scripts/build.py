@@ -1,14 +1,21 @@
 """Laskee tilastot data/*.json -tiedostoista ja kirjoittaa index.html:n site/template.html:n pohjalta.
 
 Käyttö:  python scripts/build.py
+
+Ennen rakentamista tarkistetaan, että pelaajien maratontaulukon päivityspäivään asti kerätyt pelit
+täsmäävät maratontaulukon summiin. Jos eivät, jäsennin on todennäköisesti rikki: build keskeytyy.
 """
+import sys
 import json
 import collections as C
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # skandit Windowsin konsoliin
+sys.stderr.reconfigure(encoding="utf-8")
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-MARATHON_DATE = "2025-07-31"
+MARATHON_DATE = None  # luetaan data/meta.json:sta
 PLAYERS = [("Kalho Mika", "kalho"), ("Lunden Marko", "lunden")]
 TEAMS = [("PPP 2", "ppp2"), ("PP Pool Looneys", "looneys"), ("PP Pahat", "pahat")]
 
@@ -126,11 +133,31 @@ def team_stats(key, seasons):
     }
 
 
+def validate(players, mar):
+    """Maratontaulukon summien on täsmättävä kerättyihin peleihin taulukon päivityspäivään asti."""
+    errors = []
+    for name, _ in PLAYERS:
+        old = [x for x in players[name] if x["date"] <= MARATHON_DATE]
+        got = {"o": len(old), "v": sum(x["win"] for x in old),
+               "ef": sum(x["for"] for x in old), "ea": sum(x["against"] for x in old)}
+        want = {k: mar[name][k] for k in got}
+        if got != want:
+            errors.append(f"{name}: kerätty {got}, maratontaulukossa {want}")
+        else:
+            print(f"  tarkistus ok: {name} {got}")
+    if errors:
+        sys.exit("Data ei täsmää maratontaulukkoon, sivua ei rakennettu:\n  " + "\n  ".join(errors))
+
+
 def main():
+    global MARATHON_DATE
+    meta = load("meta.json")
+    MARATHON_DATE = meta["marathon_date"]
     marathon = load("marathon.json")
     players = load("players.json")
     teams = load("teams.json")
     mar = {m["player"]: m for m in marathon}
+    validate(players, mar)
 
     P = {}
     for name, key in PLAYERS:
@@ -183,11 +210,12 @@ def main():
               "v200": sum(x["v"] >= 200 for x in marathon), "o300": sum(x["o"] >= 300 for x in marathon)}
 
     as_of = max(p["last"]["date"] for p in P.values())
-    out = {"asOf": as_of, "marathonDate": MARATHON_DATE, "players": P, "teams": T, "milestones": M,
+    out = {"asOf": as_of, "marathonDate": MARATHON_DATE, "currentSeason": meta["current_season"], "players": P, "teams": T, "milestones": M,
            "top": top, "league": league}
     js = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "site" / "template.html").read_text(encoding="utf-8").replace("__DATA__", js)
-    (ROOT / "index.html").write_text(html, encoding="utf-8")
+    with open(ROOT / "index.html", "w", encoding="utf-8", newline="\n") as f:
+        f.write(html)
     print(f"index.html kirjoitettu ({len(html) // 1024} kt), data {as_of} asti")
     for m in M[:8]:
         print("  ", m["who"], m["now"], "->", m["next"], m["label"], "puuttuu", m["left"])

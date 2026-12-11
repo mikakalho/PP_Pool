@@ -131,7 +131,7 @@ footer p{max-width:90ch}
 
 <section class="band" id="paalut"><div class="wrap">
 <h2 id="msh">Seuraavat merkkipaalut</h2>
-<p class="mute">Luvut sisältävät maratontaulukon (31.7.2025) ja sen jälkeen pelatut pelit. Lähin paalu ensin.</p>
+<p class="mute">Luvut sisältävät maratontaulukon (<span class="mdate"></span>) ja sen jälkeen pelatut pelit. Lähin paalu ensin.</p>
 <div class="ms" id="ms"></div>
 </div></section>
 
@@ -165,13 +165,13 @@ footer p{max-width:90ch}
 </div></section>
 
 <section class="band" id="maraton"><div class="wrap">
-<h2 id="mh">Maratontaulukko 1990–2025</h2>
+<h2 id="mh">Maratontaulukko</h2>
 <p class="mute" id="mlede"></p>
 <div class="two" id="mar"></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
-<p>Lähteet: pirkanmaanpool.fi: maratontaulukko (päivitetty 31.7.2025), pelaajien ja joukkueiden kausisivut sekä tulosarkisto. Mukana runkosarja; cup-ottelut ja loppupelit eivät ole mukana, kuten eivät maratontaulukossakaan. Sivuston verkkoarkisto alkaa kaudesta 2001–02, joten PPP 2:n joukkuetilastot alkavat kaudesta 2003–04. PP Pahat pelasi kaudet 2024–26 nimellä PP Pahatar. Maratonsijoitusten "nyt"-arvio olettaa, että muiden pelaajien luvut ovat ennallaan.</p>
+<p>Lähteet: pirkanmaanpool.fi: maratontaulukko (päivitetty <span class="mdate"></span>), pelaajien ja joukkueiden kausisivut sekä tulosarkisto. Mukana runkosarja; cup-ottelut ja loppupelit eivät ole mukana, kuten eivät maratontaulukossakaan. Sivuston verkkoarkisto alkaa kaudesta 2001–02, joten PPP 2:n joukkuetilastot alkavat kaudesta 2003–04. PP Pahat pelasi kaudet 2024–26 nimellä PP Pahatar. Maratonsijoitusten "nyt"-arvio olettaa, että muiden pelaajien luvut ovat ennallaan.</p>
 <p id="foot"></p>
 </div></footer>
 
@@ -188,11 +188,15 @@ const pc=(a,b)=>b?Math.round(100*a/b)+' %':'–';
 const P=[D.players.kalho,D.players.lunden];
 const col={kalho:'var(--k)',lunden:'var(--l)'};
 const first=n=>nm(n).split(' ')[0];
+const MD=fd(D.marathonDate),lab=s=>s.replace('-20','–');
+document.querySelectorAll('.mdate').forEach(e=>e.textContent=MD);
 
 // Otsikko ja tunnusluvut
 const top=D.milestones[0],K=P[0],L=P[1];
 const lm=D.milestones.find(m=>m.who==='Marko Lunden'&&m.label==='voittoa');
-$('h1').textContent=`Lunden ${lm.left} voiton päässä ${lm.next}:sta, Kalholla ${K.win_streak.current} voittoa putkeen`;
+const GEN={'voittoa':['voiton','voitosta'],'pelattua peliä':['pelin','pelatusta pelistä'],'voitettua erää':['erän','voitetusta erästä'],'kautta liigassa':['kauden','kaudesta liigassa']};
+const pm=D.milestones.find(m=>m.kind==='player'),hot=P.slice().sort((a,b)=>b.win_streak.current-a.win_streak.current)[0];
+$('h1').textContent=`${pm.who.split(' ').pop()} ${fi(pm.left)} ${GEN[pm.label][0]} päässä ${fi(pm.next)} ${GEN[pm.label][1]}`+(hot.win_streak.current>=3?`, ${hot.name.split(' ')[0]} ${hot.win_streak.current} voiton putkessa`:'');
 $('lede').textContent=`Pirkanmaan Pool-liigan runkosarjapelit ${fd(D.asOf)} asti. Mika Kalho ja Marko Lunden ovat pelanneet yhteensä ${fi(K.games_n+L.games_n)} peliä ja voittaneet niistä ${fi(K.wins+L.wins)}. Mukana myös joukkueet PPP 2, PP Pool Looneys ja PP Pahat.`;
 $('figs').innerHTML=[
  [K.wins,`<i class="dot dk"></i>Kalhon voitot · ${K.games_n} peliä`],
@@ -306,32 +310,33 @@ const facts=t=>`<ul class="facts">
 <li><b>${t.biggest.score.replace('-','–')}</b> <span class="mute">suurin voitto, ${fd(t.biggest.date)} vs ${esc(t.biggest.opp)}, erät ${t.biggest.frames.replace('-','–')}</span></li>
 <li><b>${t.opponents[0][1]}</b> <span class="mute">ottelua vs ${esc(t.opponents[0][0])}, yleisin vastustaja</span></li></ul>`;
 const pp=T.ppp2,du=pp.duo;
-$('th').textContent=`PPP 2: ${pp.p} ottelua arkistossa, 500. ottelu lähellä`;
+const pm2=D.milestones.find(m=>m.who==='PPP 2'&&m.label==='ottelua'),ls2=pp.seasons[pp.seasons.length-1];
+$('th').textContent=`PPP 2: ${pp.p} ottelua arkistossa`+(pm2&&pm2.left<=10?`, ${pm2.next}. ottelu lähellä`:'');
 $('ppp2').innerHTML=`<div class="card"><h3>PPP 2 kausittain</h3>${seasonRows(pp)}${legend}</div>
 <div class="card"><h3>Ennätykset</h3>${facts(pp)}
 <h3 style="margin-top:22px">Pelatuimmat pelaajat</h3>${plTable(pp)}
-<p class="small" style="margin-top:12px">Kalho ja Lunden ovat pelanneet samassa PPP 2:n ottelussa ${du.n} kertaa: joukkue voitti ${du.w}, pelasi tasan ${du.d}. Kaksikon yhteinen saldo näissä otteluissa on ${du.gw}/${du.gn} peliä. Mestaruussarjan 2026–27 kokoonpanossa kumpikaan ei pelaa.</p></div>`;
+<p class="small" style="margin-top:12px">Kalho ja Lunden ovat pelanneet samassa PPP 2:n ottelussa ${du.n} kertaa: joukkue voitti ${du.w}, pelasi tasan ${du.d}. Kaksikon yhteinen saldo näissä otteluissa on ${du.gw}/${du.gn} peliä. ${pp.roster.some(r=>r.player==='Kalho Mika'||r.player==='Lunden Marko')?'':`Kauden ${lab(ls2.season)} kokoonpanossa (${esc(ls2.division)}) kumpikaan ei pelaa.`}</p></div>`;
 const lo=T.looneys,ph=T.pahat;
 const roster=t=>`<div class="scroll"><table><thead><tr><th>Pelaaja</th><th class="n">O</th><th class="n">V</th><th class="n">H</th><th class="n">Erät</th></tr></thead><tbody>${t.roster.map(r=>`<tr class="${r.player==='Kalho Mika'?'me':r.player==='Lunden Marko'?'me2':''}"><td>${esc(nm(r.player))}</td><td class="n">${r.o}</td><td class="n">${r.v}</td><td class="n">${r.h}</td><td class="n">${r.ef}–${r.ea}</td></tr>`).join('')}</tbody></table></div>`;
 const nxt=t=>t.next.length?`<p class="small" style="margin-top:10px">Seuraavaksi: ${t.next.map(n=>`${fd(n[0])} ${n[2]?'kotona':'vieraissa'} vs ${esc(n[1])}`).join(' · ')}</p>`:'';
-$('others').innerHTML=`<div class="card"><h3>PP Pool Looneys, ensimmäinen kausi</h3>
-<div class="kv"><div><span class="num">${lo.w}-${lo.d}-${lo.l}</span><span>ottelut 2026–27 (V-T-H)</span></div><div><span class="num">${lo.gw}–${lo.gl}</span><span>pelit</span></div><div><span class="num">${lo.unbeaten.current}</span><span>ottelua ilman tappiota nyt</span></div></div>
+$('others').innerHTML=`<div class="card"><h3>PP Pool Looneys${lo.seasons.length===1?', ensimmäinen kausi':''}</h3>
+<div class="kv"><div><span class="num">${lo.w}-${lo.d}-${lo.l}</span><span>${lo.seasons.length===1?'ottelut '+lab(lo.seasons[0].season):'ottelut yhteensä'} (V-T-H)</span></div><div><span class="num">${lo.gw}–${lo.gl}</span><span>pelit</span></div><div><span class="num">${lo.unbeaten.current}</span><span>ottelua ilman tappiota nyt</span></div></div>
 ${roster(lo)}${nxt(lo)}<p class="small">Joukkueessa pelaavat myös entiset Pahattaret Asta Liedes ja Julia Turunen.</p></div>
 <div class="card"><h3>PP Pahat (ent. PP Pahatar)</h3>
 <div class="kv"><div><span class="num">${ph.w}-${ph.d}-${ph.l}</span><span>ottelut 2024–, V-T-H</span></div><div><span class="num">${ph.gw}–${ph.gl}</span><span>pelit</span></div><div><span class="num">${ph.biggest.frames.replace('-','–')}</span><span>suurin voitto, ${esc(ph.biggest.opp)}</span></div></div>
-${seasonRows(ph)}${legend}<h3 style="margin-top:18px">Kausi 2026–27</h3>${roster(ph)}${nxt(ph)}</div>`;
+${seasonRows(ph)}${legend}<h3 style="margin-top:18px">Kausi ${lab(ph.seasons[ph.seasons.length-1].season)}</h3>${roster(ph)}${nxt(ph)}</div>`;
 
 // Maraton
 const lg=D.league;
-$('mh').textContent=`Maratontaulukossa Kalho nousee arviolta sijalle ${K.ranks.v[1]}`;
+$('mh').textContent=K.ranks.v[1]<K.ranks.v[0]?`Maratontaulukossa Kalho nousee arviolta sijalle ${K.ranks.v[1]}`:`Maratontaulukossa Kalho on sijalla ${K.ranks.v[0]}`;
 $('mlede').textContent=`Maratontaulukossa on ${fi(lg.players)} pelaajaa ja ${fi(lg.games)} peliä vuodesta 1990. Vähintään 200 voittoa on ${lg.v200} pelaajalla. Taulukko järjestetään voittojen mukaan.`;
 const rk=p=>`<li><b>${esc(nm(p.name))}</b><br><span class="mute">Voitot: sija ${p.ranks.v[0]} → noin ${p.ranks.v[1]} · pelit: ${p.ranks.o[0]} → ${p.ranks.o[1]} · voitetut erät: ${p.ranks.ef[0]} → ${p.ranks.ef[1]}</span><br><span class="small">Maratontaulukon jälkeen ${p.since_marathon.w}/${p.since_marathon.n} voittoa.</span></li>`;
-$('mar').innerHTML=`<div class="card"><h3>Kärki 31.7.2025</h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Pelaaja</th><th class="n">K</th><th class="n">O</th><th class="n">V</th><th class="n">V %</th></tr></thead><tbody>
+$('mar').innerHTML=`<div class="card"><h3>Kärki ${MD}</h3><div class="scroll"><table><thead><tr><th class="n">#</th><th>Pelaaja</th><th class="n">K</th><th class="n">O</th><th class="n">V</th><th class="n">V %</th></tr></thead><tbody>
 ${D.top.map(r=>`<tr><td class="n">${r.r}</td><td>${esc(nm(r.name))}<br><span class="small">${esc(r.team)}</span></td><td class="n">${r.k}</td><td class="n">${r.o}</td><td class="n">${r.v}</td><td class="n">${pc(r.v,r.o)}</td></tr>`).join('')}
 ${P.map(p=>`<tr class="${p.key==='kalho'?'me':'me2'}"><td class="n">${p.marathon.rank}</td><td>${esc(nm(p.name))}<br><span class="small">${esc(p.marathon.team)}</span></td><td class="n">${p.marathon.k}</td><td class="n">${p.marathon.o}</td><td class="n">${p.marathon.v}</td><td class="n">${pc(p.marathon.v,p.marathon.o)}</td></tr>`).join('')}
 </tbody></table></div></div>
-<div class="card"><h3>Sijoitus 31.7.2025 → arvio tänään</h3><ul class="facts">${P.map(rk).join('')}</ul>
-<p class="small" style="margin-top:14px">Arvio olettaa muiden pelaajien luvut ennalleen; todellisuudessa moni muukin on pelannut kesän 2025 jälkeen.</p></div>`;
+<div class="card"><h3>Sijoitus ${MD} → arvio tänään</h3><ul class="facts">${P.map(rk).join('')}</ul>
+<p class="small" style="margin-top:14px">Arvio olettaa muiden pelaajien luvut ennalleen; todellisuudessa moni muukin on pelannut ${MD} jälkeen.</p></div>`;
 $('foot').textContent=`Data haettu ${fd(D.asOf)} pelattuihin peleihin asti.`;
 }
 </script>
