@@ -72,8 +72,29 @@ const cases = [
     const firstOpp = await page.evaluate(() => D.players.kalho.most[0].name.split(' ')[0]);
     await page.fill('#q', firstOpp);
     if (!/–/.test(await page.textContent('#h2h'))) problems.push('vastustajahaku ei näytä tulosta');
+    // Ääkkösetön haku: "a" sukunimen alussa löytää myös Ä-alkuiset, ja moni osuma antaa valintanapit
+    await page.fill('#q', 'a');
+    if (!(await page.$$('#h2h .pick')).length) problems.push('monen osuman valintanapit puuttuvat');
+    else {
+      await page.click('#h2h .pick');
+      if (!/ vs /.test(await page.textContent('#h2h h3') || '')) problems.push('valintanappi ei näytä vastustajaa');
+    }
+    await page.fill('#q', 'zzzz');
+    if (!/Ei pelejä/.test(await page.textContent('#h2h'))) problems.push('tyhjän haun viesti puuttuu');
     await page.click('#vt button[data-i="1"]');
     if (await page.getAttribute('#vt button[data-i="1"]', 'aria-pressed') !== 'true') problems.push('pelaajavalinta ei vaihdu');
+    if (!(await page.evaluate(() => document.activeElement && document.activeElement.dataset.i === '1')) && eng !== 'webkit')
+      problems.push('fokus katoaa pelaajavalinnassa');
+    // Näytä kaikki -napit
+    const hiddenBefore = await page.$$eval('#ms .mr[hidden]', e => e.length);
+    if (hiddenBefore) {
+      await page.click('#msmore');
+      if (await page.$$eval('#ms .mr[hidden]', e => e.length)) problems.push('merkkipaalujen Näytä kaikki ei toimi');
+    }
+    if (await page.$('#mmore')) {
+      await page.click('#mmore');
+      if (await page.$$eval('#mtb tr[hidden]', e => e.length)) problems.push('maratontaulukon lisärivit eivät aukea');
+    }
 
     console.log(`${problems.length ? 'VIRHE' : 'ok   '}  ${name.padEnd(20)} ${eng.padEnd(8)} ${r.W}px`);
     for (const p of problems) console.log('         - ' + p);
