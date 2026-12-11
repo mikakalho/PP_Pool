@@ -3472,97 +3472,97 @@
      "player": "Railo Pekka",
      "o": 14,
      "v": 8,
-     "h": 0,
-     "ef": 6,
-     "ea": 58
+     "h": 6,
+     "ef": 58,
+     "ea": 48
     },
     {
      "player": "Hupli Hannu",
      "o": 18,
      "v": 8,
-     "h": 0,
-     "ef": 10,
-     "ea": 65
+     "h": 10,
+     "ef": 65,
+     "ea": 73
     },
     {
      "player": "Lunden Mika",
      "o": 11,
      "v": 6,
-     "h": 0,
-     "ef": 5,
-     "ea": 38
+     "h": 5,
+     "ef": 38,
+     "ea": 41
     },
     {
      "player": "Keskinen Rami",
      "o": 6,
      "v": 5,
-     "h": 0,
-     "ef": 1,
-     "ea": 26
+     "h": 1,
+     "ef": 26,
+     "ea": 16
     },
     {
      "player": "Schavikin Rauno",
      "o": 13,
      "v": 5,
-     "h": 0,
-     "ef": 8,
-     "ea": 44
+     "h": 8,
+     "ef": 44,
+     "ea": 47
     },
     {
      "player": "Lillkåll Peter",
      "o": 16,
      "v": 5,
-     "h": 0,
-     "ef": 11,
-     "ea": 37
+     "h": 11,
+     "ef": 37,
+     "ea": 68
     },
     {
      "player": "Jukkola Aki",
      "o": 5,
      "v": 3,
-     "h": 0,
-     "ef": 2,
-     "ea": 20
+     "h": 2,
+     "ef": 20,
+     "ea": 19
     },
     {
      "player": "Hursti Ville",
      "o": 7,
      "v": 3,
-     "h": 0,
-     "ef": 4,
-     "ea": 19
+     "h": 4,
+     "ef": 19,
+     "ea": 29
     },
     {
      "player": "Viitasaari Hannu",
      "o": 2,
      "v": 1,
-     "h": 0,
-     "ef": 1,
-     "ea": 5
+     "h": 1,
+     "ef": 5,
+     "ea": 8
     },
     {
      "player": "Peltola Jarmo",
      "o": 1,
      "v": 0,
-     "h": 0,
-     "ef": 1,
-     "ea": 3
+     "h": 1,
+     "ef": 3,
+     "ea": 5
     },
     {
      "player": "Alanko Jari",
      "o": 1,
      "v": 0,
-     "h": 0,
-     "ef": 1,
-     "ea": 2
+     "h": 1,
+     "ef": 2,
+     "ea": 5
     },
     {
      "player": "Pietarinen Teuvo",
      "o": 2,
      "v": 0,
-     "h": 0,
+     "h": 2,
      "ef": 2,
-     "ea": 2
+     "ea": 10
     }
    ]
   },
@@ -4618,65 +4618,65 @@
      "player": "Valtonen Ville",
      "o": 25,
      "v": 19,
-     "h": 0,
-     "ef": 6,
-     "ea": 106
+     "h": 6,
+     "ef": 106,
+     "ea": 79
     },
     {
      "player": "Schavikin Rauno",
      "o": 18,
      "v": 11,
-     "h": 0,
-     "ef": 7,
-     "ea": 71
+     "h": 7,
+     "ef": 71,
+     "ea": 60
     },
     {
      "player": "Hupli Hannu",
      "o": 22,
      "v": 10,
-     "h": 0,
-     "ef": 12,
+     "h": 12,
+     "ef": 87,
      "ea": 87
     },
     {
      "player": "Lillkåll Peter",
      "o": 9,
      "v": 7,
-     "h": 0,
-     "ef": 2,
-     "ea": 36
+     "h": 2,
+     "ef": 36,
+     "ea": 26
     },
     {
      "player": "Lunden Mika",
      "o": 17,
      "v": 5,
-     "h": 0,
-     "ef": 12,
-     "ea": 52
+     "h": 12,
+     "ef": 52,
+     "ea": 72
     },
     {
      "player": "Hursti Ville",
      "o": 9,
      "v": 2,
-     "h": 0,
-     "ef": 7,
-     "ea": 26
+     "h": 7,
+     "ef": 26,
+     "ea": 41
     },
     {
      "player": "Kannusmäki Virve",
      "o": 1,
      "v": 1,
      "h": 0,
-     "ef": 0,
-     "ea": 5
+     "ef": 5,
+     "ea": 4
     },
     {
      "player": "Tamminen Mika",
      "o": 2,
      "v": 1,
-     "h": 0,
-     "ef": 1,
-     "ea": 9
+     "h": 1,
+     "ef": 9,
+     "ea": 8
     }
    ]
   },
@@ -5652,73 +5652,73 @@
      "player": "Rossi Teemu",
      "o": 24,
      "v": 18,
-     "h": 0,
-     "ef": 6,
-     "ea": 105
+     "h": 6,
+     "ef": 105,
+     "ea": 64
     },
     {
      "player": "Järvinen Pauli",
      "o": 18,
      "v": 12,
-     "h": 0,
-     "ef": 6,
-     "ea": 74
+     "h": 6,
+     "ef": 74,
+     "ea": 52
     },
     {
      "player": "Paasivirta Vesa",
      "o": 16,
      "v": 11,
-     "h": 0,
-     "ef": 5,
-     "ea": 72
+     "h": 5,
+     "ef": 72,
+     "ea": 55
     },
     {
      "player": "Schavikin Rauno",
      "o": 4,
      "v": 3,
-     "h": 0,
-     "ef": 1,
-     "ea": 17
+     "h": 1,
+     "ef": 17,
+     "ea": 12
     },
     {
      "player": "Lunden Mika",
      "o": 14,
      "v": 3,
-     "h": 1,
-     "ef": 10,
-     "ea": 33
+     "h": 10,
+     "ef": 33,
+     "ea": 57
     },
     {
      "player": "Tamminen Mika",
      "o": 6,
      "v": 2,
-     "h": 0,
-     "ef": 4,
-     "ea": 18
+     "h": 4,
+     "ef": 18,
+     "ea": 27
     },
     {
      "player": "Kannusmäki Virve",
      "o": 4,
      "v": 1,
-     "h": 0,
-     "ef": 3,
-     "ea": 15
+     "h": 3,
+     "ef": 15,
+     "ea": 17
     },
     {
      "player": "Hursti Ville",
      "o": 5,
      "v": 1,
-     "h": 0,
-     "ef": 4,
-     "ea": 11
+     "h": 4,
+     "ef": 11,
+     "ea": 22
     },
     {
      "player": "Lillkåll Peter",
      "o": 5,
      "v": 0,
-     "h": 0,
-     "ef": 5,
-     "ea": 4
+     "h": 5,
+     "ef": 4,
+     "ea": 25
     }
    ]
   },
@@ -6614,57 +6614,57 @@
      "player": "Virolainen Jussi",
      "o": 22,
      "v": 18,
-     "h": 0,
-     "ef": 4,
-     "ea": 81
+     "h": 4,
+     "ef": 81,
+     "ea": 43
     },
     {
      "player": "Valtonen Ville",
      "o": 13,
      "v": 12,
-     "h": 0,
-     "ef": 1,
-     "ea": 51
+     "h": 1,
+     "ef": 51,
+     "ea": 19
     },
     {
      "player": "Palomäki Vesa",
      "o": 12,
      "v": 10,
-     "h": 0,
-     "ef": 2,
-     "ea": 43
+     "h": 2,
+     "ef": 43,
+     "ea": 23
     },
     {
      "player": "Järvinen Pauli",
      "o": 8,
      "v": 8,
      "h": 0,
-     "ef": 0,
-     "ea": 32
+     "ef": 32,
+     "ea": 14
     },
     {
      "player": "Hursti Ville",
      "o": 10,
      "v": 8,
-     "h": 0,
-     "ef": 2,
-     "ea": 35
+     "h": 2,
+     "ef": 35,
+     "ea": 20
     },
     {
      "player": "Paasivirta Vesa",
      "o": 9,
      "v": 7,
-     "h": 0,
-     "ef": 2,
-     "ea": 34
+     "h": 2,
+     "ef": 34,
+     "ea": 20
     },
     {
      "player": "Lehtola Tomi",
      "o": 14,
      "v": 0,
-     "h": 0,
-     "ef": 14,
-     "ea": 18
+     "h": 14,
+     "ef": 18,
+     "ea": 56
     }
    ]
   },

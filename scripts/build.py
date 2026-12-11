@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MARATHON_DATE = None  # luetaan data/meta.json:sta
 PLAYERS = [("Kalho Mika", "kalho"), ("Lunden Marko", "lunden")]
+NO_OPP = "Ei vastustajaa"  # pöytäkirjan tyhjä paikka, ei oikea pelaaja
 TEAMS = [("PPP 2", "ppp2"), ("PP Pool Looneys", "looneys"), ("PP Pahat", "pahat")]
 
 
@@ -81,7 +82,7 @@ def player_stats(name, games, mar):
     q = [o for o in olist if o["n"] >= 3]
     best = sorted(q, key=lambda o: (-o["w"] / o["n"], -o["n"], -(o["ef"] - o["ea"])))[:5]
     worst = sorted(q, key=lambda o: (o["w"] / o["n"], -o["n"], o["ef"] - o["ea"]))[:5]
-    scores = C.Counter(f'{x["for"]}-{x["against"]}' for x in g)
+    scores = C.Counter(f'{x["for"]}-{x["against"]}' for x in g if not x["walkover"])
     dec = [x for x in g if abs(x["for"] - x["against"]) == 1]
     home = [x for x in g if x["home"]]
     away = [x for x in g if not x["home"]]
@@ -93,13 +94,15 @@ def player_stats(name, games, mar):
                     "ea": sum(x["against"] for x in rg),
                     "dec": {"n": sum(1 for x in rg if abs(x["for"] - x["against"]) == 1),
                             "w": sum(1 for x in rg if x["for"] - x["against"] == 1)}}
-    best_season = max((s for s in seasons.values() if len(s["games"]) >= 8), key=lambda s: sum(s["games"]) / len(s["games"]))
+    full = [s for s in seasons.values() if len(s["games"]) >= 8] or list(seasons.values())
+    best_season = max(full, key=lambda s: sum(s["games"]) / len(s["games"]))
+    first_win = next((x for x in g if x["win"]), None)
     return {
         "name": name, "games_n": len(g), "wins": wins, "losses": len(g) - wins, "ef": ef, "ea": ea,
         "seasons_n": mar["k"] + len({x["season"] for x in g if x["date"] > MARATHON_DATE}),
         "teams": list(dict.fromkeys(x["team"] for x in g)),
         "first": g[0], "last": g[-1],
-        "first_win": next(x for x in g if x["win"]),
+        "first_win": first_win,
         "seasons": list(seasons.values()),
         "best_season": {"season": best_season["season"], "team": best_season["team"],
                          "w": sum(best_season["games"]), "n": len(best_season["games"])},
@@ -109,13 +112,15 @@ def player_stats(name, games, mar):
         "scores": scores.most_common(),
         "decider": {"n": len(dec), "w": sum(x["win"] for x in dec)},
         "sweeps": sum(1 for x in g if x["win"] and x["against"] == 0),
-        "swept": sum(1 for x in g if x["for"] == 0),
+        "swept": sum(1 for x in g if x["for"] == 0 and not x["walkover"]),
+        "walkovers": sum(1 for x in g if x["walkover"]),
         "home": {"n": len(home), "w": sum(x["win"] for x in home)},
         "away": {"n": len(away), "w": sum(x["win"] for x in away)},
         "races": races,
         "since_marathon": {"n": len(g) - len(old), "w": wins - sum(x["win"] for x in old)},
         "marathon": mar,
-        "log": [[x["date"], x["opponent"], x["for"], x["against"], 1 if x["home"] else 0, x["team"], x["season"]] for x in g],
+        "log": [[x["date"], x["opponent"], x["for"], x["against"], 1 if x["home"] else 0, x["team"], x["season"],
+                 1 if x["walkover"] else 0] for x in g],
     }
 
 
@@ -132,12 +137,14 @@ def team_stats(key, seasons):
     pl = C.defaultdict(lambda: {"n": 0, "w": 0, "ef": 0, "ea": 0, "seasons": set()})
     for m in ms:
         for g in m["games"]:
+            if NO_OPP in (g["player"], g["opponent"]):
+                continue
             r = pl[g["player"]]
             r["n"] += 1; r["w"] += g["for"] > g["against"]; r["ef"] += g["for"]; r["ea"] += g["against"]; r["seasons"].add(m["season"])
     players = sorted(({"name": k, "n": v["n"], "w": v["w"], "ef": v["ef"], "ea": v["ea"], "seasons": len(v["seasons"])}
                       for k, v in pl.items()), key=lambda p: -p["n"])
     diff = lambda m: (m["for"] - m["against"], (m.get("frames_for") or 0) - (m.get("frames_against") or 0))
-    big = max((m for m in ms if not m["walkover"]), key=diff)
+    big = max((m for m in ms if not m["walkover"]), key=diff, default=None)
     c = C.Counter(res(m) for m in ms)
     opp = C.Counter(m["opponent"] for m in ms).most_common(5)
     last = seasons[-1]
@@ -148,9 +155,10 @@ def team_stats(key, seasons):
         "win_streak": streaks(ms, "date", lambda m: res(m) == "W"),
         "unbeaten": streaks(ms, "date", lambda m: res(m) != "L"),
         "biggest": {"date": big["date"], "opp": big["opponent"], "score": f'{big["for"]}-{big["against"]}',
-                    "frames": f'{big.get("frames_for")}-{big.get("frames_against")}'},
+                    "frames": f'{big.get("frames_for")}-{big.get("frames_against")}'} if big else None,
         "opponents": opp, "players": players[:8], "players_n": len(players),
         "roster": last["roster"],
+        "all_players": sorted(pl),
         "recent": [[m["date"], m["opponent"], m["for"], m["against"], 1 if m["home"] else 0] for m in ms[-8:]],
         "next": [[m["date"], m["opponent"], 1 if m["home"] else 0] for m in upcoming[:3]],
     }
@@ -164,6 +172,8 @@ def validate(players, mar):
         got = {"o": len(old), "v": sum(x["win"] for x in old),
                "ef": sum(x["for"] for x in old), "ea": sum(x["against"] for x in old)}
         want = {k: mar[name][k] for k in got}
+        if got["v"] != want["v"] and got["v"] == want["v"] + mar[name].get("lv", 0):
+            want["v"] = got["v"]  # luovutusvoitot (LV) taulukossa omana sarakkeenaan
         if got != want:
             errors.append(f"{name}: kerätty {got}, maratontaulukossa {want}")
         else:
@@ -185,10 +195,11 @@ def cup_stats(cups):
     T = {}
     for name, key in TEAMS:
         rows = sorted(cups["teams"][name], key=lambda r: (r["year"], r["kind"]))
-        lc = [r for r in rows if r["kind"] == "liigacup"]
+        lc = [r for r in rows if r["kind"] == "liigacup" and r.get("done", True)]
         best = min(lc, key=lambda r: r["rank"]) if lc else None
         T[key] = {"rows": [{"year": r["year"], "kind": r["kind"], "name": r["name"], "rank": r["rank"],
                             "tied": r["tied"], "entrants": r["entrants"], "o": r["o"], "v": r["v"], "h": r["h"],
+                            "done": r.get("done", True),
                             "matches": [[m["round"], m["away"] if m["home"] == r["name"] else m["home"],
                                          m["hp"] if m["home"] == r["name"] else m["ap"],
                                          m["ap"] if m["home"] == r["name"] else m["hp"],
@@ -198,7 +209,7 @@ def cup_stats(cups):
                            "years": [r["year"] for r in lc if r["rank"] == best["rank"]]} if best else None,
                   "liigacups": len(lc)}
     titles = C.Counter(t for y, ts in cups["winners"]["liigacup"].items() for t in ts)
-    last_year = max(int(y) for y in cups["winners"]["liigacup"])
+    last_year = max(int(y) for y in cups["winners"]["liigacup"])  # vain ratkenneet cupit
     return {"players": P, "teams": T, "titles": titles.most_common(5),
             "last": {"year": last_year, "winner": cups["winners"]["liigacup"][str(last_year)]},
             "since": min(int(y) for y in cups["winners"]["liigacup"])}
@@ -212,6 +223,11 @@ def main():
     players = load("players.json")
     teams = load("teams.json")
     mar = {m["player"]: m for m in marathon}
+    # Luovutukset merkitään joukkuesivulla (*); pelaajasivulla merkki puuttuu joskus.
+    wo = {(m["date"], m["team"]) for ss in teams.values() for s in ss for m in s["matches"] if m["walkover"]}
+    for g in players.values():
+        for x in g:
+            x["walkover"] = x["walkover"] or (x["date"], x["team"]) in wo
     validate(players, mar)
     check_races(players)
 
@@ -247,7 +263,7 @@ def main():
                   milestone(t["name"], "team", "pelivoittoa", t["gw"], 100)]
         else:
             M += [milestone(t["name"], "team", "pelivoittoa", t["gw"], 10)]
-    M.sort(key=lambda m: (m["left"] / (m["next"] - m["prev"]), m["left"]))
+    M.sort(key=lambda m: (m["left"] / (m["next"] - m["prev"]), m["left"]))  # valmistumisaste
 
     # Maratonsijoitukset: alkuperäinen ja arvio tänään (muut ennallaan)
     ranks = {}
@@ -267,7 +283,12 @@ def main():
 
     cup = cup_stats(load("cups.json"))
     as_of = max(p["last"]["date"] for p in P.values())
-    out = {"asOf": as_of, "marathonDate": MARATHON_DATE, "currentSeason": meta["current_season"], "cup": cup, "players": P, "teams": T, "milestones": M,
+    # Looneysin pelaajat, jotka pelasivat aiemmin Pahattaressa
+    T["looneys"]["former_pahat"] = [r["player"] for r in T["looneys"]["roster"] if r["player"] in T["pahat"]["all_players"]]
+    for t in T.values():
+        del t["all_players"]
+    out = {"asOf": as_of, "scraped": meta["scraped"], "marathonDate": MARATHON_DATE,
+           "currentSeason": meta["current_season"], "cup": cup, "players": P, "teams": T, "milestones": M,
            "top": top, "league": league}
     js = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "site" / "template.html").read_text(encoding="utf-8").replace("__DATA__", js)

@@ -54,11 +54,13 @@ def season_year(sarja):
 
 
 def fetch(url, data=None, cache=True):
-    """Hakee sivun. cache=False hakee aina verkosta (ja päivittää välimuistitiedoston)."""
+    """Hakee sivun. cache=True: sivu ei enää muutu (päättynyt kausi tai cup), joten se tallennetaan
+    välimuistiin ja luetaan sieltä jatkossa. cache=False: haetaan aina verkosta eikä tallenneta, jottei
+    kesken olevan kauden vanha kopio jää välimuistiin kauden päätyttyä."""
     key = hashlib.sha1((url + "|" + (data or "")).encode()).hexdigest()[:16]
     if key in _MEMO:
         return _MEMO[key]
-    f = RAW / f"{key}.html"
+    f = RAW / f"{key}.final.html"
     if cache and not REFRESH and f.exists():
         _MEMO[key] = f.read_text(encoding="utf-8")
         return _MEMO[key]
@@ -72,7 +74,8 @@ def fetch(url, data=None, cache=True):
             if attempt == 2:
                 raise
             time.sleep(3)
-    f.write_text(txt, encoding="utf-8")
+    if cache:
+        f.write_text(txt, encoding="utf-8")
     _MEMO[key] = txt
     time.sleep(0.4)
     return txt
@@ -227,7 +230,7 @@ def team_matches(team, sarja, lohko):
     rows = rows_of(html)
     # HTMLParser emittoi sisäkkäiset rivit (yksittäiset pelit) ennen ulompaa? Ei: sisäkkäiset
     # taulut ovat erillisessä <tr>:ssä ottelurivin JÄLKEEN, joten järjestys säilyy.
-    matches, roster, cur = [], [], None
+    matches, roster, cur, cols = [], [], None, {}
     for c in rows:
         if len(c) >= 4 and DATE.match(c[0]):
             home, away = c[1], c[2].lstrip("- ").strip()
@@ -246,9 +249,12 @@ def team_matches(team, sarja, lohko):
             a, b = map(int, SCORE.match(c[3]).groups()[:2])
             ours, theirs, f, ag = (p1, p2, a, b) if cur["home"] else (p2, p1, b, a)
             cur["games"].append({"player": ours, "opponent": theirs, "for": f, "against": ag})
+        elif "Pelaaja" in c and "O" in c and "V" in c:
+            cols = {h: i for i, h in enumerate(c)}  # kokoonpanon sarakkeet vaihtelevat kausittain
         elif len(c) >= 7 and re.match(r"^\d+\.$", c[0]) and re.match(r"^\d+$", c[2] or ""):
-            roster.append({"player": c[1], "o": int(c[2]), "v": int(c[3]), "h": int(c[4]),
-                           "ef": int(c[5]), "ea": int(c[6])})
+            col = lambda h, d: int(c[cols[h]]) if h in cols and re.match(r"^\d+$", c[cols[h]]) else d
+            roster.append({"player": c[1], "o": col("O", int(c[2])), "v": col("V", int(c[3])),
+                           "h": col("H", int(c[4])), "ef": col("+E", int(c[5])), "ea": col("-E", int(c[6]))})
     return {"team": team, "season": season_label(sarja), "division": division(sarja, lohko),
             "sarja": sarja, "matches": matches, "roster": roster}
 
@@ -271,6 +277,7 @@ def marathon():
 # ---------------------------------------------------------------- liigacup ja losers cup
 CUP_SCORE = re.compile(r"^(\d+)-(\d+)(?:\s*\((\d+)-(\d+)(?:,\s*(\d+)-(\d+))?\))?$")
 CUPS = {"liigacup": "liigacup.shtml", "loserscup": "loserscup.shtml"}
+FINAL_ROUNDS = {"Semifinaali": 90, "Pronssiottelu": 91, "Loppuottelu": 92}
 
 
 def cup_years():
@@ -285,11 +292,13 @@ def cup_years():
 
 def cup_year(kind, year):
     """Vuoden loppusijoitukset ja ottelut kierroksittain."""
-    html = fetch(f"{BASE}/{CUPS[kind]}?vuosi={year}", cache=year <= CURRENT)
+    html = fetch(f"{BASE}/{CUPS[kind]}?vuosi={year}", cache=False)
     standings, matches, rnd, rank = [], [], 0, None
     for c in rows_of(html):
         if len(c) == 1 and c[0].startswith("Kierros"):
             rnd = int(re.sub(r"\D", "", c[0]) or 0)
+        elif len(c) == 1 and c[0] in FINAL_ROUNDS:
+            rnd = FINAL_ROUNDS[c[0]]
         elif len(c) >= 10 and all(re.match(r"^\d+$", x) for x in c[2:10]):
             if c[0].rstrip(". ").isdigit():
                 rank = int(c[0].rstrip(". "))
@@ -301,8 +310,10 @@ def cup_year(kind, year):
                             "hf": g[2], "af": g[3], "spot": g[4:] if g[4] is not None else None,
                             "unfinished": "K" in (c[3] if len(c) > 3 else ""), "wo": "W.O." in c[1]})
     links_ = [l for l in links(html, "(?:losers)?cuppeli")]
+    # Cup on ratkennut vasta, kun loppuottelulla on tulos (keskeytettykin loppuottelu on ratkennut).
+    done = any(m["round"] == FINAL_ROUNDS["Loppuottelu"] for m in matches)
     return {"kind": kind, "year": year, "season": f"{year - 1}-{year}", "standings": standings,
-            "matches": matches, "links": links_}
+            "matches": matches, "links": links_, "done": done}
 
 
 def cup_match(tiedosto, koti, vieras):
@@ -334,7 +345,7 @@ def cups(years):
         out["winners"][kind] = {}
         for y in ys:
             cy = cup_year(kind, y)
-            if cy["standings"]:
+            if cy["standings"] and cy["done"]:
                 out["winners"][kind][y] = [s["team"] for s in cy["standings"] if s["rank"] == 1]
             for s in cy["standings"]:
                 if s["team"] in aliases:
@@ -343,6 +354,7 @@ def cups(years):
                     out["teams"][key].append({"kind": kind, "year": y, "season": cy["season"], "name": s["team"],
                                               "entrants": len(cy["standings"]),
                                               "tied": sum(x["rank"] == s["rank"] for x in cy["standings"]),
+                                              "done": cy["done"],
                                               **s, "matches": ms})
             if y > INDEX_MAX + 1:  # hakuindeksi ei tunne tätä cupia: käydään kaikki ottelut läpi
                 for l in cy["links"]:
