@@ -58,6 +58,16 @@ const cases = [
       };
     });
     if (r.scrollW > r.W) problems.push(`sivu leveämpi kuin näyttö (${r.scrollW} > ${r.W})`);
+    // Kausi kaudelta: viisi viimeisintä kautta näkyvissä, nappi avaa koko uran
+    const vis = () => page.evaluate(() => [...document.querySelectorAll('#seasons>.card')].filter(c => getComputedStyle(c).display !== 'none')
+      .map(c => [[...c.querySelectorAll('.sr')].filter(r => getComputedStyle(r).display !== 'none').length, c.querySelectorAll('.sr').length]));
+    const before = await vis();
+    if (before.some(([v, n]) => v !== Math.min(5, n))) problems.push(`kaudet: näkyvissä ${JSON.stringify(before)}, odotettiin enintään 5`);
+    if (await page.$('#seasons .older')) {
+      await page.evaluate(() => { const b = [...document.querySelectorAll('#seasons .older')].find(b => b.offsetParent); b && b.click(); });
+      const after = await vis();
+      if (!after.some(([v, n]) => v === n && n > 5)) problems.push('kaudet: "Näytä aiemmat" ei avaa koko uraa');
+    }
     // Seuraavat ottelut: kortti jokaiselle ennakolle, ja juhlistus näkyy vain kun on juhlittavaa
     const nx = await page.evaluate(() => ({ want: Object.keys(D.next || {}).length, got: document.querySelectorAll('#next .nx').length,
       hidden: document.getElementById('seuraavaksi').hidden, cele: !document.getElementById('cele').hidden, celeWant: (D.celebrate || []).length > 0 }));

@@ -39,6 +39,7 @@ main>.band:nth-of-type(odd){background:var(--bg2)}
 .small{font-size:14px;color:var(--mute)}
 nav{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px 20px;padding:0 max(5vw,16px);-webkit-overflow-scrolling:touch;overflow-x:auto;white-space:nowrap}
+@media(max-width:900px){nav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:48px}}
 nav a{flex:none;text-decoration:none;color:var(--mute);font-weight:600;padding:12px 0;display:inline-block}
 nav a:hover,nav a:focus-visible{color:var(--ink)}
 nav a:focus-visible{outline:2px solid var(--k);outline-offset:-2px;border-radius:4px}
@@ -111,6 +112,9 @@ tr.trk td{background:var(--pc)}
 .ptabs{display:none}
 @media(max-width:760px){.ptabs:not([hidden]){display:flex}.multi>.poff{display:none}}
 .oppset.off{display:none}
+.sr.old{display:none}.career-open .sr.old{display:grid}
+.nojs .sr.old{display:grid}
+.more.older{margin:4px 0 8px}
 .cele{background:var(--panel);border:2px solid var(--b1);border-radius:12px;padding:12px 16px;margin:4px 0 16px;display:grid;gap:6px}
 .cele p{margin:0}.cele b{font-family:var(--cond);font-size:22px;letter-spacing:-.01em}
 .cele .eyebrow{color:var(--b1);margin:0}
@@ -186,7 +190,7 @@ footer p{max-width:90ch}
 @media print{
  :root{color-scheme:light;--b0:#5d6b66;--b1:#a87800;--b2:#2563c9;--b3:#c9462a;--b4:#7a45c9;--b5:#c2650a;--b6:#2b8a43;--b7:#b8336e;--b8:#2f3734;--b9:#8f7514;--b10:#4a7fc0;--b11:#b8604d;--b12:#8c6cbf;--b13:#b37530;--b14:#4f9443;--b15:#b55f8a;--sep:#ddd;--soft:#f2f2f2;--edge:#999;--grid:#e5e5e5;--well:#eee;--ghost:#bbb;--bg:#fff;--bg2:#fff;--panel:#fff;--ink:#111;--mute:#444;--line:#bbb;--k:#b8860b;--l:#c8462a;--w:#333;--d:#999;--lo:#999;--tl:#ddd}
  nav,.tabs,.more,.search label,.search input,.search .small{display:none!important}
- .multi>.poff,.oppset.off{display:block!important}
+ .multi>.poff,.oppset.off{display:block!important}.sr.old{display:grid!important}
  .mr[hidden],tr[hidden]{display:grid!important}tr[hidden]{display:table-row!important}
  .band{padding:12px 0;break-inside:avoid-page}.card,.mr{break-inside:avoid;border-color:#bbb}
  svg text{stroke:#fff}.fig{min-height:300px}.rail{background:#eee;box-shadow:none}.rail i{transition:none}
@@ -196,7 +200,7 @@ footer p{max-width:90ch}
 </head>
 <body>
 <nav aria-label="Osiot"><div class="wrap">
-<a href="#seuraavaksi">Seuraavaksi</a><a href="#paalut">Merkkipaalut</a><a href="#kaudet">Kausi kaudelta</a><a href="#vastustajat">Vastustajat</a><a href="#hermot">Hermot</a><a href="#joukkueet">Joukkueet</a><a href="#liigacup">Cupit</a><a href="#maraton">Maratontaulukko</a>
+<a href="#seuraavaksi">Seuraavaksi</a><a href="#paalut">Merkkipaalut</a><a href="#kaudet">Kaudet</a><a href="#vastustajat">Vastustajat</a><a href="#hermot">Tiukat paikat</a><a href="#joukkueet">Joukkueet</a><a href="#liigacup">Cupit</a><a href="#maraton">Maraton</a>
 </div></nav>
 
 <header class="band"><div class="wrap hero">
@@ -235,7 +239,7 @@ footer p{max-width:90ch}
 </div></section>
 
 <section class="band" id="kaudet" aria-labelledby="kh"><div class="wrap">
-<p class="eyebrow">Kausi kaudelta</p>
+<p class="eyebrow">Kaudet</p>
 <h2 id="kh">Kausi kaudelta, peli peliltä</h2>
 <p class="mute">Jokainen pallo on yksi runkosarjapeli: täysi pallo on voitto, rengas tappio. Kehystetyt pallot ovat uran pisin voittoputki. Renkaita ei lasketa ääneen.</p>
 <div class="legend"><span><i style="background:var(--k)"></i>voitto (pelaajan värillä)</span><span><i class="ring"></i>tappio</span><span><i style="background:var(--k);outline:2px solid var(--ink);outline-offset:1px"></i>pisin voittoputki</span></div>
@@ -258,8 +262,8 @@ footer p{max-width:90ch}
 </div></section>
 
 <section class="band" id="hermot" aria-labelledby="hh"><div class="wrap">
-<p class="eyebrow">Hermot</p>
-<h2 id="hh">Hermot ratkaisuerässä</h2>
+<p class="eyebrow">Tiukat paikat</p>
+<h2 id="hh">Tiukat paikat: ratkaisuerät ja tulokset</h2>
 <p class="mute">Ratkaisuerä tarkoittaa yhden erän eroa lopputuloksessa (4–3, 5–4 tai 1990-luvulla 3–2). Mestaruussarjassa ja 1. divisioonassa pelataan viiteen voitettuun erään, 2. ja 3. divisioonassa neljään (1990-luvun puolivälissä alasarjoissa kolmeen). Pidempi peli palkitsee tasaisuutta, ja ylemmissä sarjoissa vastustajat ovat kovempia.</p>
 <div class="tabs ptabs" id="ht" role="group" aria-label="Valitse pelaaja"></div>
 <div class="multi" id="nerves"></div>
@@ -280,7 +284,7 @@ footer p{max-width:90ch}
 </div></section>
 
 <section class="band" id="maraton" aria-labelledby="mh"><div class="wrap">
-<p class="eyebrow">Maratontaulukko</p>
+<p class="eyebrow">Maraton</p>
 <h2 id="mh">Maratontaulukko</h2>
 <p class="mute" id="mlede"></p>
 <div class="two" id="mar"></div>
@@ -471,13 +475,20 @@ const ptabs=(id,box)=>{const sel=S();if(TAB[id]>=sel.length)TAB[id]=0;const el=$
  el.hidden=sel.length<2;el.innerHTML=sel.map((x,i)=>`<button type="button" aria-pressed="${i===TAB[id]}" data-i="${i}">${dot(x)}${esc(last(x))}</button>`).join('');
  $(box).querySelectorAll(':scope>.card').forEach((c,i)=>c.classList.toggle('poff',i!==TAB[id]))};
 ['kt','ht'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TAB[id]=+b.dataset.i;ptabs(id,id==='kt'?'seasons':'nerves')}));
+// Kausi kaudelta: viisi viimeisintä kautta, aiemmat napin takana (valinta säilyy pelaajaa vaihdettaessa)
+const RECENT=5,CAREER=new Set();
+const syncOlder=()=>$('seasons').querySelectorAll('.older').forEach(b=>{const on=CAREER.has(b.dataset.k),c=b.closest('.card');
+ c.classList.toggle('career-open',on);b.setAttribute('aria-expanded',on);
+ b.textContent=on?'Näytä vain viimeiset '+RECENT+' kautta':b.dataset.t});
+$('seasons').addEventListener('click',e=>{const b=e.target.closest('.older');if(!b)return;const k=b.dataset.k;CAREER.has(k)?CAREER.delete(k):CAREER.add(k);syncOlder()});
 const renderSeasons=()=>{
  $('seasons').innerHTML=S().map(p=>{
   let idx=0;const ws=p.win_streak,ls=p.loss_streak;
   const st=new Set();{let r=0,best=0,end=-1;p.seasons.flatMap(s=>s.games).forEach((w,i)=>{r=w?r+1:0;if(r>best){best=r;end=i}});for(let i=end-best+1;i<=end;i++)st.add(i)}
-  const rows=p.seasons.map(s=>{const w=s.games.reduce((a,b)=>a+b,0),n=s.games.length;
+  const old=Math.max(0,p.seasons.length-RECENT);
+  const rows=p.seasons.map((s,si)=>{const w=s.games.reduce((a,b)=>a+b,0),n=s.games.length;
    const dots=s.games.map(g=>`<i class="${g?'w':''}${st.has(idx++)?' st':''}"></i>`).join('');
-   return `<div class="sr"><div class="s">${lab(s.season)}<small>${esc(s.team)}</small></div><div class="dots" role="img" style="--c:${p.color}" aria-label="${w} ${pl(w,'voitto','voittoa')} ${n} pelistä">${dots}</div><div class="pct">${pc(w,n)}</div></div>`}).join('');
+   return `<div class="sr${si<old?' old':''}"><div class="s">${lab(s.season)}<small>${esc(s.team)}</small></div><div class="dots" role="img" style="--c:${p.color}" aria-label="${w} ${pl(w,'voitto','voittoa')} ${n} pelistä">${dots}</div><div class="pct">${pc(w,n)}</div></div>`}).join('');
   const fw=p.first_win,q=quips(p);
   return `<div class="card"><h3>${dot(p)}${esc(nm(p.name))}</h3>
   <div class="kv"><div><span class="num">${ws.n}</span><span>pisin voittoputki, ${ws.from?rng(ws.from,ws.to):'–'}</span></div>
@@ -485,7 +496,8 @@ const renderSeasons=()=>{
   <div><span class="num">${ls.n}</span><span>pisin tappioputki${ls.from?', '+yrs(ls.from,ls.to):''}</span></div>
   <div><span class="num">${pc(p.best_season.w,p.best_season.n)}</span><span>paras kausi ${lab(p.best_season.season)} (${p.best_season.w}/${p.best_season.n})</span></div></div>
   ${q.length?`<ul class="quips">${q.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
-  ${rows}
+  ${old?`<button type="button" class="more older" data-k="${p.key}" data-t="Näytä aiemmat ${old} kautta (vuodesta ${p.seasons[0].season.slice(0,4)})" aria-expanded="false">Näytä aiemmat ${old} kautta (vuodesta ${p.seasons[0].season.slice(0,4)})</button>`:''}
+  <div class="srs">${rows}</div>
   <p class="small" style="margin-top:12px">Ensimmäinen peli ${fd(p.first.date)} (${esc(p.first.team)})${fw?`, ensimmäinen voitto ${fd(fw.date)}: ${fw.for}–${fw.against} vs ${esc(nm(fw.opponent))}`:''}. Joukkueet: ${p.teams.map(esc).join(', ')}.</p></div>`}).join('');
 };
 
@@ -538,7 +550,7 @@ $('q').addEventListener('search',runSearch);
 // ---------- Hermot
 const renderNerves=()=>{
  const sel=S();
- {const dd=sel.filter(p=>p.decider.n);$('hh').textContent=dd.length?'Ratkaisuerissä '+andJoin(dd.map(p=>`${last(p)} ${pc(p.decider.w,p.decider.n)}`)):'Hermot ratkaisuerässä'}
+ {const dd=sel.filter(p=>p.decider.n);$('hh').textContent=dd.length?'Ratkaisuerissä '+andJoin(dd.map(p=>`${last(p)} ${pc(p.decider.w,p.decider.n)}`)):'Tiukat paikat: ratkaisuerät ja tulokset'}
  $('nerves').innerHTML=sel.map(p=>{
   const sc=p.scores.slice().sort((a,b)=>{const [x1,y1]=a[0].split('-').map(Number),[x2,y2]=b[0].split('-').map(Number);return (y1>x1)-(y2>x2)||(x2-y2)-(x1-y1)||y1-y2});
   const mx=Math.max(1,...sc.map(s=>s[1]));
@@ -678,7 +690,7 @@ const renderNext=()=>{
 // ---------- Kaikki
 const wide=matchMedia('(min-width: 761px)').matches;
 const renderAll=()=>{
- syncPicker();renderCele();renderHero();renderNext();renderMilestones();renderSeasons();ptabs('kt','seasons');renderOppAll();renderNerves();ptabs('ht','nerves');renderTeams();renderCups();renderMarathon();
+ syncPicker();renderCele();renderHero();renderNext();renderMilestones();renderSeasons();syncOlder();ptabs('kt','seasons');renderOppAll();renderNerves();ptabs('ht','nerves');renderTeams();renderCups();renderMarathon();
  // Avatut/suljetut lohkot säilyvät pelaajaa vaihdettaessa (tunnisteena osio, kortin otsikko ja lohkon nimi)
  document.querySelectorAll('details').forEach(d=>{const v=DOPEN.get(dkey(d));
   d.open=v!==undefined?v:(wide&&d.classList.contains('auto'))||(xwide&&d.classList.contains('autoxl'));
