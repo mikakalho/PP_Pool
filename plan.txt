@@ -27,6 +27,11 @@ Mitä halutaan tietää:
 - Missä muodossa: HTML
 
 Muuta:
+- On myös tammikuussa pelattavan 8-liigacupin lisäksi syksyllä pelattava 9-liiga cup. Katso alta sivu viime tuloksista:
+https://www.pirkanmaanpool.fi/9cup.shtml?vuosi=2027
+- Jos lähetän tuon claude.ai/artifact linkin esim whatsappilla ihmisille niin saavatko he sen auki ihan normaalisti puhelmillaan?
+- Ja onko se aina sama linkki tai tuolta ladattu html file, joka sitten toimii vaikka tekisikin päivityksiä?
+- Jos joku haluaa Kalhon ja Lundenin tavoin omia statsejaan tuonne, niin kuinka helppoa se on toteuttaa?
 - Voit tehdä tästä planistä myös .md filen, jos se helpottaa.
 - Mestaruussarjassa ja 1. divisioonassa pelataan aina 5 voittoon asti.
 - 2. ja 3. divisioonissa aina 4 voittoon asti.
