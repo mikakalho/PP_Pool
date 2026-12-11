@@ -101,6 +101,11 @@ input{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--p
 .tr{display:grid;grid-template-columns:4.8em minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;border-top:1px solid #12513d;font-size:14px}
 .tr .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tr small{color:var(--mute)}
+.cg{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.4em;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #12513d;font-size:15px}
+.cg small{display:block;color:var(--mute);font-size:13px}
+.cg .r{text-align:right;white-space:nowrap;font-family:"Barlow Condensed",sans-serif;font-size:19px}
+.cg .r.w{color:var(--ink)}.cg .r.l{color:var(--mute)}
+.chip{display:inline-block;background:#0f3d2e;border-radius:6px;padding:1px 7px;margin:2px 4px 0 0;font-size:13px;white-space:nowrap}
 .facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .facts li{border-top:1px solid #12513d;padding-top:8px}
 .facts b{font-family:"Barlow Condensed",sans-serif;font-size:22px}
@@ -114,7 +119,7 @@ footer p{max-width:90ch}
 </head>
 <body>
 <nav aria-label="Osiot"><div class="wrap">
-<a href="#paalut">Merkkipaalut</a><a href="#kaudet">Kausi kaudelta</a><a href="#vastustajat">Vastustajat</a><a href="#hermot">Hermot</a><a href="#joukkueet">Joukkueet</a><a href="#maraton">Maratontaulukko</a>
+<a href="#paalut">Merkkipaalut</a><a href="#kaudet">Kausi kaudelta</a><a href="#vastustajat">Vastustajat</a><a href="#hermot">Hermot</a><a href="#joukkueet">Joukkueet</a><a href="#liigacup">Liigacup</a><a href="#maraton">Maratontaulukko</a>
 </div></nav>
 
 <header class="band"><div class="wrap hero">
@@ -154,7 +159,7 @@ footer p{max-width:90ch}
 
 <section class="band" id="hermot"><div class="wrap">
 <h2 id="hh">Hermot ratkaisuerässä</h2>
-<p class="mute">Ratkaisuerä tarkoittaa yhden erän eroa lopputuloksessa (esim. 4–3 tai 5–4). Vanhemmilla kausilla pelattiin viiteen voitettuun erään, nykyään neljään.</p>
+<p class="mute">Ratkaisuerä tarkoittaa yhden erän eroa lopputuloksessa (4–3 tai 5–4). Mestaruussarjassa ja 1. divisioonassa pelataan viiteen voitettuun erään, 2. ja 3. divisioonassa neljään. Pidempi peli palkitsee tasaisuutta, ja ylemmissä sarjoissa vastustajat ovat kovempia.</p>
 <div class="two" id="nerves"></div>
 </div></section>
 
@@ -164,6 +169,12 @@ footer p{max-width:90ch}
 <div class="two" id="others"></div>
 </div></section>
 
+<section class="band" id="liigacup"><div class="wrap">
+<h2 id="ch">Liigacup</h2>
+<p class="mute" id="clede"></p>
+<div class="two" id="cup"></div>
+</div></section>
+
 <section class="band" id="maraton"><div class="wrap">
 <h2 id="mh">Maratontaulukko</h2>
 <p class="mute" id="mlede"></p>
@@ -171,7 +182,7 @@ footer p{max-width:90ch}
 </div></section>
 
 <footer class="band"><div class="wrap">
-<p>Lähteet: pirkanmaanpool.fi: maratontaulukko (päivitetty <span class="mdate"></span>), pelaajien ja joukkueiden kausisivut sekä tulosarkisto. Mukana runkosarja; cup-ottelut ja loppupelit eivät ole mukana, kuten eivät maratontaulukossakaan. Sivuston verkkoarkisto alkaa kaudesta 2001–02, joten PPP 2:n joukkuetilastot alkavat kaudesta 2003–04. PP Pahat pelasi kaudet 2024–26 nimellä PP Pahatar. Maratonsijoitusten "nyt"-arvio olettaa, että muiden pelaajien luvut ovat ennallaan.</p>
+<p>Lähteet: pirkanmaanpool.fi: maratontaulukko (päivitetty <span class="mdate"></span>), pelaajien ja joukkueiden kausisivut sekä tulosarkisto. Tilastot ovat runkosarjasta, kuten maratontaulukossakin; liigacup ja sen losers cup ovat omassa osiossaan. Loppupelit ja 9-cup eivät ole mukana. Sivuston verkkoarkisto alkaa kaudesta 2001–02, joten PPP 2:n joukkuetilastot alkavat kaudesta 2003–04. PP Pahat pelasi kaudet 2024–26 nimellä PP Pahatar. Maratonsijoitusten "nyt"-arvio olettaa, että muiden pelaajien luvut ovat ennallaan.</p>
 <p id="foot"></p>
 </div></footer>
 
@@ -292,7 +303,9 @@ $('nerves').innerHTML=P.map(p=>{
  <div class="kv"><div><span class="num">${p.decider.w}/${p.decider.n}</span><span>ratkaisuerän voitot</span></div>
  <div><span class="num">${p.sweeps}</span><span>voittoa nollapelillä, vastaavasti ${p.swept} kertaa nollattu</span></div>
  <div><span class="num">${pc(p.home.w,p.home.n)}</span><span>kotona (${p.home.w}/${p.home.n})</span></div>
- <div><span class="num">${pc(p.away.w,p.away.n)}</span><span>vieraissa (${p.away.w}/${p.away.n})</span></div></div>
+ <div><span class="num">${pc(p.away.w,p.away.n)}</span><span>vieraissa (${p.away.w}/${p.away.n})</span></div>
+ <div><span class="num">${pc(p.races['5'].w,p.races['5'].n)}</span><span>viiteen voittoon, mestis ja 1. div (${p.races['5'].w}/${p.races['5'].n}), ratkaisuerät ${p.races['5'].dec.w}/${p.races['5'].dec.n}</span></div>
+ <div><span class="num">${pc(p.races['4'].w,p.races['4'].n)}</span><span>neljään voittoon, 2. ja 3. div (${p.races['4'].w}/${p.races['4'].n}), ratkaisuerät ${p.races['4'].dec.w}/${p.races['4'].dec.n}</span></div></div>
  <p class="small" style="margin-bottom:6px">Tulokset, joita on vähintään 5. Täysi palkki on voitto, ääriviiva tappio.</p>
  <div class="bars">${bars}</div></div>`}).join('');
 
@@ -325,6 +338,21 @@ ${roster(lo)}${nxt(lo)}<p class="small">Joukkueessa pelaavat myös entiset Pahat
 <div class="card"><h3>PP Pahat (ent. PP Pahatar)</h3>
 <div class="kv"><div><span class="num">${ph.w}-${ph.d}-${ph.l}</span><span>ottelut 2024–, V-T-H</span></div><div><span class="num">${ph.gw}–${ph.gl}</span><span>pelit</span></div><div><span class="num">${ph.biggest.frames.replace('-','–')}</span><span>suurin voitto, ${esc(ph.biggest.opp)}</span></div></div>
 ${seasonRows(ph)}${legend}<h3 style="margin-top:18px">Kausi ${lab(ph.seasons[ph.seasons.length-1].season)}</h3>${roster(ph)}${nxt(ph)}</div>`;
+
+// Liigacup
+{
+const C=D.cup,cr=(r,t)=>t>1?`${r}.\u2060–\u2060${r+t-1}.`:`${r}.`,kn=k=>k==='loserscup'?'Losers cup':'Liigacup';
+const pb=C.teams.ppp2.best;
+if(pb)$('ch').textContent=`PPP 2:n paras liigacup: ${cr(pb.rank,pb.tied)} sija (${pb.years.join(', ')})`;
+$('clede').textContent=`Liigacup on joukkueiden cup, joka pelataan kerran kaudessa yleensä tammikuussa. Ensimmäisen kierroksen hävinneet jatkavat losers cupissa. Arkistossa on liigacupit vuodesta ${C.since} (2021 ei pelattu). Jos ottelu ratkeaa kesken, loput pelit keskeytetään (K); keskeytettyjä ei lasketa voitoiksi eikä tappioiksi. Liigacupin on voittanut useimmin ${C.titles[0][0]} (${C.titles[0][1]} kertaa), viimeksi ${C.last.winner.join(', ')} ${C.last.year}.`;
+const pblock=p=>{const c=C.players[p.key];return `<h3 style="margin-top:6px"><i class="dot ${p.key==='kalho'?'dk':'dl'}"></i>${esc(nm(p.name))}</h3>
+ <div class="kv"><div><span class="num">${c.w}–${c.n-c.w}</span><span>pelit (V–H)${c.unfinished?`, lisäksi ${c.unfinished} keskeytettyä`:''}</span></div><div><span class="num">${c.ef}–${c.ea}</span><span>erät</span></div><div><span class="num">${c.years}</span><span>cup-vuotta</span></div></div>
+ ${c.log.map(g=>`<div class="cg"><span>${g[8]}</span><span>${esc(nm(g[4]))}<small>${esc(g[2])} vs ${esc(g[3])}${g[1]==='loserscup'?' · losers cup':''}</small></span><span class="r ${g[7]?'l':g[5]>g[6]?'w':'l'}">${g[5]}–${g[6]}${g[7]?' K':''}</span></div>`).join('')}`};
+const trow=r=>`<div class="cg"><span>${r.year}</span><span>${kn(r.kind)}${r.name!=='PPP 2'&&r.name!=='PP Pool Looneys'?' · '+esc(r.name):''}<small>${r.matches.map(m=>`<span class="chip">${m[5]?'W.O.':esc(m[1])} ${m[2]}–${m[3]}${m[4]?' K':''}</span>`).join('')}</small></span><span class="r w">${cr(r.rank,r.tied)}<small>/ ${r.entrants}</small></span></div>`;
+const tcard=(key,title)=>{const t=C.teams[key];return `<h3 style="margin-top:22px">${title}</h3>${t.rows.length?t.rows.map(trow).join(''):`<p class="mute">Ei vielä cup-otteluita. Seuraava liigacup pelataan kaudella ${D.currentSeason.replace('-20','–')}.</p>`}`};
+$('cup').innerHTML=`<div class="card"><h3>Pelaajat</h3><p class="small">Kalho ja Lunden ovat pelanneet cupissa myös muiden PPP-joukkueiden nimissä (esim. PPPoolers 2020, PPP 42 2016).</p>${P.map(pblock).join('')}</div>
+<div class="card"><h3>Joukkueet</h3><p class="small">Sijoitus / joukkueita. Samalla kierroksella pudonneet jakavat sijan.</p>${tcard('ppp2','PPP 2')}${tcard('pahat','PP Pahat (ent. PP Pahatar)')}${tcard('looneys','PP Pool Looneys')}</div>`;
+}
 
 // Maraton
 const lg=D.league;

@@ -1,0 +1,1089 @@
+{
+ "players": {
+  "Kalho Mika": [
+   {
+    "date": "2003-01-18",
+    "kind": "liigacup",
+    "year": 2003,
+    "team": "Rub-Pool",
+    "opp_team": "BC Kardaani",
+    "opponent": "Mäki Antti",
+    "for": 3,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2004-02-21",
+    "kind": "liigacup",
+    "year": 2004,
+    "team": "Rub-Pool",
+    "opp_team": "Pispalan Köö",
+    "opponent": "Nieminen Arto",
+    "for": 4,
+    "against": 1,
+    "unfinished": false
+   },
+   {
+    "date": "2007-01-13",
+    "kind": "liigacup",
+    "year": 2007,
+    "team": "Rub-Pool",
+    "opp_team": "Pool Whales",
+    "opponent": "Hänninen Ari",
+    "for": 2,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2008-01-05",
+    "kind": "liigacup",
+    "year": 2008,
+    "team": "PC Herwood",
+    "opp_team": "Etu-9",
+    "opponent": "Honka-Hallila Jussi",
+    "for": 5,
+    "against": 3,
+    "unfinished": false
+   },
+   {
+    "date": "2009-12-12",
+    "kind": "liigacup",
+    "year": 2010,
+    "team": "PPP 2",
+    "opp_team": "PB Diesel",
+    "opponent": "Järvinen Matti",
+    "for": 2,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2012-01-21",
+    "kind": "liigacup",
+    "year": 2012,
+    "team": "PPP 2",
+    "opp_team": "Team Mallasallas",
+    "opponent": "Naparstok Ville",
+    "for": 1,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2012-12-29",
+    "kind": "liigacup",
+    "year": 2013,
+    "team": "PPP 2",
+    "opp_team": "PB Diesel",
+    "opponent": "Mustonen Sanna",
+    "for": 4,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2014-01-11",
+    "kind": "liigacup",
+    "year": 2014,
+    "team": "PPP 2",
+    "opp_team": "Kolopojat 1",
+    "opponent": "Fredriksson Jyri",
+    "for": 3,
+    "against": 2,
+    "unfinished": true
+   },
+   {
+    "date": "2015-01-10",
+    "kind": "liigacup",
+    "year": 2015,
+    "team": "PPP 2",
+    "opp_team": "Siimaseuran Säkittäjät",
+    "opponent": "Salonen Mika",
+    "for": 2,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2016-01-09",
+    "kind": "liigacup",
+    "year": 2016,
+    "team": "PPP 42",
+    "opp_team": "TVB Blues",
+    "opponent": "Lastunen Pekka",
+    "for": 1,
+    "against": 2,
+    "unfinished": true
+   },
+   {
+    "date": "2017-01-07",
+    "kind": "liigacup",
+    "year": 2017,
+    "team": "PPP 2",
+    "opp_team": "Hustlers",
+    "opponent": "Rossi Teemu",
+    "for": 2,
+    "against": 4,
+    "unfinished": true
+   },
+   {
+    "date": "2017-01-07",
+    "kind": "loserscup",
+    "year": 2017,
+    "team": "PPP 2",
+    "opp_team": "Siimaseuran Starat",
+    "opponent": "Mattila Samuli",
+    "for": 2,
+    "against": 4,
+    "unfinished": false
+   },
+   {
+    "date": "2018-01-06",
+    "kind": "liigacup",
+    "year": 2018,
+    "team": "PPP 2",
+    "opp_team": "Old Bronx 1",
+    "opponent": "Perttunen Keijo",
+    "for": 5,
+    "against": 1,
+    "unfinished": false
+   },
+   {
+    "date": "2018-01-06",
+    "kind": "liigacup",
+    "year": 2018,
+    "team": "PPP 2",
+    "opp_team": "PPP 1",
+    "opponent": "Saarela Ville",
+    "for": 3,
+    "against": 3,
+    "unfinished": true
+   },
+   {
+    "date": "2020-01-18",
+    "kind": "liigacup",
+    "year": 2020,
+    "team": "PPPoolers",
+    "opp_team": "Tampereen A-Kilta",
+    "opponent": "Mustasilta Timo",
+    "for": 5,
+    "against": 2,
+    "unfinished": false
+   },
+   {
+    "date": "2020-01-18",
+    "kind": "liigacup",
+    "year": 2020,
+    "team": "PPPoolers",
+    "opp_team": "Playboys",
+    "opponent": "Granat Nico",
+    "for": 2,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2020-01-18",
+    "kind": "loserscup",
+    "year": 2020,
+    "team": "PPPoolers",
+    "opp_team": "Tuhmat Luistimet",
+    "opponent": "Korpisaari pirkka",
+    "for": 3,
+    "against": 5,
+    "unfinished": false
+   }
+  ],
+  "Lunden Marko": [
+   {
+    "date": "2009-12-12",
+    "kind": "liigacup",
+    "year": 2010,
+    "team": "PPP 2",
+    "opp_team": "PB Diesel",
+    "opponent": "Iloranta Juha",
+    "for": 5,
+    "against": 4,
+    "unfinished": false
+   },
+   {
+    "date": "2010-11-06",
+    "kind": "liigacup",
+    "year": 2011,
+    "team": "PPP 2",
+    "opp_team": "Terapiaryhmä",
+    "opponent": "Mikkola Arttu",
+    "for": 5,
+    "against": 2,
+    "unfinished": false
+   },
+   {
+    "date": "2012-12-29",
+    "kind": "liigacup",
+    "year": 2013,
+    "team": "PPP 2",
+    "opp_team": "PB Diesel",
+    "opponent": "Heikkilä Ilari",
+    "for": 2,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2014-01-11",
+    "kind": "liigacup",
+    "year": 2014,
+    "team": "PPP 2",
+    "opp_team": "Kolopojat 1",
+    "opponent": "Käpylä Harri",
+    "for": 2,
+    "against": 4,
+    "unfinished": true
+   },
+   {
+    "date": "2015-01-10",
+    "kind": "liigacup",
+    "year": 2015,
+    "team": "PPP 2",
+    "opp_team": "Siimaseuran Säkittäjät",
+    "opponent": "Saariaho Sami",
+    "for": 5,
+    "against": 3,
+    "unfinished": false
+   },
+   {
+    "date": "2017-01-07",
+    "kind": "liigacup",
+    "year": 2017,
+    "team": "PPP 2",
+    "opp_team": "Hustlers",
+    "opponent": "Gustafsson Jesse",
+    "for": 4,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2017-01-07",
+    "kind": "loserscup",
+    "year": 2017,
+    "team": "PPP 2",
+    "opp_team": "Siimaseuran Starat",
+    "opponent": "Haikara Roni",
+    "for": 3,
+    "against": 4,
+    "unfinished": false
+   }
+  ]
+ },
+ "teams": {
+  "PPP 2": [
+   {
+    "kind": "liigacup",
+    "year": 2005,
+    "season": "2004-2005",
+    "name": "PPP 2",
+    "entrants": 27,
+    "tied": 4,
+    "rank": 5,
+    "team": "PPP 2",
+    "o": 3,
+    "v": 2,
+    "h": 1,
+    "pf": 7,
+    "pa": 4,
+    "ef": 50,
+    "ea": 28,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "W.O.",
+      "hp": 4,
+      "ap": 0,
+      "hf": 20,
+      "af": 0,
+      "spot": null,
+      "unfinished": false,
+      "wo": true
+     },
+     {
+      "round": 2,
+      "home": "Tai Jotain",
+      "away": "PPP 2",
+      "hp": 1,
+      "ap": 2,
+      "hf": 11,
+      "af": 16,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 3,
+      "home": "PC-Tasanne",
+      "away": "PPP 2",
+      "hp": 3,
+      "ap": 1,
+      "hf": 17,
+      "af": 14,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2006,
+    "season": "2005-2006",
+    "name": "PPP 2",
+    "entrants": 29,
+    "tied": 13,
+    "rank": 17,
+    "team": "PPP 2",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 1,
+    "pa": 2,
+    "ef": 15,
+    "ea": 17,
+    "matches": [
+     {
+      "round": 1,
+      "home": "Taka-9",
+      "away": "PPP 2",
+      "hp": 2,
+      "ap": 1,
+      "hf": 17,
+      "af": 15,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2007,
+    "season": "2006-2007",
+    "name": "PPP 2",
+    "entrants": 28,
+    "tied": 4,
+    "rank": 5,
+    "team": "PPP 2",
+    "o": 3,
+    "v": 2,
+    "h": 1,
+    "pf": 4,
+    "pa": 5,
+    "ef": 39,
+    "ea": 45,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "ATC Käsipallo",
+      "hp": 2,
+      "ap": 2,
+      "hf": 16,
+      "af": 15,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "PPP 2",
+      "away": "Taka-9",
+      "hp": 2,
+      "ap": 1,
+      "hf": 17,
+      "af": 15,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 3,
+      "home": "Pool Fiction",
+      "away": "PPP 2",
+      "hp": 2,
+      "ap": 0,
+      "hf": 15,
+      "af": 6,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2009,
+    "season": "2008-2009",
+    "name": "PPP 2",
+    "entrants": 26,
+    "tied": 10,
+    "rank": 17,
+    "team": "PPP 2",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 3,
+    "ef": 6,
+    "ea": 18,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "Team Lempäälä",
+      "hp": 0,
+      "ap": 3,
+      "hf": 6,
+      "af": 18,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2010,
+    "season": "2009-2010",
+    "name": "PPP 2",
+    "entrants": 22,
+    "tied": 8,
+    "rank": 9,
+    "team": "PPP 2",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 5,
+    "pa": 3,
+    "ef": 33,
+    "ea": 19,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "W.O.",
+      "hp": 4,
+      "ap": 0,
+      "hf": 20,
+      "af": 0,
+      "spot": null,
+      "unfinished": false,
+      "wo": true
+     },
+     {
+      "round": 2,
+      "home": "PPP 2",
+      "away": "PB Diesel",
+      "hp": 1,
+      "ap": 3,
+      "hf": 13,
+      "af": 19,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2011,
+    "season": "2010-2011",
+    "name": "PPP 2",
+    "entrants": 18,
+    "tied": 8,
+    "rank": 9,
+    "team": "PPP 2",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 6,
+    "pa": 2,
+    "ef": 35,
+    "ea": 15,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "W.O.",
+      "hp": 4,
+      "ap": 0,
+      "hf": 20,
+      "af": 0,
+      "spot": null,
+      "unfinished": false,
+      "wo": true
+     },
+     {
+      "round": 2,
+      "home": "PPP 2",
+      "away": "Terapiaryhmä",
+      "hp": 2,
+      "ap": 2,
+      "hf": 15,
+      "af": 15,
+      "spot": [
+       1,
+       3
+      ],
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2012,
+    "season": "2011-2012",
+    "name": "PPP 2",
+    "entrants": 26,
+    "tied": 10,
+    "rank": 17,
+    "team": "PPP 2",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 3,
+    "ef": 6,
+    "ea": 15,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "Team Mallasallas",
+      "hp": 0,
+      "ap": 3,
+      "hf": 6,
+      "af": 15,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2013,
+    "season": "2012-2013",
+    "name": "PPP 2",
+    "entrants": 24,
+    "tied": 8,
+    "rank": 17,
+    "team": "PPP 2",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 1,
+    "pa": 2,
+    "ef": 14,
+    "ea": 17,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "PB Diesel",
+      "hp": 1,
+      "ap": 2,
+      "hf": 14,
+      "af": 17,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2014,
+    "season": "2013-2014",
+    "name": "PPP 2",
+    "entrants": 27,
+    "tied": 11,
+    "rank": 17,
+    "team": "PPP 2",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 2,
+    "ef": 10,
+    "ea": 16,
+    "matches": [
+     {
+      "round": 1,
+      "home": "Kolopojat 1",
+      "away": "PPP 2",
+      "hp": 2,
+      "ap": 0,
+      "hf": 16,
+      "af": 10,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2015,
+    "season": "2014-2015",
+    "name": "PPP 2",
+    "entrants": 30,
+    "tied": 14,
+    "rank": 17,
+    "team": "PPP 2",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 1,
+    "pa": 2,
+    "ef": 13,
+    "ea": 15,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "Siimaseuran Säkittäjät",
+      "hp": 1,
+      "ap": 2,
+      "hf": 13,
+      "af": 15,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2017,
+    "season": "2016-2017",
+    "name": "PPP 2",
+    "entrants": 33,
+    "tied": 16,
+    "rank": 17,
+    "team": "PPP 2",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 4,
+    "pa": 2,
+    "ef": 30,
+    "ea": 17,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "W.O.",
+      "hp": 4,
+      "ap": 0,
+      "hf": 20,
+      "af": 0,
+      "spot": null,
+      "unfinished": false,
+      "wo": true
+     },
+     {
+      "round": 2,
+      "home": "PPP 2",
+      "away": "Hustlers",
+      "hp": 0,
+      "ap": 2,
+      "hf": 10,
+      "af": 17,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2018,
+    "season": "2017-2018",
+    "name": "PPP 2",
+    "entrants": 34,
+    "tied": 8,
+    "rank": 9,
+    "team": "PPP 2",
+    "o": 3,
+    "v": 2,
+    "h": 1,
+    "pf": 6,
+    "pa": 3,
+    "ef": 47,
+    "ea": 26,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "W.O.",
+      "hp": 4,
+      "ap": 0,
+      "hf": 20,
+      "af": 0,
+      "spot": null,
+      "unfinished": false,
+      "wo": true
+     },
+     {
+      "round": 2,
+      "home": "Old Bronx 1",
+      "away": "PPP 2",
+      "hp": 1,
+      "ap": 2,
+      "hf": 9,
+      "af": 16,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 3,
+      "home": "PPP 2",
+      "away": "PPP 1",
+      "hp": 0,
+      "ap": 2,
+      "hf": 11,
+      "af": 17,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2026,
+    "season": "2025-2026",
+    "name": "PPP 2",
+    "entrants": 28,
+    "tied": 4,
+    "rank": 5,
+    "team": "PPP 2",
+    "o": 3,
+    "v": 2,
+    "h": 1,
+    "pf": 5,
+    "pa": 3,
+    "ef": 42,
+    "ea": 37,
+    "matches": [
+     {
+      "round": 1,
+      "home": "Katastrofi",
+      "away": "PPP 2",
+      "hp": 1,
+      "ap": 2,
+      "hf": 13,
+      "af": 16,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "PPP 2",
+      "away": "Galaxie Losers",
+      "hp": 2,
+      "ap": 0,
+      "hf": 15,
+      "af": 8,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 3,
+      "home": "Sisu Biljardi",
+      "away": "PPP 2",
+      "hp": 2,
+      "ap": 1,
+      "hf": 16,
+      "af": 11,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "loserscup",
+    "year": 2017,
+    "season": "2016-2017",
+    "name": "PPP 2",
+    "entrants": 14,
+    "tied": 6,
+    "rank": 9,
+    "team": "PPP 2",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 2,
+    "ef": 5,
+    "ea": 8,
+    "matches": [
+     {
+      "round": 1,
+      "home": "Siimaseuran Starat",
+      "away": "PPP 2",
+      "hp": 2,
+      "ap": 0,
+      "hf": 8,
+      "af": 5,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   }
+  ],
+  "PP Pool Looneys": [],
+  "PP Pahat": [
+   {
+    "kind": "liigacup",
+    "year": 2025,
+    "season": "2024-2025",
+    "name": "PP Pahatar",
+    "entrants": 26,
+    "tied": 10,
+    "rank": 17,
+    "team": "PP Pahatar",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 3,
+    "ef": 8,
+    "ea": 15,
+    "matches": [
+     {
+      "round": 1,
+      "home": "BKS Starat",
+      "away": "PP Pahatar",
+      "hp": 3,
+      "ap": 0,
+      "hf": 15,
+      "af": 8,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "liigacup",
+    "year": 2026,
+    "season": "2025-2026",
+    "name": "PP Pahatar",
+    "entrants": 28,
+    "tied": 12,
+    "rank": 17,
+    "team": "PP Pahatar",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 2,
+    "ef": 13,
+    "ea": 18,
+    "matches": [
+     {
+      "round": 1,
+      "home": "Galaxie Losers",
+      "away": "PP Pahatar",
+      "hp": 2,
+      "ap": 0,
+      "hf": 18,
+      "af": 13,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "loserscup",
+    "year": 2025,
+    "season": "2024-2025",
+    "name": "PP Pahatar",
+    "entrants": 10,
+    "tied": 2,
+    "rank": 9,
+    "team": "PP Pahatar",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 1,
+    "ef": 6,
+    "ea": 8,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PP Pahatar",
+      "away": "Pooligans",
+      "hp": 0,
+      "ap": 1,
+      "hf": 6,
+      "af": 8,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "loserscup",
+    "year": 2026,
+    "season": "2025-2026",
+    "name": "PP Pahatar",
+    "entrants": 16,
+    "tied": 4,
+    "rank": 5,
+    "team": "PP Pahatar",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 1,
+    "pa": 1,
+    "ef": 12,
+    "ea": 13,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PP Pahatar",
+      "away": "Mikkolantie Pool",
+      "hp": 1,
+      "ap": 0,
+      "hf": 8,
+      "af": 5,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "PP Pahatar",
+      "away": "BKS Superit",
+      "hp": 0,
+      "ap": 1,
+      "hf": 4,
+      "af": 8,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   }
+  ]
+ },
+ "winners": {
+  "liigacup": {
+   "2002": [
+    "Playboys 2"
+   ],
+   "2003": [
+    "Playboys 1"
+   ],
+   "2004": [
+    "Playboys"
+   ],
+   "2005": [
+    "Galaxie Losers"
+   ],
+   "2006": [
+    "Playboys"
+   ],
+   "2007": [
+    "Playboys"
+   ],
+   "2008": [
+    "Playboys"
+   ],
+   "2009": [
+    "Tarhan Tökkijät"
+   ],
+   "2010": [
+    "Wirran Weijarit"
+   ],
+   "2011": [
+    "Playboys"
+   ],
+   "2012": [
+    "Pool Academy"
+   ],
+   "2013": [
+    "Playboys"
+   ],
+   "2014": [
+    "Playboys"
+   ],
+   "2015": [
+    "Hustlers"
+   ],
+   "2016": [
+    "Playboys"
+   ],
+   "2017": [
+    "Playboys"
+   ],
+   "2018": [
+    "Hustlers"
+   ],
+   "2019": [
+    "Playboys"
+   ],
+   "2020": [
+    "Playboys"
+   ],
+   "2022": [
+    "Theam Biljardiasennus"
+   ],
+   "2023": [
+    "Playboys"
+   ],
+   "2024": [
+    "Playboys"
+   ],
+   "2025": [
+    "Playboys"
+   ],
+   "2026": [
+    "Playboys"
+   ]
+  },
+  "loserscup": {
+   "2017": [
+    "Siimaseuran Starat"
+   ],
+   "2018": [
+    "Playboys"
+   ],
+   "2019": [
+    "NB-Team"
+   ],
+   "2020": [
+    "Tuhmat Luistimet"
+   ],
+   "2022": [
+    "VBK 2"
+   ],
+   "2023": [
+    "Piljardikerho"
+   ],
+   "2024": [
+    "Siima Big Stars"
+   ],
+   "2025": [
+    "BC/X"
+   ],
+   "2026": [
+    "Backyard Breakers"
+   ]
+  }
+ }
+}

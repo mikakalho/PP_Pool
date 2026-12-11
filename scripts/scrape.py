@@ -45,6 +45,8 @@ TEAMS = {
 }
 DIVISIONS = {"mestis": "Mestaruussarja", "1divari": "1. divisioona", "2divari": "2. divisioona", "3divari": "3. divisioona"}
 CURRENT = None  # kuluvan kauden alkuvuosi, asetetaan main():ssa
+INDEX_MAX = None  # hakuindeksin uusimman kauden alkuvuosi
+_MEMO = {}  # saman ajon aikana haetut sivut
 
 
 def season_year(sarja):
@@ -54,9 +56,12 @@ def season_year(sarja):
 def fetch(url, data=None, cache=True):
     """Hakee sivun. cache=False hakee aina verkosta (ja päivittää välimuistitiedoston)."""
     key = hashlib.sha1((url + "|" + (data or "")).encode()).hexdigest()[:16]
+    if key in _MEMO:
+        return _MEMO[key]
     f = RAW / f"{key}.html"
     if cache and not REFRESH and f.exists():
-        return f.read_text(encoding="utf-8")
+        _MEMO[key] = f.read_text(encoding="utf-8")
+        return _MEMO[key]
     req = urllib.request.Request(url, data=data.encode("latin-1") if data else None, headers=UA)
     for attempt in range(3):
         try:
@@ -68,6 +73,7 @@ def fetch(url, data=None, cache=True):
                 raise
             time.sleep(3)
     f.write_text(txt, encoding="utf-8")
+    _MEMO[key] = txt
     time.sleep(0.4)
     return txt
 
@@ -149,13 +155,14 @@ def links(html, script):
 # ---------------------------------------------------------------- kausien löytäminen
 def discover():
     """Palauttaa (kuluva kausi, rankinglistojen pelaajalinkit kausilta, joita hakuindeksi ei kata)."""
-    global CURRENT
+    global CURRENT, INDEX_MAX
     cur_html = fetch(BASE + "/rankinglistat.shtml", cache=False)
     cur_links = links(cur_html, "pelaaja")
     CURRENT = max(season_year(l["sarja"]) for l in cur_links)
     # Hakuindeksin uusin kausi
     indexed = [season_year(l["sarja"]) for p in PLAYERS for l in links(search(p), "pelaaja")]
     from_year = (max(indexed) if indexed else CURRENT - 3)
+    INDEX_MAX = from_year
     found = list(cur_links)
     for vuosi in range(from_year + 1, CURRENT + 1):  # kevään ranking vuosi=Y -> kausi (Y-1)-Y
         html = fetch(f"{BASE}/rankinglistat.shtml?lohko=&pva=01&kk=06&vuosi={vuosi}", cache=vuosi <= CURRENT)
@@ -261,6 +268,104 @@ def marathon():
     return date, out
 
 
+# ---------------------------------------------------------------- liigacup ja losers cup
+CUP_SCORE = re.compile(r"^(\d+)-(\d+)(?:\s*\((\d+)-(\d+)(?:,\s*(\d+)-(\d+))?\))?$")
+CUPS = {"liigacup": "liigacup.shtml", "loserscup": "loserscup.shtml"}
+
+
+def cup_years():
+    """Vuodet liigacup-sivun valikoista: {"liigacup": [2002, ...], "loserscup": [...]}. Vuosi = cupin pelivuosi."""
+    html = fetch(BASE + "/liigacup.shtml", cache=False)
+    out = {}
+    for kind, page in CUPS.items():
+        m = re.search(rf'<form action="{page}".*?</form>', html, re.S)
+        out[kind] = sorted(int(y) for y in re.findall(r'<option value="(\d{4})"', m.group(0)))
+    return out
+
+
+def cup_year(kind, year):
+    """Vuoden loppusijoitukset ja ottelut kierroksittain."""
+    html = fetch(f"{BASE}/{CUPS[kind]}?vuosi={year}", cache=year <= CURRENT)
+    standings, matches, rnd, rank = [], [], 0, None
+    for c in rows_of(html):
+        if len(c) == 1 and c[0].startswith("Kierros"):
+            rnd = int(re.sub(r"\D", "", c[0]) or 0)
+        elif len(c) >= 10 and all(re.match(r"^\d+$", x) for x in c[2:10]):
+            if c[0].rstrip(". ").isdigit():
+                rank = int(c[0].rstrip(". "))
+            standings.append({"rank": rank, "team": c[1], "o": int(c[2]), "v": int(c[3]), "h": int(c[4]),
+                              "pf": int(c[5]), "pa": int(c[6]), "ef": int(c[7]), "ea": int(c[8])})
+        elif rnd and len(c) >= 3 and c[1].startswith("-") and CUP_SCORE.match(c[2]):
+            g = [int(x) if x else None for x in CUP_SCORE.match(c[2]).groups()]
+            matches.append({"round": rnd, "home": c[0], "away": c[1].lstrip("- ").strip(), "hp": g[0], "ap": g[1],
+                            "hf": g[2], "af": g[3], "spot": g[4:] if g[4] is not None else None,
+                            "unfinished": "K" in (c[3] if len(c) > 3 else ""), "wo": "W.O." in c[1]})
+    links_ = [l for l in links(html, "(?:losers)?cuppeli")]
+    return {"kind": kind, "year": year, "season": f"{year - 1}-{year}", "standings": standings,
+            "matches": matches, "links": links_}
+
+
+def cup_match(tiedosto, koti, vieras):
+    """Ottelusivun yksittäiset pelit. tiedosto esim. liigacup2020.dat tai loserscup2020.dat."""
+    year = int(re.search(r"(\d{4})", tiedosto).group(1))
+    url = BASE + "/cgi-bin/cuppeli.cgi?" + urllib.parse.urlencode(
+        {"tiedosto": tiedosto, "koti": koti, "vieras": vieras}, encoding="latin-1")
+    html = fetch(url, cache=year <= CURRENT)
+    d = re.search(r"\((\d{2}\.\d{2}\.\d{4})\)", html)
+    games = []
+    for c in rows_of(html):
+        if len(c) >= 4 and c[0] == "" and c[2].startswith("-") and re.match(r"^\d+-\d+$", c[3]):
+            a, b = map(int, c[3].split("-"))
+            games.append({"home": c[1], "away": c[2].lstrip("- ").strip(), "hf": a, "af": b,
+                          "unfinished": "K" in (c[4] if len(c) > 4 else "")})
+    return {"date": iso(d.group(1)) if d else f"{year}-01-01", "koti": koti, "vieras": vieras, "games": games}
+
+
+def cups(years):
+    out = {"players": {p: [] for p in PLAYERS}, "teams": {t: [] for t in TEAMS}, "winners": {}}
+    aliases = {n: key for key, names in TEAMS.items() for n in names}
+    seen = set()
+    match_keys = set()  # (tiedosto, koti, vieras) joista pelaajien pelit haetaan
+    for p in PLAYERS:  # hakuindeksin tuntemat vuodet
+        for l in links(search(p), "(?:losers)?cuppeli"):
+            if re.match(r"^(liigacup|loserscup)\d{4}\.dat$", l.get("tiedosto", "")):
+                match_keys.add((l["tiedosto"], l["koti"], l["vieras"]))
+    for kind, ys in years.items():
+        out["winners"][kind] = {}
+        for y in ys:
+            cy = cup_year(kind, y)
+            if cy["standings"]:
+                out["winners"][kind][y] = [s["team"] for s in cy["standings"] if s["rank"] == 1]
+            for s in cy["standings"]:
+                if s["team"] in aliases:
+                    key = aliases[s["team"]]
+                    ms = [m for m in cy["matches"] if s["team"] in (m["home"], m["away"])]
+                    out["teams"][key].append({"kind": kind, "year": y, "season": cy["season"], "name": s["team"],
+                                              "entrants": len(cy["standings"]),
+                                              "tied": sum(x["rank"] == s["rank"] for x in cy["standings"]),
+                                              **s, "matches": ms})
+            if y > INDEX_MAX + 1:  # hakuindeksi ei tunne tätä cupia: käydään kaikki ottelut läpi
+                for l in cy["links"]:
+                    match_keys.add((l["tiedosto"], l["koti"], l["vieras"]))
+    for key in sorted(match_keys):
+        m = cup_match(*key)
+        kind = "loserscup" if key[0].startswith("losers") else "liigacup"
+        year = int(re.search(r"(\d{4})", key[0]).group(1))
+        for g in m["games"]:
+            for p in PLAYERS:
+                if p in (g["home"], g["away"]) and (key, g["home"], g["away"]) not in seen:
+                    seen.add((key, g["home"], g["away"]))
+                    home = g["home"] == p
+                    out["players"][p].append({
+                        "date": m["date"], "kind": kind, "year": year,
+                        "team": m["koti"] if home else m["vieras"], "opp_team": m["vieras"] if home else m["koti"],
+                        "opponent": g["away"] if home else g["home"], "for": g["hf"] if home else g["af"],
+                        "against": g["af"] if home else g["hf"], "unfinished": g["unfinished"]})
+    for p in PLAYERS:
+        out["players"][p].sort(key=lambda g: g["date"])
+    return out
+
+
 def write_json(name, obj):
     with open(ROOT / "data" / name, "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, ensure_ascii=False, indent=1)
@@ -297,6 +402,14 @@ def main():
             seasons.append(s)
         teams[t] = seasons
     write_json("teams.json", teams)
+
+    years = cup_years()
+    c = cups(years)
+    for p, g in c["players"].items():
+        print(f"  cup: {p} {len(g)} peliä")
+    for t, rows in c["teams"].items():
+        print(f"  cup: {t} {len(rows)} osallistumista")
+    write_json("cups.json", c)
     write_json("meta.json", {"marathon_date": m_date, "current_season": f"{CURRENT}-{CURRENT + 1}",
                              "scraped": datetime.date.today().isoformat()})
 

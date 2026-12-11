@@ -28,4 +28,6 @@ Mitä halutaan tietää:
 
 Muuta:
 - Voit tehdä tästä planistä myös .md filen, jos se helpottaa.
+- Mestaruussarjassa ja 1. divisioonassa pelataan aina 5 voittoon asti.
+- 2. ja 3. divisioonissa aina 4 voittoon asti.
 

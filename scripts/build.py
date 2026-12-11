@@ -24,6 +24,21 @@ def load(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
+# Voittoraja: mestaruussarja ja 1. divisioona viiteen voitettuun erään, 2. ja 3. divisioona neljään.
+def race_to(division):
+    return 5 if division.startswith(("Mestaruussarja", "1.")) else 4
+
+
+def check_races(players):
+    """Varoittaa peleistä, joiden tulos ei vastaa sarjatason voittorajaa (luovutuksia lukuun ottamatta)."""
+    bad = [(n, x["date"], x["division"], f'{x["for"]}-{x["against"]}') for n, g in players.items() for x in g
+           if not x["walkover"] and max(x["for"], x["against"]) != race_to(x["division"])]
+    if bad:
+        print(f"  VAROITUS: {len(bad)} peliä ei vastaa voittorajaa, esim. {bad[:3]}")
+    else:
+        print("  tarkistus ok: kaikki pelit päättyivät sarjatason voittorajaan (5 tai 4)")
+
+
 def step_for(v):
     return 10 if v < 20 else 25 if v < 100 else 50 if v < 500 else 100
 
@@ -71,6 +86,13 @@ def player_stats(name, games, mar):
     home = [x for x in g if x["home"]]
     away = [x for x in g if not x["home"]]
     old = [x for x in g if x["date"] <= MARATHON_DATE]
+    races = {}
+    for r in (5, 4):
+        rg = [x for x in g if race_to(x["division"]) == r]
+        races[r] = {"n": len(rg), "w": sum(x["win"] for x in rg), "ef": sum(x["for"] for x in rg),
+                    "ea": sum(x["against"] for x in rg),
+                    "dec": {"n": sum(1 for x in rg if abs(x["for"] - x["against"]) == 1),
+                            "w": sum(1 for x in rg if x["for"] - x["against"] == 1)}}
     best_season = max((s for s in seasons.values() if len(s["games"]) >= 8), key=lambda s: sum(s["games"]) / len(s["games"]))
     return {
         "name": name, "games_n": len(g), "wins": wins, "losses": len(g) - wins, "ef": ef, "ea": ea,
@@ -90,6 +112,7 @@ def player_stats(name, games, mar):
         "swept": sum(1 for x in g if x["for"] == 0),
         "home": {"n": len(home), "w": sum(x["win"] for x in home)},
         "away": {"n": len(away), "w": sum(x["win"] for x in away)},
+        "races": races,
         "since_marathon": {"n": len(g) - len(old), "w": wins - sum(x["win"] for x in old)},
         "marathon": mar,
         "log": [[x["date"], x["opponent"], x["for"], x["against"], 1 if x["home"] else 0, x["team"], x["season"]] for x in g],
@@ -149,6 +172,38 @@ def validate(players, mar):
         sys.exit("Data ei täsmää maratontaulukkoon, sivua ei rakennettu:\n  " + "\n  ".join(errors))
 
 
+def cup_stats(cups):
+    P = {}
+    for name, key in PLAYERS:
+        g = cups["players"][name]
+        done = [x for x in g if not x["unfinished"]]
+        P[key] = {"n": len(done), "w": sum(x["for"] > x["against"] for x in done),
+                  "unfinished": len(g) - len(done), "ef": sum(x["for"] for x in g), "ea": sum(x["against"] for x in g),
+                  "years": len({x["year"] for x in g}),
+                  "log": [[x["date"], x["kind"], x["team"], x["opp_team"], x["opponent"], x["for"], x["against"],
+                           1 if x["unfinished"] else 0, x["year"]] for x in g]}
+    T = {}
+    for name, key in TEAMS:
+        rows = sorted(cups["teams"][name], key=lambda r: (r["year"], r["kind"]))
+        lc = [r for r in rows if r["kind"] == "liigacup"]
+        best = min(lc, key=lambda r: r["rank"]) if lc else None
+        T[key] = {"rows": [{"year": r["year"], "kind": r["kind"], "name": r["name"], "rank": r["rank"],
+                            "tied": r["tied"], "entrants": r["entrants"], "o": r["o"], "v": r["v"], "h": r["h"],
+                            "matches": [[m["round"], m["away"] if m["home"] == r["name"] else m["home"],
+                                         m["hp"] if m["home"] == r["name"] else m["ap"],
+                                         m["ap"] if m["home"] == r["name"] else m["hp"],
+                                         1 if m["unfinished"] else 0, 1 if m["wo"] else 0] for m in r["matches"]]}
+                           for r in rows],
+                  "best": {"rank": best["rank"], "tied": best["tied"],
+                           "years": [r["year"] for r in lc if r["rank"] == best["rank"]]} if best else None,
+                  "liigacups": len(lc)}
+    titles = C.Counter(t for y, ts in cups["winners"]["liigacup"].items() for t in ts)
+    last_year = max(int(y) for y in cups["winners"]["liigacup"])
+    return {"players": P, "teams": T, "titles": titles.most_common(5),
+            "last": {"year": last_year, "winner": cups["winners"]["liigacup"][str(last_year)]},
+            "since": min(int(y) for y in cups["winners"]["liigacup"])}
+
+
 def main():
     global MARATHON_DATE
     meta = load("meta.json")
@@ -158,6 +213,7 @@ def main():
     teams = load("teams.json")
     mar = {m["player"]: m for m in marathon}
     validate(players, mar)
+    check_races(players)
 
     P = {}
     for name, key in PLAYERS:
@@ -209,8 +265,9 @@ def main():
     league = {"players": len(marathon), "games": sum(x["o"] for x in marathon) // 2,
               "v200": sum(x["v"] >= 200 for x in marathon), "o300": sum(x["o"] >= 300 for x in marathon)}
 
+    cup = cup_stats(load("cups.json"))
     as_of = max(p["last"]["date"] for p in P.values())
-    out = {"asOf": as_of, "marathonDate": MARATHON_DATE, "currentSeason": meta["current_season"], "players": P, "teams": T, "milestones": M,
+    out = {"asOf": as_of, "marathonDate": MARATHON_DATE, "currentSeason": meta["current_season"], "cup": cup, "players": P, "teams": T, "milestones": M,
            "top": top, "league": league}
     js = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "site" / "template.html").read_text(encoding="utf-8").replace("__DATA__", js)

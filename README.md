@@ -1,10 +1,12 @@
 # PPP-porukan pooltilastot
 
-Yksi HTML-sivu (`index.html`) Pirkanmaan Pool-liigan tilastoista: Mika Kalho, Marko Lunden sekä joukkueet PPP 2, PP Pool Looneys ja PP Pahat (ent. PP Pahatar). Data haetaan sivustolta pirkanmaanpool.fi.
+Yksi HTML-sivu (`index.html`) Pirkanmaan Pool-liigan tilastoista: Mika Kalho, Marko Lunden sekä joukkueet PPP 2, PP Pool Looneys ja PP Pahat (ent. PP Pahatar). Mukana runkosarja ja liigacup (+ losers cup). Data haetaan sivustolta pirkanmaanpool.fi.
 
 Julkaistu sivu: https://claude.ai/artifact/X7nty7D5qs7iNh52efSZ9L
 
 ## Päivitys
+
+Tuplaklikkaa **`paivita.cmd`** projektikansiossa, tai aja komentoriviltä:
 
 ```bash
 npm run update        # = scrape + build + laitetesti
@@ -17,7 +19,7 @@ Komennot erikseen:
 | Komento | Mitä tekee |
 |---|---|
 | `npm run scrape` | Hakee datan. Päättyneet kaudet tulevat välimuistista (`data/raw/`), kuluva kausi, haku ja maratontaulukko aina verkosta. `python scripts/scrape.py --refresh` hakee kaiken uudelleen. |
-| `npm run build` | Laskee tilastot ja kirjoittaa `index.html`:n pohjasta `site/template.html`. Keskeytyy, jos kerätyt pelit eivät täsmää maratontaulukon summiin. Se tarkoittaa, että jäsennin on rikki. |
+| `npm run build` | Laskee tilastot ja kirjoittaa `index.html`:n pohjasta `site/template.html`. Keskeytyy, jos kerätyt pelit eivät täsmää maratontaulukon summiin. Se tarkoittaa, että jäsennin on rikki. Varoittaa, jos pelin tulos ei vastaa sarjatason voittorajaa (mestis ja 1. div viiteen, 2. ja 3. div neljään). |
 | `npm test` | Avaa sivun 11 laite- ja selainyhdistelmällä (Chrome/Android, Safari/iOS, Firefox; läppäri, tabletti, puhelin). Tarkistaa virheet, sivuttaisvierityksen, kaavion ja haun. Kuvakaappaukset tallentuvat kansioon `tests/shots/`. |
 
 Ensimmäisellä kerralla: `npm install` (Playwright). Pythoniin ei tarvita lisäpaketteja.
@@ -25,7 +27,7 @@ Ensimmäisellä kerralla: `npm install` (Playwright). Pythoniin ei tarvita lisä
 ## Rakenne
 
 ```
-scripts/scrape.py     keräys: pelaaja- ja joukkuesivut, kaudet löytyvät hausta ja rankinglistoista
+scripts/scrape.py     keräys: pelaaja- ja joukkuesivut, liigacup; kaudet ja cup-vuodet löytyvät automaattisesti
 scripts/build.py      laskenta (merkkipaalut, putket, vastustajat, joukkueet) ja tarkistus
 site/template.html    sivun ulkoasu ja piirto (data upotetaan kohtaan __DATA__)
 data/*.json           kerätty data, gitissä (historia näkyy diffeistä)
@@ -40,6 +42,7 @@ tests/devices.js      laitetesti
 
 ## Rajaukset
 
-- Mukana vain runkosarja, kuten maratontaulukossakin. Cup-ottelut ja loppupelit eivät ole mukana.
+- Pääosa tilastoista on runkosarjasta, kuten maratontaulukossakin. Liigacup ja losers cup ovat omassa osiossaan (liigacup vuodesta 2002, losers cup vuodesta 2017; 2021 ei pelattu). Loppupelit ja 9-cup eivät ole mukana.
+- Cupissa ratkenneen ottelun loput pelit keskeytetään (K). Keskeytettyjä pelejä ei lasketa voitoiksi eikä tappioiksi.
 - Verkkoarkisto alkaa kaudesta 2001–02, ja PPP 2:n joukkuesivut kaudesta 2003–04.
 - Maratonsijoituksen "nyt"-arvio olettaa, että muiden pelaajien luvut ovat ennallaan maratontaulukon päivityksen jälkeen.
