@@ -9,7 +9,7 @@ Julkaistu sivu: https://claude.ai/artifact/X7nty7D5qs7iNh52efSZ9L
 Tuplaklikkaa **`paivita.cmd`** projektikansiossa, tai aja komentoriviltä:
 
 ```bash
-npm run update        # = scrape + build + laitetesti
+npm run update        # = scrape + build + esirenderöinti + laitetesti
 ```
 
 Tämän jälkeen pyydä Claudea julkaisemaan `index.html` samaan artifact-linkkiin. Ennen julkaisua katso tilastojen muutokset komennolla `git diff data/`, ja commitoi lopuksi.
@@ -19,7 +19,7 @@ Komennot erikseen:
 | Komento | Mitä tekee |
 |---|---|
 | `npm run scrape` | Hakee datan. Päättyneet kaudet ja ratkenneet cupit tulevat välimuistista (`data/raw/*.final.html`); kuluva kausi, cup-sivut, haku ja maratontaulukko haetaan aina verkosta eikä niitä tallenneta, joten kauden päätyttyä sen sivut haetaan kerran uudelleen. `python scripts/scrape.py --refresh` hakee kaiken uudelleen. |
-| `npm run build` | Laskee tilastot ja kirjoittaa `index.html`:n pohjasta `site/template.html`. Keskeytyy, jos kerätyt pelit eivät täsmää maratontaulukon summiin. Se tarkoittaa, että jäsennin on rikki. Varoittaa, jos pelin tulos ei vastaa sarjatason voittorajaa (mestis ja 1. div viiteen, 2. ja 3. div neljään). |
+| `npm run build` | Laskee tilastot ja kirjoittaa `index.html`:n pohjasta `site/template.html`, ja esirenderöi sen (`scripts/prerender.js`): valmiiksi piirretty sivu näyttää sisällön myös ilman JavaScriptiä, esim. puhelimen WhatsApp-esikatselussa. Samalla syntyy päivätty kopio `jaettavat/pooltilastot-VVVV-KK-PP.html` tiedostona jaettavaksi. Keskeytyy, jos kerätyt pelit eivät täsmää maratontaulukon summiin. Se tarkoittaa, että jäsennin on rikki. Varoittaa, jos pelin tulos ei vastaa sarjatason voittorajaa (mestis ja 1. div viiteen, 2. ja 3. div neljään). |
 | `npm test` | Avaa sivun 11 laite- ja selainyhdistelmällä (Chrome/Android, Safari/iOS, Firefox; läppäri, tabletti, puhelin). Tarkistaa virheet, sivuttaisvierityksen, kaavion ja haun. Kuvakaappaukset tallentuvat kansioon `tests/shots/`. |
 
 Ensimmäisellä kerralla: `npm install` (Playwright). Pythoniin ei tarvita lisäpaketteja.
@@ -28,7 +28,8 @@ Ensimmäisellä kerralla: `npm install` (Playwright). Pythoniin ei tarvita lisä
 
 ```
 scripts/scrape.py     keräys: pelaaja- ja joukkuesivut, liigacup; kaudet ja cup-vuodet löytyvät automaattisesti
-scripts/build.py      laskenta (merkkipaalut, putket, vastustajat, joukkueet) ja tarkistus
+scripts/build.py      laskenta (merkkipaalut, putket, vastustajat, joukkueet, cupit) ja tarkistus
+scripts/prerender.js  esirenderöinti ja päivätty kopio kansioon jaettavat/ (ei gitissä)
 site/template.html    sivun ulkoasu ja piirto (data upotetaan kohtaan __DATA__)
 data/*.json           kerätty data, gitissä (historia näkyy diffeistä)
 tests/devices.js      laitetesti
@@ -46,3 +47,12 @@ tests/devices.js      laitetesti
 - Cupissa ratkenneen ottelun loput pelit keskeytetään (K). Keskeytettyjä pelejä ei lasketa voitoiksi eikä tappioiksi.
 - Verkkoarkisto alkaa kaudesta 2001–02, ja PPP 2:n joukkuesivut kaudesta 2003–04.
 - Maratonsijoituksen "nyt"-arvio olettaa, että muiden pelaajien luvut ovat ennallaan maratontaulukon päivityksen jälkeen.
+
+## Jakaminen tiedostona
+
+Tiedosto on kopio sivusta keräyspäivän tiedoilla, eikä se päivity itsestään. Jokaisen päivityksen jälkeen
+lähetetään uusi tiedosto kansiosta `jaettavat/`. Tiedoston nimessä ja sivun alatunnisteessa on päiväys, joten
+vastaanottaja näkee, mikä versio on uusin.
+
+Cupit: liigacup (tammikuu) ja 9-cup (syksy) sekä kummankin losers cup. Sivuston osoitteissa vuosi tarkoittaa
+kauden päättymisvuotta: `9cup.shtml?vuosi=2027` on syksyn 2026 9-cup. Sivulla näytetään pelivuosi.

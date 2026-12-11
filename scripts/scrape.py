@@ -276,16 +276,31 @@ def marathon():
 
 # ---------------------------------------------------------------- liigacup ja losers cup
 CUP_SCORE = re.compile(r"^(\d+)-(\d+)(?:\s*\((\d+)-(\d+)(?:,\s*(\d+)-(\d+))?\))?$")
-CUPS = {"liigacup": "liigacup.shtml", "loserscup": "loserscup.shtml"}
+CUPS = {"liigacup": "liigacup.shtml", "loserscup": "loserscup.shtml", "9cup": "9cup.shtml",
+        "9loserscup": "9loserscup.shtml"}
+CUP_CGI = {"liigacup": "cuppeli.cgi", "loserscup": "cuppeli.cgi", "9cup": "9cuppeli.cgi",
+           "9loserscup": "loserscuppeli_9cup.cgi"}
+# Vuosi = kauden päättymisvuosi kaikissa cupeissa. Liigacup ja losers cup pelataan tammikuussa,
+# 9-cup syksyllä: 9cup.shtml?vuosi=2027 on syksyn 2026 cup, jonka pöytäkirjat ovat tiedostossa 9cup2026.dat.
+CUP_FILE = re.compile(r"^(liigacup|loserscup|9cup|9loserscup)(\d{4})\.dat$")
+
+
+CUP_LINK = r"(?:losers|9)?cuppeli(?:_9cup)?"
+
+
+def cup_kind_year(tiedosto):
+    kind, y = CUP_FILE.match(tiedosto).groups()
+    return kind, int(y) + (1 if kind.startswith("9") else 0)
 FINAL_ROUNDS = {"Semifinaali": 90, "Pronssiottelu": 91, "Loppuottelu": 92}
 
 
 def cup_years():
     """Vuodet liigacup-sivun valikoista: {"liigacup": [2002, ...], "loserscup": [...]}. Vuosi = cupin pelivuosi."""
-    html = fetch(BASE + "/liigacup.shtml", cache=False)
+    html = fetch(BASE + "/liigacup.shtml", cache=False) + fetch(BASE + "/9cup.shtml", cache=False)
+    # 9-cupin sivulla on lomake sekä 9cup.shtml:lle että 9loserscup.shtml:lle
     out = {}
     for kind, page in CUPS.items():
-        m = re.search(rf'<form action="{page}".*?</form>', html, re.S)
+        m = re.search(rf'<form action="{re.escape(page)}".*?</form>', html, re.S)
         out[kind] = sorted(int(y) for y in re.findall(r'<option value="(\d{4})"', m.group(0)))
     return out
 
@@ -309,17 +324,18 @@ def cup_year(kind, year):
             matches.append({"round": rnd, "home": c[0], "away": c[1].lstrip("- ").strip(), "hp": g[0], "ap": g[1],
                             "hf": g[2], "af": g[3], "spot": g[4:] if g[4] is not None else None,
                             "unfinished": "K" in (c[3] if len(c) > 3 else ""), "wo": "W.O." in c[1]})
-    links_ = [l for l in links(html, "(?:losers)?cuppeli")]
-    # Cup on ratkennut vasta, kun loppuottelulla on tulos (keskeytettykin loppuottelu on ratkennut).
-    done = any(m["round"] == FINAL_ROUNDS["Loppuottelu"] for m in matches)
+    links_ = [l for l in links(html, CUP_LINK) if CUP_FILE.match(l.get("tiedosto", ""))]
+    # Kuluvan kauden cup on ratkennut vasta, kun loppuottelulla on tulos (keskeytettykin loppuottelu
+    # on ratkennut). Aiempien kausien cupit ovat päättyneet, vaikka sivulta puuttuisi otteluluettelo.
+    done = year <= CURRENT or any(m["round"] == FINAL_ROUNDS["Loppuottelu"] for m in matches)
     return {"kind": kind, "year": year, "season": f"{year - 1}-{year}", "standings": standings,
             "matches": matches, "links": links_, "done": done}
 
 
 def cup_match(tiedosto, koti, vieras):
-    """Ottelusivun yksittäiset pelit. tiedosto esim. liigacup2020.dat tai loserscup2020.dat."""
-    year = int(re.search(r"(\d{4})", tiedosto).group(1))
-    url = BASE + "/cgi-bin/cuppeli.cgi?" + urllib.parse.urlencode(
+    """Ottelusivun yksittäiset pelit. tiedosto esim. liigacup2020.dat, loserscup2020.dat tai 9cup2026.dat."""
+    kind, year = cup_kind_year(tiedosto)
+    url = BASE + f"/cgi-bin/{CUP_CGI[kind]}?" + urllib.parse.urlencode(
         {"tiedosto": tiedosto, "koti": koti, "vieras": vieras}, encoding="latin-1")
     html = fetch(url, cache=year <= CURRENT)
     d = re.search(r"\((\d{2}\.\d{2}\.\d{4})\)", html)
@@ -338,8 +354,8 @@ def cups(years):
     seen = set()
     match_keys = set()  # (tiedosto, koti, vieras) joista pelaajien pelit haetaan
     for p in PLAYERS:  # hakuindeksin tuntemat vuodet
-        for l in links(search(p), "(?:losers)?cuppeli"):
-            if re.match(r"^(liigacup|loserscup)\d{4}\.dat$", l.get("tiedosto", "")):
+        for l in links(search(p), CUP_LINK):
+            if CUP_FILE.match(l.get("tiedosto", "")):
                 match_keys.add((l["tiedosto"], l["koti"], l["vieras"]))
     for kind, ys in years.items():
         out["winners"][kind] = {}
@@ -361,8 +377,7 @@ def cups(years):
                     match_keys.add((l["tiedosto"], l["koti"], l["vieras"]))
     for key in sorted(match_keys):
         m = cup_match(*key)
-        kind = "loserscup" if key[0].startswith("losers") else "liigacup"
-        year = int(re.search(r"(\d{4})", key[0]).group(1))
+        kind, year = cup_kind_year(key[0])
         for g in m["games"]:
             for p in PLAYERS:
                 if p in (g["home"], g["away"]) and (key, g["home"], g["away"]) not in seen:

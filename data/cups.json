@@ -112,6 +112,39 @@
     "unfinished": true
    },
    {
+    "date": "2016-10-15",
+    "kind": "9cup",
+    "year": 2017,
+    "team": "PPP 2",
+    "opp_team": "FD Semafori",
+    "opponent": "Mäkelä Tapio",
+    "for": 4,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2016-10-15",
+    "kind": "9cup",
+    "year": 2017,
+    "team": "PPP 2",
+    "opp_team": "Siimaseuran Starat",
+    "opponent": "Mattila Samuli",
+    "for": 5,
+    "against": 1,
+    "unfinished": false
+   },
+   {
+    "date": "2016-10-15",
+    "kind": "9cup",
+    "year": 2017,
+    "team": "PPP 2",
+    "opp_team": "Taka-9",
+    "opponent": "Morelius Jan",
+    "for": 3,
+    "against": 1,
+    "unfinished": true
+   },
+   {
     "date": "2017-01-07",
     "kind": "liigacup",
     "year": 2017,
@@ -156,6 +189,94 @@
     "unfinished": true
    },
    {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "Bar Backyard 1",
+    "opponent": "Herukka Marko",
+    "for": 5,
+    "against": 1,
+    "unfinished": false
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "Playboys",
+    "opponent": "Heiskanen Aki",
+    "for": 3,
+    "against": 0,
+    "unfinished": true
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "Välibaari 1",
+    "opponent": "Harainen Kalle",
+    "for": 5,
+    "against": 0,
+    "unfinished": false
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "Pooligans",
+    "opponent": "Penttinen Timo",
+    "for": 4,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "ProPool",
+    "opponent": "Jutila Jani",
+    "for": 5,
+    "against": 0,
+    "unfinished": false
+   },
+   {
+    "date": "2019-11-02",
+    "kind": "9cup",
+    "year": 2020,
+    "team": "PPPoolers",
+    "opp_team": "BCA 2",
+    "opponent": "Kolehmainen Tomi",
+    "for": 5,
+    "against": 4,
+    "unfinished": false
+   },
+   {
+    "date": "2019-11-02",
+    "kind": "9cup",
+    "year": 2020,
+    "team": "PPPoolers",
+    "opp_team": "PPP 1",
+    "opponent": "Saarela Ville",
+    "for": 5,
+    "against": 3,
+    "unfinished": false
+   },
+   {
+    "date": "2019-11-02",
+    "kind": "9cup",
+    "year": 2020,
+    "team": "PPPoolers",
+    "opp_team": "Pooligans",
+    "opponent": "Penttinen Timo",
+    "for": 4,
+    "against": 2,
+    "unfinished": true
+   },
+   {
     "date": "2020-01-18",
     "kind": "liigacup",
     "year": 2020,
@@ -185,6 +306,50 @@
     "opp_team": "Tuhmat Luistimet",
     "opponent": "Korpisaari pirkka",
     "for": 3,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2021-10-16",
+    "kind": "9cup",
+    "year": 2022,
+    "team": "PPP 4",
+    "opp_team": "Multsun Pantterit",
+    "opponent": "Puossa Kalle",
+    "for": 5,
+    "against": 3,
+    "unfinished": false
+   },
+   {
+    "date": "2022-10-15",
+    "kind": "9cup",
+    "year": 2023,
+    "team": "PPP All Stars",
+    "opp_team": "BKS Starat",
+    "opponent": "Saariaho Sami",
+    "for": 2,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2026-10-10",
+    "kind": "9cup",
+    "year": 2027,
+    "team": "PP Pool Looneys",
+    "opp_team": "Allaspojat",
+    "opponent": "Pikkarainen Heikki",
+    "for": 5,
+    "against": 3,
+    "unfinished": false
+   },
+   {
+    "date": "2026-10-10",
+    "kind": "9cup",
+    "year": 2027,
+    "team": "PP Pool Looneys",
+    "opp_team": "Nekapool 2",
+    "opponent": "Räisänen Sami",
+    "for": 4,
     "against": 5,
     "unfinished": false
    }
@@ -246,6 +411,17 @@
     "unfinished": false
    },
    {
+    "date": "2015-10-17",
+    "kind": "9cup",
+    "year": 2016,
+    "team": "Paalu",
+    "opp_team": "BC Old Factory",
+    "opponent": "Luoma Anssi",
+    "for": 4,
+    "against": 4,
+    "unfinished": true
+   },
+   {
     "date": "2017-01-07",
     "kind": "liigacup",
     "year": 2017,
@@ -265,6 +441,127 @@
     "opponent": "Haikara Roni",
     "for": 3,
     "against": 4,
+    "unfinished": false
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "Bar Backyard 1",
+    "opponent": "Mattila Elina",
+    "for": 5,
+    "against": 1,
+    "unfinished": false
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "Playboys",
+    "opponent": "Kivelä Jesse",
+    "for": 2,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "Välibaari 1",
+    "opponent": "Himanen Juhani",
+    "for": 3,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "Pooligans",
+    "opponent": "Järvinen Olli",
+    "for": 3,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2018-11-03",
+    "kind": "9cup",
+    "year": 2019,
+    "team": "PPP 2",
+    "opp_team": "ProPool",
+    "opponent": "Nuolikoski Raine",
+    "for": 4,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2019-11-02",
+    "kind": "9cup",
+    "year": 2020,
+    "team": "PPP 4",
+    "opp_team": "Hustlers",
+    "opponent": "Gustafsson Jesse",
+    "for": 4,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2021-10-16",
+    "kind": "9cup",
+    "year": 2022,
+    "team": "PPP 4",
+    "opp_team": "Multsun Pantterit",
+    "opponent": "Jylhä Timo",
+    "for": 3,
+    "against": 5,
+    "unfinished": false
+   },
+   {
+    "date": "2024-10-12",
+    "kind": "9cup",
+    "year": 2025,
+    "team": "PPP 2",
+    "opp_team": "Galaxie Losers",
+    "opponent": "Räisänen Sami",
+    "for": 5,
+    "against": 2,
+    "unfinished": false
+   },
+   {
+    "date": "2024-10-12",
+    "kind": "9cup",
+    "year": 2025,
+    "team": "PPP 2",
+    "opp_team": "The Biljardiasennus",
+    "opponent": "Autero Einari",
+    "for": 5,
+    "against": 3,
+    "unfinished": false
+   },
+   {
+    "date": "2024-10-12",
+    "kind": "9cup",
+    "year": 2025,
+    "team": "PPP 2",
+    "opp_team": "VBK 1",
+    "opponent": "Ghaleb Mir",
+    "for": 3,
+    "against": 1,
+    "unfinished": true
+   },
+   {
+    "date": "2026-10-10",
+    "kind": "9cup",
+    "year": 2027,
+    "team": "PP Pool Looneys",
+    "opp_team": "Allaspojat",
+    "opponent": "Koivula Jarmo",
+    "for": 5,
+    "against": 2,
     "unfinished": false
    }
   ]
@@ -853,9 +1150,373 @@
       "wo": false
      }
     ]
+   },
+   {
+    "kind": "9cup",
+    "year": 2017,
+    "season": "2016-2017",
+    "name": "PPP 2",
+    "entrants": 26,
+    "tied": 4,
+    "done": true,
+    "rank": 5,
+    "team": "PPP 2",
+    "o": 3,
+    "v": 2,
+    "h": 1,
+    "pf": 4,
+    "pa": 5,
+    "ef": 41,
+    "ea": 36,
+    "matches": [
+     {
+      "round": 1,
+      "home": "Siimaseuran Starat",
+      "away": "PPP 2",
+      "hp": 1,
+      "ap": 2,
+      "hf": 11,
+      "af": 14,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "Taka-9",
+      "away": "PPP 2",
+      "hp": 1,
+      "ap": 2,
+      "hf": 7,
+      "af": 15,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 3,
+      "home": "PPP 2",
+      "away": "FD Semafori",
+      "hp": 0,
+      "ap": 3,
+      "hf": 12,
+      "af": 18,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9cup",
+    "year": 2019,
+    "season": "2018-2019",
+    "name": "PPP 2",
+    "entrants": 30,
+    "tied": 1,
+    "done": true,
+    "rank": 4,
+    "team": "PPP 2",
+    "o": 5,
+    "v": 3,
+    "h": 2,
+    "pf": 7,
+    "pa": 8,
+    "ef": 71,
+    "ea": 54,
+    "matches": []
+   },
+   {
+    "kind": "9cup",
+    "year": 2022,
+    "season": "2021-2022",
+    "name": "PPP 2",
+    "entrants": 27,
+    "tied": 8,
+    "done": true,
+    "rank": 9,
+    "team": "PPP 2",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 3,
+    "pa": 3,
+    "ef": 22,
+    "ea": 31,
+    "matches": [
+     {
+      "round": 1,
+      "home": "Ratsumestari 2",
+      "away": "PPP 2",
+      "hp": 1,
+      "ap": 3,
+      "hf": 15,
+      "af": 16,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "Theam Biljardiasennus",
+      "away": "PPP 2",
+      "hp": 2,
+      "ap": 0,
+      "hf": 16,
+      "af": 6,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9cup",
+    "year": 2025,
+    "season": "2024-2025",
+    "name": "PPP 2",
+    "entrants": 28,
+    "tied": 4,
+    "done": true,
+    "rank": 5,
+    "team": "PPP 2",
+    "o": 3,
+    "v": 2,
+    "h": 1,
+    "pf": 5,
+    "pa": 4,
+    "ef": 48,
+    "ea": 33,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "The Biljardiasennus",
+      "hp": 2,
+      "ap": 0,
+      "hf": 16,
+      "af": 8,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "PPP 2",
+      "away": "VBK 1",
+      "hp": 2,
+      "ap": 1,
+      "hf": 16,
+      "af": 8,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 3,
+      "home": "Galaxie Losers",
+      "away": "PPP 2",
+      "hp": 3,
+      "ap": 1,
+      "hf": 17,
+      "af": 16,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9cup",
+    "year": 2026,
+    "season": "2025-2026",
+    "name": "PPP 2",
+    "entrants": 26,
+    "tied": 10,
+    "done": true,
+    "rank": 17,
+    "team": "PPP 2",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 2,
+    "ef": 9,
+    "ea": 15,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "Sisu Biljardi",
+      "hp": 0,
+      "ap": 2,
+      "hf": 9,
+      "af": 15,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9loserscup",
+    "year": 2022,
+    "season": "2021-2022",
+    "name": "PPP 2",
+    "entrants": 18,
+    "tied": 8,
+    "done": true,
+    "rank": 9,
+    "team": "PPP 2",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 2,
+    "pa": 2,
+    "ef": 18,
+    "ea": 10,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PPP 2",
+      "away": "W.O.",
+      "hp": 2,
+      "ap": 0,
+      "hf": 10,
+      "af": 0,
+      "spot": null,
+      "unfinished": false,
+      "wo": true
+     },
+     {
+      "round": 2,
+      "home": "PPP 2",
+      "away": "PC-Tasanne",
+      "hp": 0,
+      "ap": 2,
+      "hf": 8,
+      "af": 10,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9loserscup",
+    "year": 2026,
+    "season": "2025-2026",
+    "name": "PPP 2",
+    "entrants": 14,
+    "tied": 1,
+    "done": true,
+    "rank": 2,
+    "team": "PPP 2",
+    "o": 4,
+    "v": 3,
+    "h": 1,
+    "pf": 4,
+    "pa": 2,
+    "ef": 32,
+    "ea": 27,
+    "matches": [
+     {
+      "round": 1,
+      "home": "KööGB",
+      "away": "PPP 2",
+      "hp": 0,
+      "ap": 1,
+      "hf": 7,
+      "af": 9,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "PP Pahatar",
+      "away": "PPP 2",
+      "hp": 0,
+      "ap": 1,
+      "hf": 5,
+      "af": 8,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 90,
+      "home": "Underdogs",
+      "away": "PPP 2",
+      "hp": 1,
+      "ap": 1,
+      "hf": 6,
+      "af": 7,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     },
+     {
+      "round": 92,
+      "home": "PPP 2",
+      "away": "Pool Room Pooligans",
+      "hp": 1,
+      "ap": 1,
+      "hf": 8,
+      "af": 9,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
    }
   ],
-  "PP Pool Looneys": [],
+  "PP Pool Looneys": [
+   {
+    "kind": "9cup",
+    "year": 2027,
+    "season": "2026-2027",
+    "name": "PP Pool Looneys",
+    "entrants": 31,
+    "tied": 8,
+    "done": true,
+    "rank": 9,
+    "team": "PP Pool Looneys",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 2,
+    "pa": 3,
+    "ef": 29,
+    "ea": 28,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PP Pool Looneys",
+      "away": "Allaspojat",
+      "hp": 2,
+      "ap": 0,
+      "hf": 16,
+      "af": 10,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "PP Pool Looneys",
+      "away": "Nekapool 2",
+      "hp": 0,
+      "ap": 3,
+      "hf": 13,
+      "af": 18,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   }
+  ],
   "PP Pahat": [
    {
     "kind": "liigacup",
@@ -996,6 +1657,222 @@
       "wo": false
      }
     ]
+   },
+   {
+    "kind": "9cup",
+    "year": 2025,
+    "season": "2024-2025",
+    "name": "PP Pahatar",
+    "entrants": 28,
+    "tied": 12,
+    "done": true,
+    "rank": 17,
+    "team": "PP Pahatar",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 1,
+    "pa": 3,
+    "ef": 15,
+    "ea": 17,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PP Pahatar",
+      "away": "Mustempi Ysi",
+      "hp": 1,
+      "ap": 3,
+      "hf": 15,
+      "af": 17,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9cup",
+    "year": 2026,
+    "season": "2025-2026",
+    "name": "PP Pahatar",
+    "entrants": 26,
+    "tied": 10,
+    "done": true,
+    "rank": 17,
+    "team": "PP Pahatar",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 3,
+    "ef": 12,
+    "ea": 17,
+    "matches": [
+     {
+      "round": 1,
+      "home": "BKS Starat",
+      "away": "PP Pahatar",
+      "hp": 3,
+      "ap": 0,
+      "hf": 17,
+      "af": 12,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9cup",
+    "year": 2027,
+    "season": "2026-2027",
+    "name": "PP Pahat",
+    "entrants": 31,
+    "tied": 15,
+    "done": true,
+    "rank": 17,
+    "team": "PP Pahat",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 1,
+    "pa": 3,
+    "ef": 14,
+    "ea": 17,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PP Pahat",
+      "away": "Keppi ja Pallo",
+      "hp": 1,
+      "ap": 3,
+      "hf": 14,
+      "af": 17,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9loserscup",
+    "year": 2025,
+    "season": "2024-2025",
+    "name": "PP Pahatar",
+    "entrants": 12,
+    "tied": 4,
+    "done": true,
+    "rank": 5,
+    "team": "PP Pahatar",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 1,
+    "pa": 2,
+    "ef": 15,
+    "ea": 15,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PP Pahatar",
+      "away": "BCA 2",
+      "hp": 1,
+      "ap": 0,
+      "hf": 8,
+      "af": 5,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "Allaspojat",
+      "away": "PP Pahatar",
+      "hp": 2,
+      "ap": 0,
+      "hf": 10,
+      "af": 7,
+      "spot": null,
+      "unfinished": false,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9loserscup",
+    "year": 2026,
+    "season": "2025-2026",
+    "name": "PP Pahatar",
+    "entrants": 14,
+    "tied": 4,
+    "done": true,
+    "rank": 5,
+    "team": "PP Pahatar",
+    "o": 2,
+    "v": 1,
+    "h": 1,
+    "pf": 1,
+    "pa": 1,
+    "ef": 14,
+    "ea": 15,
+    "matches": [
+     {
+      "round": 1,
+      "home": "PP Pahatar",
+      "away": "Small Boys",
+      "hp": 1,
+      "ap": 0,
+      "hf": 9,
+      "af": 7,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     },
+     {
+      "round": 2,
+      "home": "PP Pahatar",
+      "away": "PPP 2",
+      "hp": 0,
+      "ap": 1,
+      "hf": 5,
+      "af": 8,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
+   },
+   {
+    "kind": "9loserscup",
+    "year": 2027,
+    "season": "2026-2027",
+    "name": "PP Pahat",
+    "entrants": 14,
+    "tied": 6,
+    "done": true,
+    "rank": 9,
+    "team": "PP Pahat",
+    "o": 1,
+    "v": 0,
+    "h": 1,
+    "pf": 0,
+    "pa": 1,
+    "ef": 6,
+    "ea": 9,
+    "matches": [
+     {
+      "round": 1,
+      "home": "Allaspojat",
+      "away": "PP Pahat",
+      "hp": 1,
+      "ap": 0,
+      "hf": 9,
+      "af": 6,
+      "spot": null,
+      "unfinished": true,
+      "wo": false
+     }
+    ]
    }
   ]
  },
@@ -1101,6 +1978,76 @@
    ],
    "2026": [
     "Backyard Breakers"
+   ]
+  },
+  "9cup": {
+   "2016": [
+    "Hustlers"
+   ],
+   "2017": [
+    "Hustlers"
+   ],
+   "2018": [
+    "Hustlers"
+   ],
+   "2019": [
+    "Playboys"
+   ],
+   "2020": [
+    "Hustlers"
+   ],
+   "2022": [
+    "Playboys"
+   ],
+   "2023": [
+    "Playboys"
+   ],
+   "2024": [
+    "Musta Ysi"
+   ],
+   "2025": [
+    "Playboys"
+   ],
+   "2026": [
+    "Sisu Biljardi"
+   ],
+   "2027": [
+    "Sisu Biljardi"
+   ]
+  },
+  "9loserscup": {
+   "2016": [
+    "Veruke"
+   ],
+   "2017": [
+    "PB Diesel"
+   ],
+   "2018": [
+    "PPP 1"
+   ],
+   "2019": [
+    "Piljardikerho"
+   ],
+   "2020": [
+    "TVB Blues"
+   ],
+   "2022": [
+    "Ratsumestari 1"
+   ],
+   "2023": [
+    "BKS Starat"
+   ],
+   "2024": [
+    "Galaxie Losers"
+   ],
+   "2025": [
+    "The Biljardiasennus"
+   ],
+   "2026": [
+    "Pool Room Pooligans"
+   ],
+   "2027": [
+    "Mikkolantie Pool"
    ]
   }
  }

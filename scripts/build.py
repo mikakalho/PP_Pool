@@ -182,6 +182,16 @@ def validate(players, mar):
         sys.exit("Data ei täsmää maratontaulukkoon, sivua ei rakennettu:\n  " + "\n  ".join(errors))
 
 
+def family(kind):
+    """liigacup + losers cup -> liigacup, 9-cup + sen losers cup -> 9cup"""
+    return "9cup" if kind.startswith("9") else "liigacup"
+
+
+def played(kind, year):
+    """Cupin pelivuosi: liigacup tammikuussa kauden päättymisvuonna, 9-cup syksyllä edellisenä vuonna."""
+    return year - 1 if kind.startswith("9") else year
+
+
 def cup_stats(cups):
     P = {}
     for name, key in PLAYERS:
@@ -189,15 +199,23 @@ def cup_stats(cups):
         done = [x for x in g if not x["unfinished"]]
         P[key] = {"n": len(done), "w": sum(x["for"] > x["against"] for x in done),
                   "unfinished": len(g) - len(done), "ef": sum(x["for"] for x in g), "ea": sum(x["against"] for x in g),
-                  "years": len({x["year"] for x in g}),
+                  "years": len({(x["kind"].startswith("9"), x["year"]) for x in g}),
+                  "by": {c: {"n": sum(1 for x in done if family(x["kind"]) == c),
+                             "w": sum(x["for"] > x["against"] for x in done if family(x["kind"]) == c)}
+                         for c in ("liigacup", "9cup")},
                   "log": [[x["date"], x["kind"], x["team"], x["opp_team"], x["opponent"], x["for"], x["against"],
                            1 if x["unfinished"] else 0, x["year"]] for x in g]}
     T = {}
     for name, key in TEAMS:
-        rows = sorted(cups["teams"][name], key=lambda r: (r["year"], r["kind"]))
+        rows = sorted(cups["teams"][name], key=lambda r: (played(r["kind"], r["year"]), r["kind"]))
+
+        def best_of(kind):
+            lc = [r for r in rows if r["kind"] == kind and r.get("done", True)]
+            b = min(lc, key=lambda r: r["rank"]) if lc else None
+            return {"rank": b["rank"], "tied": b["tied"],
+                    "years": [played(kind, r["year"]) for r in lc if r["rank"] == b["rank"]]} if b else None
         lc = [r for r in rows if r["kind"] == "liigacup" and r.get("done", True)]
-        best = min(lc, key=lambda r: r["rank"]) if lc else None
-        T[key] = {"rows": [{"year": r["year"], "kind": r["kind"], "name": r["name"], "rank": r["rank"],
+        T[key] = {"rows": [{"year": played(r["kind"], r["year"]), "kind": r["kind"], "name": r["name"], "rank": r["rank"],
                             "tied": r["tied"], "entrants": r["entrants"], "o": r["o"], "v": r["v"], "h": r["h"],
                             "done": r.get("done", True),
                             "matches": [[m["round"], m["away"] if m["home"] == r["name"] else m["home"],
@@ -205,14 +223,17 @@ def cup_stats(cups):
                                          m["ap"] if m["home"] == r["name"] else m["hp"],
                                          1 if m["unfinished"] else 0, 1 if m["wo"] else 0] for m in r["matches"]]}
                            for r in rows],
-                  "best": {"rank": best["rank"], "tied": best["tied"],
-                           "years": [r["year"] for r in lc if r["rank"] == best["rank"]]} if best else None,
-                  "liigacups": len(lc)}
-    titles = C.Counter(t for y, ts in cups["winners"]["liigacup"].items() for t in ts)
-    last_year = max(int(y) for y in cups["winners"]["liigacup"])  # vain ratkenneet cupit
-    return {"players": P, "teams": T, "titles": titles.most_common(5),
-            "last": {"year": last_year, "winner": cups["winners"]["liigacup"][str(last_year)]},
-            "since": min(int(y) for y in cups["winners"]["liigacup"])}
+                  "best": best_of("liigacup"), "best9": best_of("9cup"), "best9l": best_of("9loserscup"),
+                  "bestl": best_of("loserscup"), "liigacups": len(lc)}
+
+    def summary(kind):  # vain ratkenneet cupit ovat voittajalistassa
+        w = cups["winners"].get(kind) or {"0": []}
+        titles = C.Counter(t for y, ts in w.items() for t in ts)
+        last = max(int(y) for y in w)
+        return {"titles": titles.most_common(5), "last": {"year": played(kind, last), "winner": w[str(last)]},
+                "since": played(kind, min(int(y) for y in w))}
+    s8, s9 = summary("liigacup"), summary("9cup")
+    return {"players": P, "teams": T, **s8, "nine": s9}
 
 
 def main():

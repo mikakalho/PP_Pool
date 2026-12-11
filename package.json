@@ -4,9 +4,10 @@
   "description": "PPP-porukan pooltilastot: keräys pirkanmaanpool.fi:stä, laskenta ja yksi HTML-sivu",
   "scripts": {
     "scrape": "python scripts/scrape.py",
-    "build": "python scripts/build.py",
+    "build": "python scripts/build.py && node scripts/prerender.js",
     "test": "node tests/devices.js",
-    "update": "python scripts/scrape.py && python scripts/build.py && node tests/devices.js"
+    "prerender": "node scripts/prerender.js",
+    "update": "python scripts/scrape.py && python scripts/build.py && node scripts/prerender.js && node tests/devices.js"
   },
   "devDependencies": {
     "playwright": "1.62.1"

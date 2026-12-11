@@ -7,3 +7,5 @@ tests/shots/
 # Python
 __pycache__/
 *.pyc
+# Päivätyt kopiot jaettavaksi (syntyvät päivityksessä)
+jaettavat/

@@ -4,5 +4,9 @@ rem Aja tuplaklikkaamalla tai komentorivilta. Julkaisu artifact-linkkiin: pyyda 
 cd /d "%~dp0"
 call npm run update
 echo.
-if errorlevel 1 (echo PAIVITYS EPAONNISTUI - katso virheet ylta.) else (echo Valmis. Muutokset: git diff --stat data/)
+if errorlevel 1 (echo PAIVITYS EPAONNISTUI - katso virheet ylta.) else (
+  echo Valmis. Jaettava tiedosto on kansiossa jaettavat\ - laheta uusin.
+  echo Muutokset: git diff --stat data/
+  start "" "%~dp0jaettavat"
+)
 pause
