@@ -1,0 +1,31 @@
+Alla on sivusto, missä on listattu kaikki pelit Pool-liigan maratontaulukkoon 1990-2025 ( taulukko päivitetty 31.07.2025).
+Haluan, että teet mielenkiintoisen ja hyvällä designilla html sivuston, jota voin jakaa kavereille, joita tämä myös kiinnostaa.
+
+Tee ehdotus.
+
+URLs:
+- Pääsivu: https://www.pirkanmaanpool.fi/index.shtml
+- Maratooni taulukko: https://www.pirkanmaanpool.fi/maratonranking.shtml
+
+Kiinnostuksen kohteet
+Joukkueet:
+- PPP2
+- PP Pool Looneys
+- PP Pahat
+
+Ihmiset:
+- Mika Kalho
+- Marko Lunden
+
+Mitä halutaan tietää:
+- Kiinnostavia tilastoja
+- Seuraavia merkkipaaluja: esim.  tasa satalukuja pelien määrissä, voitetuissa peleissä tai voitetuissa erissä
+- Voittoputkia
+- Ketä vastaan pelannut eniten
+- yms mielenkiintoista
+
+- Missä muodossa: HTML
+
+Muuta:
+- Voit tehdä tästä planistä myös .md filen, jos se helpottaa.
+

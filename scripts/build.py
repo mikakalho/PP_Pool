@@ -1,0 +1,197 @@
+"""Laskee tilastot data/*.json -tiedostoista ja kirjoittaa index.html:n site/template.html:n pohjalta.
+
+Käyttö:  python scripts/build.py
+"""
+import json
+import collections as C
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+MARATHON_DATE = "2025-07-31"
+PLAYERS = [("Kalho Mika", "kalho"), ("Lunden Marko", "lunden")]
+TEAMS = [("PPP 2", "ppp2"), ("PP Pool Looneys", "looneys"), ("PP Pahat", "pahat")]
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def step_for(v):
+    return 10 if v < 20 else 25 if v < 100 else 50 if v < 500 else 100
+
+
+def milestone(who, kind, label, v, step=None):
+    s = step or step_for(v)
+    nxt = (v // s + 1) * s
+    return {"who": who, "kind": kind, "label": label, "now": v, "next": nxt, "prev": nxt - s, "left": nxt - v}
+
+
+def streaks(seq, key, ok):
+    """Pisin putki, jossa ok(x) pätee. Palauttaa (pituus, alku, loppu, nykyinen)."""
+    best, cur, start = (0, None, None), 0, None
+    for x in seq:
+        if ok(x):
+            cur += 1
+            if cur == 1:
+                start = x[key]
+            if cur > best[0]:
+                best = (cur, start, x[key])
+        else:
+            cur = 0
+    return {"n": best[0], "from": best[1], "to": best[2], "current": cur}
+
+
+def player_stats(name, games, mar):
+    g = games
+    wins = sum(x["win"] for x in g)
+    ef, ea = sum(x["for"] for x in g), sum(x["against"] for x in g)
+    seasons = C.OrderedDict()
+    for x in g:
+        s = seasons.setdefault(x["season"], {"season": x["season"], "team": x["team"], "division": x["division"], "games": []})
+        s["games"].append(1 if x["win"] else 0)
+    opp = C.defaultdict(lambda: {"n": 0, "w": 0, "ef": 0, "ea": 0, "last": ""})
+    for x in g:
+        o = opp[x["opponent"]]
+        o["n"] += 1; o["w"] += x["win"]; o["ef"] += x["for"]; o["ea"] += x["against"]; o["last"] = x["date"]
+    olist = [{"name": k, **v} for k, v in opp.items()]
+    most = sorted(olist, key=lambda o: (-o["n"], -o["w"]))[:10]
+    q = [o for o in olist if o["n"] >= 3]
+    best = sorted(q, key=lambda o: (-o["w"] / o["n"], -o["n"], -(o["ef"] - o["ea"])))[:5]
+    worst = sorted(q, key=lambda o: (o["w"] / o["n"], -o["n"], o["ef"] - o["ea"]))[:5]
+    scores = C.Counter(f'{x["for"]}-{x["against"]}' for x in g)
+    dec = [x for x in g if abs(x["for"] - x["against"]) == 1]
+    home = [x for x in g if x["home"]]
+    away = [x for x in g if not x["home"]]
+    old = [x for x in g if x["date"] <= MARATHON_DATE]
+    best_season = max((s for s in seasons.values() if len(s["games"]) >= 8), key=lambda s: sum(s["games"]) / len(s["games"]))
+    return {
+        "name": name, "games_n": len(g), "wins": wins, "losses": len(g) - wins, "ef": ef, "ea": ea,
+        "seasons_n": mar["k"] + len({x["season"] for x in g if x["date"] > MARATHON_DATE}),
+        "teams": list(dict.fromkeys(x["team"] for x in g)),
+        "first": g[0], "last": g[-1],
+        "first_win": next(x for x in g if x["win"]),
+        "seasons": list(seasons.values()),
+        "best_season": {"season": best_season["season"], "team": best_season["team"],
+                         "w": sum(best_season["games"]), "n": len(best_season["games"])},
+        "win_streak": streaks(g, "date", lambda x: x["win"]),
+        "loss_streak": streaks(g, "date", lambda x: not x["win"]),
+        "opponents_n": len(olist), "most": most, "best": best, "worst": worst,
+        "scores": scores.most_common(),
+        "decider": {"n": len(dec), "w": sum(x["win"] for x in dec)},
+        "sweeps": sum(1 for x in g if x["win"] and x["against"] == 0),
+        "swept": sum(1 for x in g if x["for"] == 0),
+        "home": {"n": len(home), "w": sum(x["win"] for x in home)},
+        "away": {"n": len(away), "w": sum(x["win"] for x in away)},
+        "since_marathon": {"n": len(g) - len(old), "w": wins - sum(x["win"] for x in old)},
+        "marathon": mar,
+        "log": [[x["date"], x["opponent"], x["for"], x["against"], 1 if x["home"] else 0, x["team"], x["season"]] for x in g],
+    }
+
+
+def team_stats(key, seasons):
+    ms = [m for s in seasons for m in s["matches"] if m["played"]]
+    res = lambda m: "W" if m["for"] > m["against"] else "D" if m["for"] == m["against"] else "L"
+    rows = []
+    for s in seasons:
+        mm = [m for m in s["matches"] if m["played"]]
+        c = C.Counter(res(m) for m in mm)
+        rows.append({"season": s["season"], "name": s["team"], "division": s["division"], "p": len(mm),
+                     "sched": len(s["matches"]), "w": c["W"], "d": c["D"], "l": c["L"],
+                     "gf": sum(m["for"] for m in mm), "ga": sum(m["against"] for m in mm)})
+    pl = C.defaultdict(lambda: {"n": 0, "w": 0, "ef": 0, "ea": 0, "seasons": set()})
+    for m in ms:
+        for g in m["games"]:
+            r = pl[g["player"]]
+            r["n"] += 1; r["w"] += g["for"] > g["against"]; r["ef"] += g["for"]; r["ea"] += g["against"]; r["seasons"].add(m["season"])
+    players = sorted(({"name": k, "n": v["n"], "w": v["w"], "ef": v["ef"], "ea": v["ea"], "seasons": len(v["seasons"])}
+                      for k, v in pl.items()), key=lambda p: -p["n"])
+    diff = lambda m: (m["for"] - m["against"], (m.get("frames_for") or 0) - (m.get("frames_against") or 0))
+    big = max((m for m in ms if not m["walkover"]), key=diff)
+    c = C.Counter(res(m) for m in ms)
+    opp = C.Counter(m["opponent"] for m in ms).most_common(5)
+    last = seasons[-1]
+    upcoming = [m for m in last["matches"] if not m["played"]]
+    return {
+        "key": key, "seasons": rows, "p": len(ms), "w": c["W"], "d": c["D"], "l": c["L"],
+        "gw": sum(m["for"] for m in ms), "gl": sum(m["against"] for m in ms),
+        "win_streak": streaks(ms, "date", lambda m: res(m) == "W"),
+        "unbeaten": streaks(ms, "date", lambda m: res(m) != "L"),
+        "biggest": {"date": big["date"], "opp": big["opponent"], "score": f'{big["for"]}-{big["against"]}',
+                    "frames": f'{big.get("frames_for")}-{big.get("frames_against")}'},
+        "opponents": opp, "players": players[:8], "players_n": len(players),
+        "roster": last["roster"],
+        "recent": [[m["date"], m["opponent"], m["for"], m["against"], 1 if m["home"] else 0] for m in ms[-8:]],
+        "next": [[m["date"], m["opponent"], 1 if m["home"] else 0] for m in upcoming[:3]],
+    }
+
+
+def main():
+    marathon = load("marathon.json")
+    players = load("players.json")
+    teams = load("teams.json")
+    mar = {m["player"]: m for m in marathon}
+
+    P = {}
+    for name, key in PLAYERS:
+        P[key] = player_stats(name, players[name], mar[name])
+        P[key]["key"] = key
+
+    T = {key: team_stats(key, teams[name]) | {"name": name} for name, key in TEAMS}
+
+    # Kalho + Lunden samassa PPP 2:n ottelussa
+    both = [m for s in teams["PPP 2"] for m in s["matches"] if m["played"]
+            and {"Kalho Mika", "Lunden Marko"} <= {g["player"] for g in m["games"]}]
+    duo_games = [g for m in both for g in m["games"] if g["player"] in ("Kalho Mika", "Lunden Marko")]
+    T["ppp2"]["duo"] = {"n": len(both), "w": sum(m["for"] > m["against"] for m in both),
+                        "d": sum(m["for"] == m["against"] for m in both),
+                        "both_won": sum(1 for m in both if all(g["for"] > g["against"] for g in m["games"]
+                                        if g["player"] in ("Kalho Mika", "Lunden Marko"))),
+                        "gw": sum(g["for"] > g["against"] for g in duo_games), "gn": len(duo_games)}
+
+    # Merkkipaalut
+    M = []
+    for key, p in P.items():
+        who = p["name"].split()[1] + " " + p["name"].split()[0]
+        M += [milestone(who, "player", "voittoa", p["wins"]),
+              milestone(who, "player", "pelattua peliä", p["games_n"]),
+              milestone(who, "player", "voitettua erää", p["ef"]),
+              milestone(who, "player", "kautta liigassa", p["seasons_n"], 5)]
+    for key, t in T.items():
+        if t["p"] >= 50:
+            M += [milestone(t["name"], "team", "ottelua", t["p"]),
+                  milestone(t["name"], "team", "voitettua ottelua", t["w"]),
+                  milestone(t["name"], "team", "pelivoittoa", t["gw"], 100)]
+        else:
+            M += [milestone(t["name"], "team", "pelivoittoa", t["gw"], 10)]
+    M.sort(key=lambda m: (m["left"] / (m["next"] - m["prev"]), m["left"]))
+
+    # Maratonsijoitukset: alkuperäinen ja arvio tänään (muut ennallaan)
+    ranks = {}
+    for key, p in P.items():
+        m = mar[p["name"]]
+        others = [x for x in marathon if x["player"] != p["name"]]
+        ranks[key] = {
+            "v": [1 + sum(x["v"] > m["v"] for x in others), 1 + sum(x["v"] > p["wins"] for x in others)],
+            "o": [1 + sum(x["o"] > m["o"] for x in others), 1 + sum(x["o"] > p["games_n"] for x in others)],
+            "ef": [1 + sum(x["ef"] > m["ef"] for x in others), 1 + sum(x["ef"] > p["ef"] for x in others)],
+        }
+        p["ranks"] = ranks[key]
+    top = [{"r": x["rank"], "name": x["player"], "team": x["team"], "k": x["k"], "o": x["o"], "v": x["v"],
+            "ef": x["ef"], "ea": x["ea"]} for x in marathon[:20]]
+    league = {"players": len(marathon), "games": sum(x["o"] for x in marathon) // 2,
+              "v200": sum(x["v"] >= 200 for x in marathon), "o300": sum(x["o"] >= 300 for x in marathon)}
+
+    as_of = max(p["last"]["date"] for p in P.values())
+    out = {"asOf": as_of, "marathonDate": MARATHON_DATE, "players": P, "teams": T, "milestones": M,
+           "top": top, "league": league}
+    js = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    html = (ROOT / "site" / "template.html").read_text(encoding="utf-8").replace("__DATA__", js)
+    (ROOT / "index.html").write_text(html, encoding="utf-8")
+    print(f"index.html kirjoitettu ({len(html) // 1024} kt), data {as_of} asti")
+    for m in M[:8]:
+        print("  ", m["who"], m["now"], "->", m["next"], m["label"], "puuttuu", m["left"])
+
+
+if __name__ == "__main__":
+    main()

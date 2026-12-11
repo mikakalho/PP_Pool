@@ -1,0 +1,9 @@
+# HTML-välimuisti (haetaan uudelleen tarvittaessa)
+data/raw/
+# Node / Playwright
+node_modules/
+test-results/
+tests/shots/
+# Python
+__pycache__/
+*.pyc
