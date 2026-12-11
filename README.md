@@ -72,8 +72,10 @@ Ennen omaa paikallista päivitystä: `git pull`, koska Action on voinut tallenta
 
 1. Lisää rivi `config.json`:n `players`-listaan: nimi täsmälleen kuten liigan sivuilla (sukunimi ensin), lyhyt
    `key` linkkiä varten ja `ball` = biljardipallon numero (värit: 1 keltainen, 2 sininen, 3 koralli, 4 violetti,
-   5 oranssi, 9–13 vaaleat raitapallot). Lisää `key` myös `default`-listaan, jos pelaaja näytetään oletuksena.
+   5 oranssi, 6 minttu, 7 pinkki, 8 valkoinen, 9–15 vaaleat raitapallot; sama pallo kahdesti → seuraava vapaa). Lisää `key` myös `default`-listaan, jos pelaaja näytetään oletuksena.
 2. Aja `paivita.cmd` (tai commit + push ja odota maanantain päivitystä).
 3. Pelaajan oma linkki: `https://mikakalho.github.io/PP_Pool/?p=<key>`. Useampi: `?p=kalho,liedes`.
 
-Jos nimeä ei löydy tai summat eivät täsmää maratontaulukkoon, rakentaminen pysähtyy eikä mitään julkaista.
+Pelaaja, joka ei vielä ole maratontaulukossa (aloittanut taulukon päivityksen jälkeen), näkyy sivulla merkinnällä
+"Ei vielä maratontaulukossa". Jos nimeä ei löydy tai summat eivät täsmää maratontaulukkoon, rakentaminen pysähtyy
+eikä mitään julkaista.

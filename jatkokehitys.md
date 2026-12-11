@@ -18,10 +18,15 @@ Ryhmät 1–4 (oikeellisuus, kieli, huumorin sävy, valitsin ja jakaminen) on ko
 - Tasaväliset x-akselin merkinnät.
 - Korkeampi kaavio läppärillä: `.fig{min-height:clamp(300px,32vw,460px)}`.
 
-## 7. Kestävyys uusille pelaajille (tehtävä ennen seuraavan pelaajan lisäystä)
-- **Pelaaja, joka ei ole maratontaulukossa (päivitetty 31.7.2025), kaataa rakentamisen (KeyError).** Joukkueiden nykyisistä pelaajista 8/23 puuttuu taulukosta (esim. Viivi Lam, Otto Ukkonen, Eveliina Hietanen). Ratkaisu: oletusrivi nollilla, tarkistus ohitetaan ja sivulla "Ei vielä maratontaulukossa".
-- Pallovärit 6, 7, 8 (nyt samat), 14, 15 ja viivatyypit yli 9 pelaajalle.
-- Valitsin yli 5 pelaajalla: kokoontaitettava, puhelimella pelkät sukunimet; kaaviossa korostus enintään 4 pelaajalle ja nimilappujen päällekkäisyyden esto.
-- "Entiset Pahattaret" rajattava PP Pahatar -kausiin (nyt voi osua nykyisen PP Pahat -joukkueen miespelaajiin).
-- Kaksikkotekstit (samassa ottelussa pelanneet) vain valituille pareille tai `details`-lohkoon; nyt Astan omassa näkymässä näkyvät myös Kalho ja Lunden.
-- Valinnainen: lähdesivuston kirjoitusasujen normalisointi (esim. "pirkka Korpisaari", "Theam Biljardiasennus").
+## 7. Kestävyys uusille pelaajille — tehty 11.12.2026
+Testattu yhdeksällä pelaajalla (erillisessä kopiossa), joista kolme puuttuu maratontaulukosta.
+- Maratontaulukosta puuttuva pelaaja ei enää kaada rakentamista; sivulla "Ei vielä maratontaulukossa" ja arvioitu sija.
+- Tasasijojen tyhjät sijanumerot täydennetään.
+- Pallovärit 1–15 (6, 7 ja 8 vaaleina), sama pallo kahdesti -> seuraava vapaa, 9 viivatyyppiä.
+- Valitsin tiivistyy yli 4 pelaajalla, puhelimella pelkät sukunimet.
+- Kaaviossa täyttö kahdelle ensimmäiselle, nimilaput eivät mene päällekkäin eivätkä yli reunojen.
+- Otsikkoon mieluummin vähintään 50:n merkkipaalu; tunnuslukulaatikko näyttää yli 3 pelaajalla vain pisimmän putken.
+- "Entiset Pahattaret" vain PP Pahatar -kausilta.
+- Kaksikkotekstit vain valituille pareille.
+
+Jäljellä (valinnainen): lähdesivuston kirjoitusasujen normalisointi (esim. "pirkka Korpisaari", "Theam Biljardiasennus").

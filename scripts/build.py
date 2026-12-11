@@ -172,6 +172,13 @@ def validate(players, mar):
     errors = []
     for name, _ in PLAYERS:
         old = [x for x in players[name] if x["date"] <= MARATHON_DATE]
+        if mar[name].get("missing"):
+            # Ei vielä maratontaulukossa: kelpaa vain, jos pelit ovat kaikki taulukon päivityksen jälkeen.
+            if old:
+                errors.append(f"{name}: {len(old)} peliä ennen {MARATHON_DATE}, mutta pelaaja puuttuu maratontaulukosta")
+            else:
+                print(f"  tarkistus ok: {name} ei vielä maratontaulukossa (kaikki pelit {MARATHON_DATE} jälkeen)")
+            continue
         got = {"o": len(old), "v": sum(x["win"] for x in old),
                "ef": sum(x["for"] for x in old), "ea": sum(x["against"] for x in old)}
         want = {k: mar[name][k] for k in got}
@@ -262,7 +269,13 @@ def main():
     marathon = load("marathon.json")
     players = load("players.json")
     teams = load("teams.json")
+    prev = None
+    for m in marathon:  # tasasijoilla sivusto näyttää sijan vain ryhmän ensimmäiselle
+        m["rank"] = prev = m["rank"] if m["rank"] is not None else prev
     mar = {m["player"]: m for m in marathon}
+    for name, _ in PLAYERS:  # uusi pelaaja, jota ei vielä ole taulukossa
+        mar.setdefault(name, {"rank": None, "player": name, "team": None, "k": 0, "o": 0, "v": 0, "lv": 0,
+                              "h": 0, "ef": 0, "ea": 0, "missing": True})
     # Luovutukset merkitään joukkuesivulla (*); pelaajasivulla merkki puuttuu joskus.
     wo = {(m["date"], m["team"]) for ss in teams.values() for s in ss for m in s["matches"] if m["walkover"]}
     for g in players.values():
@@ -327,10 +340,11 @@ def main():
     for key, p in P.items():
         m = mar[p["name"]]
         others = [x for x in marathon if x["player"] != p["name"]]
+        miss = m.get("missing")
         ranks[key] = {
             "v": [m["rank"], 1 + sum(x["v"] > p["wins"] for x in others)],  # lähtösija sivuston mukaan (tasapisteet)
-            "o": [1 + sum(x["o"] > m["o"] for x in others), 1 + sum(x["o"] > p["games_n"] for x in others)],
-            "ef": [1 + sum(x["ef"] > m["ef"] for x in others), 1 + sum(x["ef"] > p["ef"] for x in others)],
+            "o": [None if miss else 1 + sum(x["o"] > m["o"] for x in others), 1 + sum(x["o"] > p["games_n"] for x in others)],
+            "ef": [None if miss else 1 + sum(x["ef"] > m["ef"] for x in others), 1 + sum(x["ef"] > p["ef"] for x in others)],
         }
         p["ranks"] = ranks[key]
     top = [{"r": x["rank"], "name": x["player"], "team": x["team"], "k": x["k"], "o": x["o"], "v": x["v"],
@@ -341,7 +355,10 @@ def main():
     cup = cup_stats(load("cups.json"))
     as_of = max(p["last"]["date"] for p in P.values())
     # Looneysin pelaajat, jotka pelasivat aiemmin Pahattaressa
-    T["looneys"]["former_pahat"] = [r["player"] for r in T["looneys"]["roster"] if r["player"] in T["pahat"]["all_players"]]
+    pahatar = {g["player"] for s in teams.get("PP Pahat", []) if s["team"] == "PP Pahatar"
+               for m in s["matches"] for g in m["games"]}
+    if "looneys" in T:
+        T["looneys"]["former_pahat"] = [r["player"] for r in T["looneys"]["roster"] if r["player"] in pahatar]
     for t in T.values():
         del t["all_players"]
     out = {"config": {"players": CONFIG["players"], "default": CONFIG["default"]}, "asOf": as_of, "scraped": meta["scraped"], "marathonDate": MARATHON_DATE,
