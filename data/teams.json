@@ -5,6 +5,7 @@
    "season": "2003-2004",
    "division": "1. divisioona",
    "sarja": "1divari2003",
+   "lohko": "",
    "matches": [
     {
      "date": "2003-10-09",
@@ -1183,6 +1184,7 @@
    "season": "2004-2005",
    "division": "2. divisioona",
    "sarja": "2divari2004",
+   "lohko": "",
    "matches": [
     {
      "date": "2004-09-14",
@@ -2505,6 +2507,7 @@
    "season": "2005-2006",
    "division": "1. divisioona",
    "sarja": "1divari2005",
+   "lohko": "",
    "matches": [
     {
      "date": "2005-09-20",
@@ -3571,6 +3574,7 @@
    "season": "2006-2007",
    "division": "1. divisioona",
    "sarja": "1divari2006",
+   "lohko": "",
    "matches": [
     {
      "date": "2006-09-19",
@@ -4685,6 +4689,7 @@
    "season": "2007-2008",
    "division": "1. divisioona",
    "sarja": "1divari2007",
+   "lohko": "",
    "matches": [
     {
      "date": "2007-09-18",
@@ -5727,6 +5732,7 @@
    "season": "2008-2009",
    "division": "2. divisioona",
    "sarja": "2divari2008",
+   "lohko": "",
    "matches": [
     {
      "date": "2008-09-23",
@@ -6673,6 +6679,7 @@
    "season": "2009-2010",
    "division": "1. divisioona",
    "sarja": "1divari2009",
+   "lohko": "",
    "matches": [
     {
      "date": "2009-09-29",
@@ -7611,6 +7618,7 @@
    "season": "2010-2011",
    "division": "1. divisioona",
    "sarja": "1divari2010",
+   "lohko": "",
    "matches": [
     {
      "date": "2010-09-21",
@@ -8477,6 +8485,7 @@
    "season": "2011-2012",
    "division": "1. divisioona",
    "sarja": "1divari2011",
+   "lohko": "",
    "matches": [
     {
      "date": "2011-09-20",
@@ -9447,6 +9456,7 @@
    "season": "2012-2013",
    "division": "1. divisioona",
    "sarja": "1divari2012",
+   "lohko": "",
    "matches": [
     {
      "date": "2012-10-02",
@@ -10321,6 +10331,7 @@
    "season": "2013-2014",
    "division": "2. divisioona",
    "sarja": "2divari2013",
+   "lohko": "",
    "matches": [
     {
      "date": "2013-09-17",
@@ -11827,6 +11838,7 @@
    "season": "2014-2015",
    "division": "2. divisioona (A-lohko)",
    "sarja": "2divari2014",
+   "lohko": "A",
    "matches": [
     {
      "date": "2014-09-23",
@@ -12693,6 +12705,7 @@
    "season": "2015-2016",
    "division": "1. divisioona",
    "sarja": "1divari2015",
+   "lohko": "",
    "matches": [
     {
      "date": "2015-09-24",
@@ -13959,6 +13972,7 @@
    "season": "2016-2017",
    "division": "2. divisioona (B-lohko)",
    "sarja": "2divari2016",
+   "lohko": "B",
    "matches": [
     {
      "date": "2016-09-29",
@@ -14841,6 +14855,7 @@
    "season": "2017-2018",
    "division": "2. divisioona (A-lohko)",
    "sarja": "2divari2017",
+   "lohko": "A",
    "matches": [
     {
      "date": "2017-10-05",
@@ -15715,6 +15730,7 @@
    "season": "2018-2019",
    "division": "2. divisioona (A-lohko)",
    "sarja": "2divari2018",
+   "lohko": "A",
    "matches": [
     {
      "date": "2018-09-26",
@@ -16661,6 +16677,7 @@
    "season": "2019-2020",
    "division": "2. divisioona (B-lohko)",
    "sarja": "2divari2019",
+   "lohko": "B",
    "matches": [
     {
      "date": "2019-09-24",
@@ -17462,6 +17479,7 @@
    "season": "2020-2021",
    "division": "1. divisioona",
    "sarja": "1divari2020",
+   "lohko": "",
    "matches": [
     {
      "date": "2020-09-15",
@@ -18081,6 +18099,7 @@
    "season": "2023-2024",
    "division": "2. divisioona (B-lohko)",
    "sarja": "2divari2023",
+   "lohko": "B",
    "matches": [
     {
      "date": "2023-09-28",
@@ -18907,6 +18926,7 @@
    "season": "2024-2025",
    "division": "2. divisioona (B-lohko)",
    "sarja": "2divari2024",
+   "lohko": "B",
    "matches": [
     {
      "date": "2024-09-24",
@@ -19861,6 +19881,7 @@
    "season": "2025-2026",
    "division": "1. divisioona",
    "sarja": "1divari2025",
+   "lohko": "",
    "matches": [
     {
      "date": "2025-10-02",
@@ -21159,6 +21180,7 @@
    "season": "2026-2027",
    "division": "Mestaruussarja",
    "sarja": "mestis2026",
+   "lohko": "",
    "matches": [
     {
      "date": "2026-09-29",
@@ -21601,7 +21623,7 @@
      "frames_against": 17
     },
     {
-     "date": "2026-12-17",
+     "date": "2026-12-15",
      "season": "2026-2027",
      "division": "Mestaruussarja",
      "team": "PPP 2",
@@ -21689,6 +21711,7 @@
    "season": "2026-2027",
    "division": "2. divisioona",
    "sarja": "2divari2026",
+   "lohko": "",
    "matches": [
     {
      "date": "2026-09-29",
@@ -22257,6 +22280,7 @@
    "season": "2024-2025",
    "division": "2. divisioona (A-lohko)",
    "sarja": "2divari2024",
+   "lohko": "A",
    "matches": [
     {
      "date": "2024-09-24",
@@ -23307,6 +23331,7 @@
    "season": "2025-2026",
    "division": "3. divisioona",
    "sarja": "3divari2025",
+   "lohko": "",
    "matches": [
     {
      "date": "2025-10-02",
@@ -24573,6 +24598,7 @@
    "season": "2026-2027",
    "division": "3. divisioona",
    "sarja": "3divari2026",
+   "lohko": "",
    "matches": [
     {
      "date": "2026-09-29",

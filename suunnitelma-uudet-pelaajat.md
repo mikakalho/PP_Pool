@@ -135,7 +135,7 @@ uuden pelaajan lisäys toimii jo, vaikka valitsinta ei vielä olisi. Arvio kokon
 ## 5. Uuden pelaajan lisääminen valmiin muutoksen jälkeen
 
 1. Lisää rivi `config.json`:iin (nimi täsmälleen kuten liigan sivulla, avain, pallo).
-2. Aja `paivita.cmd` tai odota maanantain automaattista päivitystä (silloin: commit ja push riittää).
+2. Aja `paivita.cmd` tai odota perjantain automaattista päivitystä (silloin: commit ja push riittää).
 3. Lähetä kaverille oma linkki `https://mikakalho.github.io/PP_Pool/?p=<avain>`.
 
 Jos nimeä ei löydy maratontaulukosta tai summat eivät täsmää, rakentaminen pysähtyy ja kertoo syyn;

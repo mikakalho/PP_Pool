@@ -111,6 +111,15 @@ tr.trk td{background:var(--pc)}
 .ptabs{display:none}
 @media(max-width:760px){.ptabs:not([hidden]){display:flex}.multi>.poff{display:none}}
 .oppset.off{display:none}
+.cele{background:var(--panel);border:2px solid var(--b1);border-radius:12px;padding:12px 16px;margin:4px 0 16px;display:grid;gap:6px}
+.cele p{margin:0}.cele b{font-family:var(--cond);font-size:22px;letter-spacing:-.01em}
+.cele .eyebrow{color:var(--b1);margin:0}
+.form{display:inline-flex;gap:4px;vertical-align:middle}
+.form i{font:700 12px/20px Barlow,sans-serif;font-style:normal;width:20px;text-align:center;border-radius:4px}
+.form .W{background:var(--w);color:var(--panel)}.form .D{background:var(--d);color:var(--panel)}.form .L{background:transparent;border:1.5px solid var(--lo);color:var(--mute);line-height:17px}
+.nx h3{margin-bottom:4px}.nx .when{color:var(--mute);margin:0 0 12px}
+.nx ul{list-style:none;margin:6px 0 12px;padding:0}.nx li{border-top:1px solid var(--sep);padding:5px 0;font-size:15px}
+.nx h4{font:600 14px Barlow,sans-serif;color:var(--mute);margin:14px 0 2px;text-transform:uppercase;letter-spacing:.06em}
 .oset{margin:18px 0 0}
 .nojs .multi>.poff,.nojs .oppset.off{display:block!important}
 .tabs button{font:600 16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
@@ -187,7 +196,7 @@ footer p{max-width:90ch}
 </head>
 <body>
 <nav aria-label="Osiot"><div class="wrap">
-<a href="#paalut">Merkkipaalut</a><a href="#kaudet">Kausi kaudelta</a><a href="#vastustajat">Vastustajat</a><a href="#hermot">Hermot</a><a href="#joukkueet">Joukkueet</a><a href="#liigacup">Cupit</a><a href="#maraton">Maratontaulukko</a>
+<a href="#seuraavaksi">Seuraavaksi</a><a href="#paalut">Merkkipaalut</a><a href="#kaudet">Kausi kaudelta</a><a href="#vastustajat">Vastustajat</a><a href="#hermot">Hermot</a><a href="#joukkueet">Joukkueet</a><a href="#liigacup">Cupit</a><a href="#maraton">Maratontaulukko</a>
 </div></nav>
 
 <header class="band"><div class="wrap hero">
@@ -198,6 +207,7 @@ footer p{max-width:90ch}
 <div class="pickrow"><div class="picker" id="picker" role="group" aria-labelledby="pkh"></div><button type="button" class="pk link" id="share">Kopioi linkki tähän näkymään</button></div>
 <input id="shareurl" class="shareurl" readonly hidden aria-label="Linkki tähän näkymään">
 <p id="pkst" class="sr-only" role="status"></p>
+<div id="cele" class="cele" role="status" hidden></div>
 <h1 id="h1">PPP-porukan pooltilastot</h1>
 <p class="lede" id="lede">Pirkanmaan Pool-liigan runkosarjapelit ja joukkueet PPP 2, PP Pool Looneys ja PP Pahat.</p>
 <p class="small">Ottelu on kahden joukkueen kohtaaminen, jossa pelataan neljä peliä. Peli on kaksinpeli, joka ratkeaa neljään tai viiteen voitettuun erään.</p>
@@ -209,6 +219,13 @@ footer p{max-width:90ch}
 </div></header>
 
 <main>
+<section class="band" id="seuraavaksi" aria-labelledby="nh" hidden><div class="wrap">
+<p class="eyebrow">Seuraavaksi</p>
+<h2 id="nh">Seuraavat ottelut</h2>
+<p class="mute" id="nlede"></p>
+<div class="three" id="next"></div>
+</div></section>
+
 <section class="band" id="paalut" aria-labelledby="msh"><div class="wrap">
 <p class="eyebrow">Merkkipaalut</p>
 <h2 id="msh">Seuraavat merkkipaalut</h2>
@@ -628,10 +645,40 @@ const renderMarathon=()=>{
  const mm=$('mmore');if(mm)mm.addEventListener('click',()=>{marOpen=!marOpen;renderMarathon()});
 };
 
+// ---------- Merkkipaalun juhlistus (täyttynyt viimeisen viikon aikana)
+const renderCele=()=>{
+ const keys=new Set(SEL),cs=(D.celebrate||[]).filter(c=>c.kind==='team'||keys.has(c.key)),el=$('cele');
+ el.hidden=!cs.length;
+ el.innerHTML=cs.length?`<p class="eyebrow">Merkkipaalu täyttyi!</p>`+cs.map(c=>{const p=c.kind==='player'&&BY[c.key];
+  return `<p>${p?dot(p):''}<b>${esc(p?nm(p.name):c.who)}: ${fi(c.value)} ${esc(c.label)}</b> <span class="mute">${fd(c.date)}. ${p?'Perinteen mukaan hän tarjoaa.':'Onnea koko joukkueelle!'}</span></p>`}).join(''):'';
+};
+
+// ---------- Seuraavat ottelut: ennakko
+const WD=['su','ma','ti','ke','to','pe','la'];
+const wday=s=>WD[dt(s).getDay()];
+const FORM={W:'V',D:'T',L:'H'};
+const renderNext=()=>{
+ const N=D.next||{},keys=Object.keys(N).sort((a,b)=>N[a].date.localeCompare(N[b].date));
+ $('seuraavaksi').hidden=!keys.length;if(!keys.length)return;
+ $('nlede').textContent='Vastustajan kausi tähän mennessä, aiemmat kohtaamiset ja seurattavien saldot vastustajan pelaajia vastaan. Kokoonpanot voivat vielä muuttua.';
+ $('next').innerHTML=keys.map(k=>{const n=N[k],t=T[k],o=n.opp;
+  const ours=new Set((t.roster||[]).map(r=>r.player));
+  const who=S().filter(p=>ours.has(p.name)&&n.h2h[p.key]);
+  const meet=n.meetings_n?`<h4>Aiemmat kohtaamiset (${n.meetings_n})</h4><ul>${n.meetings.slice().reverse().map(m=>`<li>${fd(m[0])}: <b>${m[1]}–${m[2]}</b> ${m[1]>m[2]?'voitto':m[1]===m[2]?'tasapeli':'tappio'}</li>`).join('')}</ul>`:`<h4>Aiemmat kohtaamiset</h4><p class="small">Ei aiempia runkosarjakohtaamisia.</p>`;
+  const h2h=who.map(p=>`<li>${dot(p)}<b>${esc(last(p))}</b>: ${n.h2h[p.key].map(([nmx,w,c])=>`${esc(nm(nmx))} ${w}–${c-w}`).join(', ')}</li>`).join('');
+  const top=n.roster.slice().sort((a,b)=>b[2]-a[2]||b[1]-a[1]).slice(0,4);
+  return `<div class="card nx"><h3>${esc(t.name)} – ${esc(n.opponent)}</h3>
+  <p class="when">${wday(n.date)} ${fd(n.date)} · ${n.home?'kotona':'vieraissa'} · ${esc(n.division)}</p>
+  <p>${esc(n.opponent)} tällä kaudella <b>${o.w}–${o.d}–${o.l}</b> <span class="small">(V–T–H)</span>${o.form.length?`<br><span class="small">Viimeiset: </span><span class="form" aria-label="viimeiset ottelut: ${o.form.map(f=>FORM[f]).join(', ')}">${o.form.map(f=>`<i class="${f}">${FORM[f]}</i>`).join('')}</span>`:''}</p>
+  ${meet}
+  ${h2h?`<h4>Seurattavat vastustajan pelaajia vastaan</h4><ul>${h2h}</ul>`:''}
+  ${top.length?`<h4>Vastustajan kauden voitokkaimmat</h4><ul>${top.map(r=>`<li>${esc(nm(r[0]))} <span class="mute">${r[2]}/${r[1]} voittoa</span></li>`).join('')}</ul>`:''}</div>`}).join('');
+};
+
 // ---------- Kaikki
 const wide=matchMedia('(min-width: 761px)').matches;
 const renderAll=()=>{
- syncPicker();renderHero();renderMilestones();renderSeasons();ptabs('kt','seasons');renderOppAll();renderNerves();ptabs('ht','nerves');renderTeams();renderCups();renderMarathon();
+ syncPicker();renderCele();renderHero();renderNext();renderMilestones();renderSeasons();ptabs('kt','seasons');renderOppAll();renderNerves();ptabs('ht','nerves');renderTeams();renderCups();renderMarathon();
  // Avatut/suljetut lohkot säilyvät pelaajaa vaihdettaessa (tunnisteena osio, kortin otsikko ja lohkon nimi)
  document.querySelectorAll('details').forEach(d=>{const v=DOPEN.get(dkey(d));
   d.open=v!==undefined?v:(wide&&d.classList.contains('auto'))||(xwide&&d.classList.contains('autoxl'));

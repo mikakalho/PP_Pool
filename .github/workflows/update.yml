@@ -1,4 +1,4 @@
-# Viikoittainen päivitys: hakee uudet tulokset pirkanmaanpool.fi:stä, laskee tilastot, esirenderöi sivun,
+# Viikoittainen päivitys (perjantaisin): hakee uudet tulokset pirkanmaanpool.fi:stä, laskee tilastot, esirenderöi sivun,
 # testaa sen 11 laite- ja selainyhdistelmällä ja tallentaa muutokset repoon.
 # Sivu julkaistaan joka ajolla GitHub Pagesiin: https://mikakalho.github.io/PP_Pool/
 # Jos tiedot muuttuivat, jaettava tiedosto julkaistaan lisäksi GitHub-releasena.
@@ -7,7 +7,9 @@ name: Päivitä tilastot
 
 on:
   schedule:
-    - cron: "0 5 * * 1" # maanantaisin klo 5 UTC (7 tai 8 Suomen aikaa)
+    # Perjantaisin klo 10 UTC = klo 12 Suomen talviaikaan, 13 kesäaikaan. Torstain peliraportit on lähetettävä
+    # ylläpitäjälle perjantaihin klo 12 mennessä. GitHub voi käynnistää ajon jopa tunnin myöhässä.
+    - cron: "0 10 * * 5"
   workflow_dispatch:
 
 permissions:

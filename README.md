@@ -61,19 +61,28 @@ kauden päättymisvuotta: `9cup.shtml?vuosi=2027` on syksyn 2026 9-cup. Sivulla 
 
 Repo: https://github.com/mikakalho/PP_Pool (julkinen). **Pysyvä linkki kavereille: https://mikakalho.github.io/PP_Pool/**
 (GitHub Pages; `noindex`, ei näy hakukoneissa). `update.yml` julkaisee sivun joka ajolla, `pages.yml` kun `index.html` muuttuu omassa pushissa. `.github/workflows/update.yml` ajaa päivityksen
-maanantaisin (ja käsin: Actions → Päivitä tilastot → Run workflow): keräys, laskenta, esirenderöinti ja laitetesti.
+perjantaisin klo 12–13 (ja käsin: Actions → Päivitä tilastot → Run workflow): keräys, laskenta, esirenderöinti ja laitetesti.
 Jos tuloksia tuli lisää, se commitoi datan ja `index.html`:n repoon ja julkaisee jaettavan tiedoston
 Releases-sivulle (`pooltilastot-VVVV-KK-PP.html`). Jos testi epäonnistuu, mitään ei tallenneta ja GitHub
 lähettää sähköpostin; testikuvat löytyvät ajon Artifacts-kohdasta.
 
 Ennen omaa paikallista päivitystä: `git pull`, koska Action on voinut tallentaa uutta dataa.
 
+## Seuraavat ottelut ja merkkipaalun juhlistus
+
+- **Seuraavaksi**-osio: jokaisen seurattavan joukkueen seuraava runkosarjaottelu, vastustajan kausi ja viimeiset
+  tulokset, aiemmat kohtaamiset sekä seurattavien saldot vastustajan pelaajia vastaan. Vastustajan sivu haetaan
+  keräyksessä (`data/next.json`).
+- **Merkkipaalu täyttyi!** -laatikko sivun yläreunassa: viimeisen 7 päivän aikana täyttyneet paalut (pelaajilla
+  10, 20, 25, 50, 75, 100, 150 … pelattua peliä tai voittoa ja täydet sadat erävoitot; joukkueilla täydet 50
+  ottelua tai voittoa ja täydet sadat pelivoitot). Ajanjakson voi muuttaa ympäristömuuttujalla `PP_JUHLA_PV`.
+
 ## Uuden pelaajan lisääminen
 
 1. Lisää rivi `config.json`:n `players`-listaan: nimi täsmälleen kuten liigan sivuilla (sukunimi ensin), lyhyt
    `key` linkkiä varten ja `ball` = biljardipallon numero (värit: 1 keltainen, 2 sininen, 3 koralli, 4 violetti,
    5 oranssi, 6 minttu, 7 pinkki, 8 valkoinen, 9–15 vaaleat raitapallot; sama pallo kahdesti → seuraava vapaa). Lisää `key` myös `default`-listaan, jos pelaaja näytetään oletuksena.
-2. Aja `paivita.cmd` (tai commit + push ja odota maanantain päivitystä).
+2. Aja `paivita.cmd` (tai commit + push ja odota perjantain päivitystä).
 3. Pelaajan oma linkki: `https://mikakalho.github.io/PP_Pool/?p=<key>`. Useampi: `?p=kalho,liedes`.
 
 Lähdesivuston kirjoitusvirheet korjataan `config.json`:n `korjaukset`-listalla (vasemmalla nimi kuten liigan

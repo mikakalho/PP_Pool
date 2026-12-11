@@ -5,7 +5,9 @@ Käyttö:  python scripts/build.py
 Ennen rakentamista tarkistetaan, että pelaajien maratontaulukon päivityspäivään asti kerätyt pelit
 täsmäävät maratontaulukon summiin. Jos eivät, jäsennin on todennäköisesti rikki: build keskeytyy.
 """
+import os
 import sys
+import datetime
 import json
 import collections as C
 from pathlib import Path
@@ -308,6 +310,72 @@ def normalize(datasets):
         print(f"  kirjoitusasut: {count[0]} korjausta ({', '.join(f'{a} -> {b}' for a, b in sorted(fix.items()))})")
 
 
+def crossings(events, ok):
+    """Päivät, joina kumulatiivinen summa ylitti juhlittavan rajan. events = [(päivä, lisäys)]."""
+    out, c = [], 0
+    for d, inc in events:
+        for t in range(c + 1, c + inc + 1):
+            if ok(t):
+                out.append((d, t))
+        c += inc
+    return out
+
+
+ROUND = lambda t: t >= 10 and t % step_for(t - 1) == 0  # 10, 20, 25, 50, 75, 100, 150 … 500, 600 …
+JUHLA_PV = int(os.environ.get("PP_JUHLA_PV", "7"))  # montako päivää juhlistus näkyy
+
+
+def celebrations(P, T, teams_raw, today):
+    """Viime päivinä täyttyneet merkkipaalut (juhlistus sivun yläreunaan)."""
+    since = (datetime.date.fromisoformat(today) - datetime.timedelta(days=JUHLA_PV)).isoformat()
+    out = []
+    for key, p in P.items():
+        who = " ".join(reversed(p["name"].split(" ", 1)))
+        log = [(g[0], g[2], g[3]) for g in p["log"]]
+        for label, ev, ok in (("peliä", [(d, 1) for d, f, a in log], ROUND),
+                              ("voittoa", [(d, int(f > a)) for d, f, a in log], ROUND),
+                              ("voitettua erää", [(d, f) for d, f, a in log], lambda t: t % 100 == 0)):
+            out += [{"who": who, "key": key, "kind": "player", "label": label, "value": t, "date": d}
+                    for d, t in crossings(ev, ok) if d > since]
+    for tname, tkey in TEAMS:
+        ms = sorted((m for s in teams_raw[tname] for m in s["matches"] if m["played"]), key=lambda m: m["date"])
+        for label, ev, ok in (("ottelua", [(m["date"], 1) for m in ms], lambda t: t % 50 == 0),
+                              ("voitettua ottelua", [(m["date"], int(m["for"] > m["against"])) for m in ms], lambda t: t % 50 == 0),
+                              ("pelivoittoa", [(m["date"], m["for"]) for m in ms], lambda t: t % 100 == 0)):
+            out += [{"who": T[tkey]["name"], "key": tkey, "kind": "team", "label": label, "value": t, "date": d}
+                    for d, t in crossings(ev, ok) if d > since]
+    return sorted(out, key=lambda c: (c["date"], c["value"]), reverse=True)
+
+
+def previews(nxt, P, teams_raw):
+    """Seuraavan ottelun ennakko: vastustajan kausi, aiemmat kohtaamiset ja seurattavien saldot sen pelaajia vastaan."""
+    res = lambda m: "W" if m["for"] > m["against"] else "D" if m["for"] == m["against"] else "L"
+    out = {}
+    for tname, tkey in TEAMS:
+        n = nxt.get(tname)
+        if not n:
+            continue
+        om = sorted(n["opp_matches"], key=lambda m: m["date"])
+        meet = [[m["date"], m["for"], m["against"], m["season"]] for s in teams_raw[tname] for m in s["matches"]
+                if m["played"] and m["opponent"] == n["opponent"]]
+        roster = [r["player"] for r in n["opp_roster"]]
+        h2h = {}
+        for key, p in P.items():
+            rows = []
+            for o in roster:
+                gs = [g for g in p["log"] if g[1] == o]
+                if gs:
+                    rows.append([o, sum(g[2] > g[3] for g in gs), len(gs)])
+            if rows:
+                h2h[key] = sorted(rows, key=lambda r: -r[2])
+        c = C.Counter(res(m) for m in om)
+        out[tkey] = {"date": n["date"], "opponent": n["opponent"], "home": n["home"], "division": n["division"],
+                     "opp": {"w": c["W"], "d": c["D"], "l": c["L"], "form": [res(m) for m in om[-5:]]},
+                     "meetings": sorted(meet)[-6:], "meetings_n": len(meet),
+                     "roster": [[r["player"], r["o"], r["v"]] for r in n["opp_roster"]], "h2h": h2h}
+    return out
+
+
 def main():
     global MARATHON_DATE
     meta = load("meta.json")
@@ -316,7 +384,8 @@ def main():
     players = load("players.json")
     teams = load("teams.json")
     cups = load("cups.json")
-    normalize([players, teams, cups, marathon])
+    nxt = load("next.json") if (DATA / "next.json").exists() else {}
+    normalize([players, teams, cups, marathon, nxt])
     prev = None
     for m in marathon:  # tasasijoilla sivusto näyttää sijan vain ryhmän ensimmäiselle
         m["rank"] = prev = m["rank"] if m["rank"] is not None else prev
@@ -401,6 +470,7 @@ def main():
               "v200": sum(x["v"] >= 200 for x in marathon), "o300": sum(x["o"] >= 300 for x in marathon)}
 
     cup = cup_stats(cups)
+
     as_of = max(p["last"]["date"] for p in P.values())
     # Looneysin pelaajat, jotka pelasivat aiemmin Pahattaressa
     pahatar = {g["player"] for s in teams.get("PP Pahat", []) if s["team"] == "PP Pahatar"
@@ -411,7 +481,8 @@ def main():
         del t["all_players"]
     out = {"config": {"players": CONFIG["players"], "default": CONFIG["default"]}, "asOf": as_of, "scraped": meta["scraped"], "marathonDate": MARATHON_DATE,
            "currentSeason": meta["current_season"], "cup": cup, "players": P, "teams": T, "milestones": M,
-           "top": top, "league": league}
+           "top": top, "league": league,
+           "celebrate": celebrations(P, T, teams, meta["scraped"]), "next": previews(nxt, P, teams)}
     js = json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html = (ROOT / "site" / "template.html").read_text(encoding="utf-8").replace("__DATA__", js)
     with open(ROOT / "index.html", "w", encoding="utf-8", newline="\n") as f:

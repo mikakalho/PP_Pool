@@ -253,7 +253,30 @@ def team_matches(team, sarja, lohko):
             roster.append({"player": c[1], "o": col("O", int(c[2])), "v": col("V", int(c[3])),
                            "h": col("H", int(c[4])), "ef": col("+E", int(c[5])), "ea": col("-E", int(c[6]))})
     return {"team": team, "season": season_label(sarja), "division": division(sarja, lohko),
-            "sarja": sarja, "matches": matches, "roster": roster}
+            "sarja": sarja, "lohko": lohko, "matches": matches, "roster": roster}
+
+
+def next_opponents(teams):
+    """Seurattavien joukkueiden seuraavien vastustajien kuluvan kauden sivut (kokoonpano ja tulokset) ennakkoa varten."""
+    today = datetime.date.today().isoformat()
+    out = {}
+    for t, seasons in teams.items():
+        if not seasons:
+            continue
+        last = seasons[-1]
+        nxt = next((m for m in last["matches"] if not m["played"] and m["date"] >= today), None)
+        if not nxt or not last.get("sarja"):
+            continue
+        try:
+            o = team_matches(nxt["opponent"], last["sarja"], last.get("lohko", ""))
+        except Exception as e:  # ennakko on lisätieto: virhe ei saa estää päivitystä
+            print(f"  ennakko: {nxt['opponent']} ei saatu ({e})")
+            continue
+        out[t] = {"date": nxt["date"], "opponent": nxt["opponent"], "home": nxt["home"],
+                  "division": last["division"], "opp_matches": [m for m in o["matches"] if m["played"]],
+                  "opp_roster": o["roster"]}
+        print(f"  ennakko: {t} {nxt['date']} vs {nxt['opponent']}: {len(o['roster'])} pelaajaa")
+    return out
 
 
 # ---------------------------------------------------------------- maratontaulukko
@@ -426,6 +449,7 @@ def main():
             seasons.append(s)
         teams[t] = seasons
     write_json("teams.json", teams)
+    write_json("next.json", next_opponents(teams))
 
     years = cup_years()
     c = cups(years)

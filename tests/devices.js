@@ -58,6 +58,11 @@ const cases = [
       };
     });
     if (r.scrollW > r.W) problems.push(`sivu leveämpi kuin näyttö (${r.scrollW} > ${r.W})`);
+    // Seuraavat ottelut: kortti jokaiselle ennakolle, ja juhlistus näkyy vain kun on juhlittavaa
+    const nx = await page.evaluate(() => ({ want: Object.keys(D.next || {}).length, got: document.querySelectorAll('#next .nx').length,
+      hidden: document.getElementById('seuraavaksi').hidden, cele: !document.getElementById('cele').hidden, celeWant: (D.celebrate || []).length > 0 }));
+    if (nx.got !== nx.want || nx.hidden !== (nx.want === 0)) problems.push(`ennakko: ${nx.got} korttia, odotettiin ${nx.want}`);
+    if (nx.cele && !nx.celeWant) problems.push('juhlistus näkyy ilman merkkipaalua');
     // Teema seuraa laitteen tummaa/vaaleaa tilaa (Playwrightin oletus on vaalea)
     const dark = await page.evaluate(() => { const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return r + g + b < 384; });
     if (dark !== (opts.colorScheme === 'dark')) problems.push(`teema: ${dark ? 'tumma' : 'vaalea'}, odotettiin ${opts.colorScheme === 'dark' ? 'tumma' : 'vaalea'}`);
