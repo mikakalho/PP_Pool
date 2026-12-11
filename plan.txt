@@ -16,6 +16,7 @@ Joukkueet:
 Ihmiset:
 - Mika Kalho
 - Marko Lunden
+- Asta Liedes
 
 Mitä halutaan tietää:
 - Kiinnostavia tilastoja
