@@ -34,8 +34,8 @@ Testattu yhdeksällä pelaajalla (erillisessä kopiossa), joista kolme puuttuu m
 
 Kaikki tarkastuksen kohdat on tehty.
 
+Lähes samannimiset pelaajat (esim. Palomäki Esa / Vesa, Kettunen Jukka / Juska, Uusitalo Tiina / Tina,
+Saranko Jani / Joni) ovat eri ihmisiä (Mika vahvisti 11.12.2026), eikä niitä yhdistetä.
+
 ## Mahdollisia myöhemmin
-- Lähes samannimiset pelaajat, jotka voivat olla sama henkilö kirjoitusvirheen takia (ei yhdistetty, koska ei voi varmistaa):
-  Palomäki Esa / Vesa, Kettunen Jukka / Juska, Uusitalo Tiina / Tina, Saranko Jani / Joni. Jos joku tietää, lisää
-  `korjaukset`-listaan.
 - Vaalea teema puhelimen vaalealle tilalle (nyt sivu on aina tumma).
