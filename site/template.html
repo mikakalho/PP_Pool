@@ -292,7 +292,7 @@ const quips=p=>{
  else if(best)out.push(`<b>Lempivastustaja:</b> ${esc(nm(best.name))}, ${best.w}–${best.n-best.w}.`);
  if(worst&&worst.w<worst.n/2)out.push(`<b>Nemesis:</b> ${esc(nm(worst.name))}, ${worst.w}–${worst.n-worst.w}. Tästä ei puhuta pelipäivinä.`);
  let gap=null;for(let i=1;i<p.seasons.length;i++){const a=+p.seasons[i-1].season.slice(0,4),b=+p.seasons[i].season.slice(0,4);if(b-a>=4&&(!gap||b-a>gap.n))gap={n:b-a-1,from:a+1,to:b}}
- if(gap)out.push(`<b>Paluu:</b> ${gap.n} kauden tauko (${gap.from}–${String(gap.to).slice(2)}), ja kädet muistivat silti, mihin liitu laitetaan.`);
+ if(gap)out.push(`<b>Paluu:</b> ${gap.n} kauden tauko (${gap.from}–${String(gap.to).slice(2)}), ja kädet muistivat silti, mihin liitua laitetaan.`);
  const top=p.scores[0];if(top){const [a,b]=top[0].split('-').map(Number);out.push(`<b>Lempitulos:</b> ${a}–${b}, ${top[1]} kertaa.${a<b?' Tappiotkin kasvattavat pelimäärää.':''}`)}
  if(p.win_streak.current>=5)out.push(`<b>Vire:</b> ${p.win_streak.current} voittoa putkeen. Pöytää ei kannata nyt siirtää.`);
  return out;
