@@ -262,6 +262,52 @@ def cup_stats(cups):
     return {"players": P, "teams": T, **s8, "nine": s9}
 
 
+def normalize(datasets):
+    """Lähdesivuston kirjoitusasut yhtenäisiksi: config.json:n korjaukset sekä pelaajanimien pienet alkukirjaimet
+    ("Korpisaari pirkka" -> "Korpisaari Pirkka"). Yhdysviivan jälkeistä ei muuteta (Hepo-oja on oikein).
+    Korvaus tehdään vain kokonaisille merkkijonoille, joten joukkueiden nimet kuten "Heikoin lenkki" säilyvät."""
+    fix = dict(CONFIG.get("korjaukset", {}))
+    names = set()
+
+    def collect(o, key=None):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                collect(v, k)
+        elif isinstance(o, list):
+            for v in o:
+                collect(v, key)
+        elif isinstance(o, str) and key in ("player", "players") and o != NO_OPP:
+            names.add(o)
+    for d in datasets:
+        collect(d)
+    # pelaajasivujen ja cup-pelien vastustajat ovat pelaajia
+    for pg in list(datasets[0].values()) + list(datasets[2].get("players", {}).values()):
+        names.update(x["opponent"] for x in pg if x.get("opponent") and x["opponent"] != NO_OPP)
+    for n in names:
+        cap = " ".join(w[:1].upper() + w[1:] for w in n.split(" "))
+        if cap != n and n not in fix:
+            fix[n] = cap
+    count = [0]
+
+    def apply(o):
+        if isinstance(o, dict):
+            for k, v in list(o.items()):
+                if isinstance(v, str) and v in fix:
+                    o[k] = fix[v]; count[0] += 1
+                else:
+                    apply(v)
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                if isinstance(v, str) and v in fix:
+                    o[i] = fix[v]; count[0] += 1
+                else:
+                    apply(v)
+    for d in datasets:
+        apply(d)
+    if count[0]:
+        print(f"  kirjoitusasut: {count[0]} korjausta ({', '.join(f'{a} -> {b}' for a, b in sorted(fix.items()))})")
+
+
 def main():
     global MARATHON_DATE
     meta = load("meta.json")
@@ -269,6 +315,8 @@ def main():
     marathon = load("marathon.json")
     players = load("players.json")
     teams = load("teams.json")
+    cups = load("cups.json")
+    normalize([players, teams, cups, marathon])
     prev = None
     for m in marathon:  # tasasijoilla sivusto näyttää sijan vain ryhmän ensimmäiselle
         m["rank"] = prev = m["rank"] if m["rank"] is not None else prev
@@ -352,7 +400,7 @@ def main():
     league = {"players": len(marathon), "games": sum(x["o"] for x in marathon) // 2,
               "v200": sum(x["v"] >= 200 for x in marathon), "o300": sum(x["o"] >= 300 for x in marathon)}
 
-    cup = cup_stats(load("cups.json"))
+    cup = cup_stats(cups)
     as_of = max(p["last"]["date"] for p in P.values())
     # Looneysin pelaajat, jotka pelasivat aiemmin Pahattaressa
     pahatar = {g["player"] for s in teams.get("PP Pahat", []) if s["team"] == "PP Pahatar"

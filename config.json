@@ -1,14 +1,53 @@
 {
  "_ohje": "Seurattavat pelaajat ja joukkueet. Nimi täsmälleen kuten liigan sivuilla (sukunimi ensin). key = lyhyt tunnus linkkiin (?p=key). ball = biljardipallon numero, josta väri tulee. default = oletuksena näytettävät pelaajat.",
  "players": [
-  {"name": "Kalho Mika", "key": "kalho", "ball": 1},
-  {"name": "Lunden Marko", "key": "lunden", "ball": 3},
-  {"name": "Liedes Asta", "key": "liedes", "ball": 2}
+  {
+   "name": "Kalho Mika",
+   "key": "kalho",
+   "ball": 1
+  },
+  {
+   "name": "Lunden Marko",
+   "key": "lunden",
+   "ball": 3
+  },
+  {
+   "name": "Liedes Asta",
+   "key": "liedes",
+   "ball": 2
+  }
  ],
  "teams": [
-  {"key": "ppp2", "name": "PPP 2", "aliases": ["PPP 2"]},
-  {"key": "looneys", "name": "PP Pool Looneys", "aliases": ["PP Pool Looneys"]},
-  {"key": "pahat", "name": "PP Pahat", "aliases": ["PP Pahatar", "PP Pahat"]}
+  {
+   "key": "ppp2",
+   "name": "PPP 2",
+   "aliases": [
+    "PPP 2"
+   ]
+  },
+  {
+   "key": "looneys",
+   "name": "PP Pool Looneys",
+   "aliases": [
+    "PP Pool Looneys"
+   ]
+  },
+  {
+   "key": "pahat",
+   "name": "PP Pahat",
+   "aliases": [
+    "PP Pahatar",
+    "PP Pahat"
+   ]
+  }
  ],
- "default": ["kalho", "lunden", "liedes"]
+ "default": [
+  "kalho",
+  "lunden",
+  "liedes"
+ ],
+ "_korjaukset_ohje": "Lähdesivuston kirjoitusvirheet: vasemmalla nimi kuten liigan sivuilla, oikealla oikea muoto. Koskee joukkueiden ja pelaajien nimiä kaikkialla sivulla. Pelaajanimien pienet alkukirjaimet korjataan automaattisesti.",
+ "korjaukset": {
+  "Theam Biljardiasennus": "The Biljardiasennus"
+ }
 }

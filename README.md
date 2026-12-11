@@ -76,6 +76,9 @@ Ennen omaa paikallista päivitystä: `git pull`, koska Action on voinut tallenta
 2. Aja `paivita.cmd` (tai commit + push ja odota maanantain päivitystä).
 3. Pelaajan oma linkki: `https://mikakalho.github.io/PP_Pool/?p=<key>`. Useampi: `?p=kalho,liedes`.
 
+Lähdesivuston kirjoitusvirheet korjataan `config.json`:n `korjaukset`-listalla (vasemmalla nimi kuten liigan
+sivuilla, oikealla oikea muoto). Pelaajanimien pienet alkukirjaimet korjautuvat automaattisesti.
+
 Pelaaja, joka ei vielä ole maratontaulukossa (aloittanut taulukon päivityksen jälkeen), näkyy sivulla merkinnällä
 "Ei vielä maratontaulukossa". Jos nimeä ei löydy tai summat eivät täsmää maratontaulukkoon, rakentaminen pysähtyy
 eikä mitään julkaista.
