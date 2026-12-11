@@ -19,9 +19,9 @@ const cases = [
   ['webkit', 'ipad-portrait', devices['iPad (gen 7)']],
   ['webkit', 'ipad-landscape', devices['iPad (gen 7) landscape']],
   ['chromium', 'android-tablet', devices['Galaxy Tab S4']],
-  ['webkit', 'iphone-15', devices['iPhone 15']],
+  ['webkit', 'iphone-15', { ...devices['iPhone 15'], colorScheme: 'dark' }],
   ['webkit', 'iphone-se', devices['iPhone SE']],
-  ['chromium', 'pixel-7', devices['Pixel 7']],
+  ['chromium', 'pixel-7', { ...devices['Pixel 7'], colorScheme: 'dark' }],
   ['chromium', 'android-360', { viewport: { width: 360, height: 760 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }],
   ['chromium', 'side-pane-700', { viewport: { width: 700, height: 900 } }],
 ];
@@ -58,6 +58,9 @@ const cases = [
       };
     });
     if (r.scrollW > r.W) problems.push(`sivu leveämpi kuin näyttö (${r.scrollW} > ${r.W})`);
+    // Teema seuraa laitteen tummaa/vaaleaa tilaa (Playwrightin oletus on vaalea)
+    const dark = await page.evaluate(() => { const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number); return r + g + b < 384; });
+    if (dark !== (opts.colorScheme === 'dark')) problems.push(`teema: ${dark ? 'tumma' : 'vaalea'}, odotettiin ${opts.colorScheme === 'dark' ? 'tumma' : 'vaalea'}`);
     if (r.over.length) problems.push('ylivuotavat elementit: ' + r.over.join(', '));
     if (r.clipped.length) problems.push('leikkautuvat luvut: ' + r.clipped.join(', '));
     if (r.paths < 4) problems.push('urakaavio puuttuu');

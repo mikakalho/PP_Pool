@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#08291e">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#08291e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fffdf6" media="(prefers-color-scheme: light)">
 <title>PPP-porukan pooltilastot</title>
 <meta name="claude:search" content="Tilastosivu paikallisen pool-biljardiliigan pelaajista ja joukkueista. Näyttää uran kumulatiiviset voitot, lähestyvät merkkipaalut, voittoputket kausi kaudelta, vastustajahaun ja joukkueiden historian. Tummanvihreä biljardipöydän henkinen urheilutilastosivu, kuin seuran oma tilastovihko.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +19,7 @@
    COLOUR felt green ground in two depths, chalk white ink, yellow 1-ball for Kalho, coral 3-ball for Lunden; losses are a quiet grey-green, never red
    TYPE Barlow Condensed for figures and titles, Barlow for text
    LAYOUT title and key figures across the top, wide career chart beneath; on phone the same, stacked */
-:root{color-scheme:dark;--bg:#0d4433;--bg2:#0a3627;--panel:#08291e;--ink:#f4f1e6;--mute:#a8c6b8;--line:#2b6a55;--k:#f5c84c;--l:#ff8a6e;--w:#f4f1e6;--d:#7fae9b;--lo:#6f9c8a;--tl:#2c5546;--cond:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif-condensed,Barlow,system-ui,sans-serif}
+:root{color-scheme:dark;--sep:#12513d;--soft:#0f3d2e;--edge:var(--edge);--grid:#1f5f49;--well:#06201a;--ph:#8fb3a3;--ghost:var(--ghost);--r1:#3f8c72;--r2:#cfe7da;--b0:#dfe8e3;--b1:#f5c84c;--b2:#7fb2ff;--b3:#ff8a6e;--b4:#c7a2ff;--b5:#ffad5c;--b6:#9be8a8;--b7:#f08fb8;--b8:#eef2f0;--b9:#f2e2a2;--b10:#b9d3ff;--b11:#ffc4b4;--b12:#e2cfff;--b13:#ffd1a6;--b14:#cff5c4;--b15:#f7c6dc;--bg:#0d4433;--bg2:#0a3627;--panel:#08291e;--ink:#f4f1e6;--mute:#a8c6b8;--line:#2b6a55;--k:#f5c84c;--l:#ff8a6e;--w:#f4f1e6;--d:#7fae9b;--lo:#6f9c8a;--tl:#2c5546;--cond:"Barlow Condensed","Arial Narrow","Roboto Condensed",sans-serif-condensed,Barlow,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -58,21 +59,21 @@ svg text{font:600 14px Barlow,sans-serif;fill:var(--mute);paint-order:stroke;str
 .mr[hidden]{display:none}
 .mr b{display:block;font-weight:600}
 .mr .who{font-size:14px;color:var(--mute)}
-.rail{position:relative;height:14px;background:#06201a;border-radius:7px;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
-.rail i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#3f8c72,#cfe7da);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.rail{position:relative;height:14px;background:var(--well);border-radius:7px;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.rail i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,var(--r1),var(--r2));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .rail i::after{content:"";position:absolute;right:-9px;top:-4px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#e6e1cf 60%,#b9b29b);box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .rail em{position:absolute;right:0;top:-22px;font-style:normal;font-size:13px;color:var(--mute)}
 .left{text-align:right;white-space:nowrap}
 .left .num{font-size:30px;line-height:1}
 .left span{display:block;font-size:13px;color:var(--mute)}
 .more{font:600 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;margin-top:12px}
-.more:hover{border-color:#5b9a83}
+.more:hover{border-color:var(--edge)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30em),1fr));gap:24px 40px;margin-top:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:12px 16px;margin:6px 0 16px}
 .kv div .num{font-size:30px;line-height:1;display:block}
 .kv div span{font-size:13px;color:var(--mute)}
-.sr{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:5px 0;border-top:1px solid #12513d}
+.sr{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3em;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--sep)}
 .sr .s{font-size:14px;line-height:1.15}
 .sr .s small{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dots{display:flex;flex-wrap:wrap;gap:3px}
@@ -89,7 +90,7 @@ svg text{font:600 14px Barlow,sans-serif;fill:var(--mute);paint-order:stroke;str
 .pkh{font-size:14px;color:var(--mute);margin:0 0 6px}
 .pickrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .pickrow .picker{margin:0}
-.pk{font:600 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:1px solid #5b9a83;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.pk{font:600 15px Barlow,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--edge);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
 .pk[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .pk[aria-pressed=true]::before{content:"✓ ";font-weight:700}
 .pk[aria-pressed=false]{color:var(--mute)}
@@ -102,7 +103,7 @@ svg text{font:600 14px Barlow,sans-serif;fill:var(--mute);paint-order:stroke;str
 @media (max-width:560px){.picker.many .fn{display:none}.picker.many{gap:6px}}
 .pk:focus-visible{outline:3px solid var(--k);outline-offset:2px}
 .nojs .pickrow,.nojs .pkh{display:none}
-.quips{list-style:none;margin:0 0 14px;padding:10px 12px;background:#0f3d2e;border-radius:8px;font-size:14px;color:var(--mute);display:grid;gap:4px}
+.quips{list-style:none;margin:0 0 14px;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:14px;color:var(--mute);display:grid;gap:4px}
 .quips b{color:var(--ink);font-weight:600}
 tr.trk td{background:var(--pc)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -118,7 +119,7 @@ tr.trk td{background:var(--pc)}
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:20px;margin-top:22px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{font-weight:600;color:var(--mute);text-align:left;font-size:13px;padding:6px 6px;border-bottom:1px solid var(--line)}
-td{padding:6px 6px;border-bottom:1px solid #12513d}
+td{padding:6px 6px;border-bottom:1px solid var(--sep)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.me td{background:rgba(245,200,76,.12)}
 tr.me2 td{background:rgba(255,138,110,.14)}
@@ -126,14 +127,14 @@ tr[hidden]{display:none}
 .scroll{overflow-x:auto}
 .search{display:grid;grid-template-columns:minmax(0,22em) minmax(0,1fr);gap:20px;align-items:start}
 label{display:block;font-weight:600;margin-bottom:6px}
-input{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid #5b9a83;border-radius:8px;padding:11px 12px;min-height:44px;-webkit-appearance:none;appearance:none}
-input::placeholder{color:#8fb3a3;opacity:1}
+input{width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--edge);border-radius:8px;padding:11px 12px;min-height:44px;-webkit-appearance:none;appearance:none}
+input::placeholder{color:var(--ph);opacity:1}
 .h2h .num{font-size:44px;line-height:1}
 .gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.gl span{background:#0f3d2e;border-radius:6px;padding:3px 8px;font-size:14px;white-space:nowrap}
+.gl span{background:var(--soft);border-radius:6px;padding:3px 8px;font-size:14px;white-space:nowrap}
 .gl span.w{background:var(--ink);color:var(--panel)}
 .picks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pick{font:500 15px Barlow,sans-serif;color:var(--ink);background:#0f3d2e;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left}
+.pick{font:500 15px Barlow,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;cursor:pointer;text-align:left}
 .pick small{color:var(--mute);margin-left:6px}
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:600;color:var(--ink);padding:8px 0;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}
@@ -146,21 +147,21 @@ summary small{color:var(--mute);font-weight:400}
 .br .b{height:12px;border-radius:3px;background:var(--c)}
 .br .b.lo{background:transparent;border:1.5px solid var(--lo)}
 .br .n{text-align:right;font-variant-numeric:tabular-nums}
-.stack3{display:flex;height:14px;border-radius:3px;overflow:hidden;background:#06201a}
+.stack3{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--well)}
 .stack3 i{display:block;height:100%}
-.tr{display:grid;grid-template-columns:4.8em minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;border-top:1px solid #12513d;font-size:14px}
+.tr{display:grid;grid-template-columns:4.8em minmax(0,9em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--sep);font-size:14px}
 .tr .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tr small{color:var(--mute)}
 .tr.gap{color:var(--mute);font-style:italic}
-.cg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid #12513d;font-size:15px}
+.cg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px solid var(--sep);font-size:15px}
 .cg>span:first-child{min-width:3.2em}
 .cg small{display:block;color:var(--mute);font-size:13px}
 .cg .r{text-align:right;white-space:nowrap;font-family:var(--cond);font-size:19px}
 .cg .r.w{color:var(--ink)}.cg .r.l{color:var(--mute)}
-.chip{display:inline-block;background:#0f3d2e;border-radius:6px;padding:1px 7px;margin:2px 4px 0 0;font-size:13px;white-space:nowrap;color:var(--mute)}
+.chip{display:inline-block;background:var(--soft);border-radius:6px;padding:1px 7px;margin:2px 4px 0 0;font-size:13px;white-space:nowrap;color:var(--mute)}
 .chip.w{background:var(--ink);color:var(--panel)}
 .facts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.facts li{border-top:1px solid #12513d;padding-top:8px}
+.facts li{border-top:1px solid var(--sep);padding-top:8px}
 .facts b{font-family:var(--cond);font-size:22px}
 footer{background:var(--panel);color:var(--mute);font-size:14px}
 footer p{max-width:90ch}
@@ -170,8 +171,11 @@ footer p{max-width:90ch}
 @media(prefers-reduced-motion:reduce){.rail i{transition:none}html{scroll-behavior:auto}}
 /* Esirenderöity tiedosto ilman JavaScriptiä (esim. puhelimen esikatselu): kaikki näkyviin, toimimattomat ohjaimet piiloon */
 .nojs .more,.nojs .tabs,.nojs .search{display:none!important}.nojs .mr[hidden]{display:grid}.nojs tr[hidden]{display:table-row}
+/* Vaalea teema puhelimen/koneen vaaleassa tilassa: kermanvalkoinen "pöytäkirja", vihreä muste, pallot tummempina */
+@media (prefers-color-scheme: light){:root{color-scheme:light;--bg:#f3efe2;--bg2:#e9e3d0;--panel:#fffdf6;--ink:#0b3426;--mute:#4a6559;--line:#cbc2a6;--k:#a87800;--l:#c9462a;--w:#0d4433;--d:#8fae9f;--lo:#7f9c90;--tl:#d6e0d9;--sep:#ddd5bd;--soft:#efe9d6;--edge:#8fae9f;--grid:#e0d9c3;--well:#e4ddc8;--ph:#6f8a7e;--ghost:#b9c7bf;--r1:#2f7a60;--r2:#0b3426;--b0:#5d6b66;--b1:#a87800;--b2:#2563c9;--b3:#c9462a;--b4:#7a45c9;--b5:#c2650a;--b6:#2b8a43;--b7:#b8336e;--b8:#2f3734;--b9:#8f7514;--b10:#4a7fc0;--b11:#b8604d;--b12:#8c6cbf;--b13:#b37530;--b14:#4f9443;--b15:#b55f8a}
+ .rail{box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}.dot{box-shadow:inset -2px -2px 0 rgba(0,0,0,.18)}}
 @media print{
- :root{color-scheme:light;--bg:#fff;--bg2:#fff;--panel:#fff;--ink:#111;--mute:#444;--line:#bbb;--k:#b8860b;--l:#c8462a;--w:#333;--d:#999;--lo:#999;--tl:#ddd}
+ :root{color-scheme:light;--b0:#5d6b66;--b1:#a87800;--b2:#2563c9;--b3:#c9462a;--b4:#7a45c9;--b5:#c2650a;--b6:#2b8a43;--b7:#b8336e;--b8:#2f3734;--b9:#8f7514;--b10:#4a7fc0;--b11:#b8604d;--b12:#8c6cbf;--b13:#b37530;--b14:#4f9443;--b15:#b55f8a;--sep:#ddd;--soft:#f2f2f2;--edge:#999;--grid:#e5e5e5;--well:#eee;--ghost:#bbb;--bg:#fff;--bg2:#fff;--panel:#fff;--ink:#111;--mute:#444;--line:#bbb;--k:#b8860b;--l:#c8462a;--w:#333;--d:#999;--lo:#999;--tl:#ddd}
  nav,.tabs,.more,.search label,.search input,.search .small{display:none!important}
  .multi>.poff,.oppset.off{display:block!important}
  .mr[hidden],tr[hidden]{display:grid!important}tr[hidden]{display:table-row!important}
@@ -216,7 +220,7 @@ footer p{max-width:90ch}
 <section class="band" id="kaudet" aria-labelledby="kh"><div class="wrap">
 <p class="eyebrow">Kausi kaudelta</p>
 <h2 id="kh">Kausi kaudelta, peli peliltä</h2>
-<p class="mute">Jokainen pallo on yksi runkosarjapeli: täysi pallo on voitto, rengas tappio. Valkoinen kehä merkitsee uran pisintä voittoputkea. Renkaita ei lasketa ääneen.</p>
+<p class="mute">Jokainen pallo on yksi runkosarjapeli: täysi pallo on voitto, rengas tappio. Kehystetyt pallot ovat uran pisin voittoputki. Renkaita ei lasketa ääneen.</p>
 <div class="legend"><span><i style="background:var(--k)"></i>voitto (pelaajan värillä)</span><span><i class="ring"></i>tappio</span><span><i style="background:var(--k);outline:2px solid var(--ink);outline-offset:1px"></i>pisin voittoputki</span></div>
 <div class="tabs ptabs" id="kt" role="group" aria-label="Valitse pelaaja"></div>
 <div class="multi" id="seasons"></div>
@@ -297,18 +301,17 @@ document.querySelectorAll('.mdate').forEach(e=>e.textContent=MD);
 
 // Pelaajat ja värit (biljardipallot). Kaikki pelaajakohtainen tulee config.json:sta.
 // Pallojen 6 (vihreä), 7 (viininpunainen) ja 8 (musta) oikeat värit katoaisivat pöytään, joten niille vaaleat sävyt.
-const BALL={1:'#f5c84c',2:'#7fb2ff',3:'#ff8a6e',4:'#c7a2ff',5:'#ffad5c',6:'#9be8a8',7:'#f08fb8',8:'#eef2f0',9:'#f2e2a2',10:'#b9d3ff',11:'#ffc4b4',12:'#e2cfff',13:'#ffd1a6',14:'#cff5c4',15:'#f7c6dc'};
+const BALL=Object.fromEntries(Array.from({length:15},(_,i)=>[i+1,`var(--b${i+1})`]));  // värit CSS:ssä (--b1…--b15), tumma ja vaalea teema
 const DASH=['','7 4','2 4','10 3 2 3','4 4','12 4','1 3','6 2 1 2','14 3 2 3 2 3'];
 const ALL=(()=>{const used=new Set(),free=Object.keys(BALL).map(Number);
  return D.config.players.map((c,i)=>{let b=BALL[c.ball]&&!used.has(c.ball)?c.ball:free.find(n=>!used.has(n));used.add(b);  // sama pallo kahdesti -> seuraava vapaa
-  return Object.assign(D.players[c.key],{key:c.key,ball:b,color:BALL[b]||'#dfe8e3',dash:DASH[i%DASH.length]})})})();
+  return Object.assign(D.players[c.key],{key:c.key,ball:b,color:BALL[b]||'var(--b0)',dash:DASH[i%DASH.length]})})})();
 const BY=Object.fromEntries(ALL.map(p=>[p.key,p]));
 const byName=Object.fromEntries(ALL.map(p=>[p.name,p]));
 const last=p=>nm(p.name).split(' ').slice(1).join(' ');            // Kalho
 const firstN=p=>nm(p.name).split(' ')[0];                          // Mika
 const dot=p=>`<i class="dot" style="background:${p.color}"></i>`;
-const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`};
-const rowStyle=name=>{const p=byName[name];return p?` class="trk" style="--pc:${hexA(p.color,.16)}"`:''};
+const rowStyle=name=>{const p=byName[name];return p?` class="trk" style="--pc:color-mix(in srgb,${p.color} 16%,transparent)"`:''};
 
 // Valinta: ?p=kalho,liedes tai oletus config.json:sta
 let SEL=(()=>{try{const q=new URLSearchParams(location.search).get('p');const v=(q||'').split(',').filter(k=>BY[k]);if(v.length)return v}catch(e){}return D.config.default.filter(k=>BY[k])})();
@@ -378,7 +381,7 @@ const renderHero=()=>{
  if(sel.length<=3)tiles.push([sel.map(p=>p.win_streak.n).join(' / '),`${pl(sel.length,'pisin voittoputki','pisimmät voittoputket')}${sel.length>1?', '+sel.map(last).join(' / '):''}`]);
  else{const t=sel.slice().sort((a,b)=>b.win_streak.n-a.win_streak.n)[0];tiles.push([t.win_streak.n,`${dot(t)}${esc(last(t))}: valittujen pisin voittoputki`])}
  $('figs').innerHTML=tiles.slice(0,4).map(([n,t])=>`<div class="fg"><span class="num">${n}</span><span>${t}</span></div>`).join('');
- $('legend').innerHTML=sel.map(p=>`<span><i class="ln${p.dash?' dash':''}" style="border-color:${p.color};${p.dash?`border-top-style:${p.dash.startsWith('2')?'dotted':'dashed'}`:''}"></i>${esc(nm(p.name))}, voitot yhteensä</span>`).join('')+(ALL.length>sel.length?'<span><i class="ln" style="border-color:#4f7d6c"></i>muut seurattavat</span>':'');
+ $('legend').innerHTML=sel.map(p=>`<span><i class="ln${p.dash?' dash':''}" style="border-color:${p.color};${p.dash?`border-top-style:${p.dash.startsWith('2')?'dotted':'dashed'}`:''}"></i>${esc(nm(p.name))}, voitot yhteensä</span>`).join('')+(ALL.length>sel.length?'<span><i class="ln" style="border-color:var(--ghost)"></i>muut seurattavat</span>':'');
  $('career').setAttribute('aria-label','Uran voitot kumulatiivisesti: '+sel.map(p=>`${last(p)} ${p.wins}`).join(', ')+` voittoa ${fd(D.asOf)} mennessä.`);
  drawCareer();
 };
@@ -392,7 +395,7 @@ const drawCareer=()=>{
  const x0=dt(y0+'-01-01').getTime(),x1=dt(D.asOf).getTime(),endY=dt(D.asOf).getFullYear();
  const X=t=>m.l+(t-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-Math.min(v,ymax)/ymax*(H-m.t-m.b);
  let s='';
- for(let v=gstep;v<=ymax;v+=gstep){const big=v%(gstep*2)===0||v===ymax;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${big?'#5b9a83':'#1f5f49'}" stroke-dasharray="${big?'0':'2 4'}"/><text x="${m.l-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`}
+ for(let v=gstep;v<=ymax;v+=gstep){const big=v%(gstep*2)===0||v===ymax;s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:${big?'var(--edge)':'var(--grid)'}" stroke-dasharray="${big?'0':'2 4'}"/><text x="${m.l-8}" y="${Y(v)+5}" text-anchor="end">${v}</text>`}
  const span=endY-y0,per=(W-m.l-m.r)/Math.max(span,1),step=[1,2,5,10].find(k=>k*per>=58)||10,ticks=[];
  for(let y=Math.ceil((y0+1)/step)*step;y<=endY;y+=step)ticks.push(y);  // tasavälein, esim. 2000, 2005, 2010
  for(const y of ticks)s+=`<text x="${X(dt(y+'-01-01').getTime())}" y="${H-6}" text-anchor="middle">${y}</text>`;
@@ -409,13 +412,13 @@ const drawCareer=()=>{
   if(!line){line=`M${m.l},${Y(c)}`;fill=`M${m.l},${Y(0)}V${Y(c)}`}
   return {line:line+`H${X(x1)}`,fill:fill+`H${X(x1)}V${Y(0)}Z`,c,gaps}};
  // Muut seurattavat ohuina harmaina taustalla
- for(const p of ALL.filter(p=>!keys.has(p.key)))s+=`<path d="${path(p).line}" fill="none" stroke="#4f7d6c" stroke-width="1.5"><title>${esc(nm(p.name))}</title></path>`;
+ for(const p of ALL.filter(p=>!keys.has(p.key)))s+=`<path d="${path(p).line}" fill="none" style="stroke:var(--ghost)" stroke-width="1.5"><title>${esc(nm(p.name))}</title></path>`;
  const labs=[];
  sel.forEach((p,i)=>{const r=path(p),d=r.line,c=r.c;
-  if(i<2)s+=`<path d="${r.fill}" fill="${p.color}" fill-opacity="${i===0?.13:.07}"/>`;
-  for(const [ga,gb,gy] of r.gaps){s+=`<line x1="${ga}" x2="${gb}" y1="${gy}" y2="${gy}" stroke="${p.color}" stroke-width="1" stroke-dasharray="1 5" opacity=".7"/>`;
+  if(i<2)s+=`<path d="${r.fill}" style="fill:${p.color}" fill-opacity="${i===0?.13:.07}"/>`;
+  for(const [ga,gb,gy] of r.gaps){s+=`<line x1="${ga}" x2="${gb}" y1="${gy}" y2="${gy}" style="stroke:${p.color}" stroke-width="1" stroke-dasharray="1 5" opacity=".7"/>`;
    if(gb-ga>=70)s+=`<text x="${(ga+gb)/2}" y="${gy-7}" text-anchor="middle" style="font-size:12px;fill:var(--mute)">tauko</text>`}
-  s+=`<path d="${d}" fill="none" stroke="${p.color}" stroke-width="2.5"${p.dash?` stroke-dasharray="${p.dash}"`:''}/>`;
+  s+=`<path d="${d}" fill="none" style="stroke:${p.color}" stroke-width="2.5"${p.dash?` stroke-dasharray="${p.dash}"`:''}/>`;
   labs.push({y:Y(c),t:`${last(p)} ${c}`,c:p.color})});
  // Nimilaput: ensin alaspäin limityksen purku, sitten ylös, jos alareuna ylittyy. Ahtaassa tilassa rivi tiivistyy.
  const bot=H-m.b-4,top=m.t+6,LH=Math.max(11,Math.min(sel.length>4?15:18,(bot-top)/Math.max(1,labs.length-1)));
@@ -425,7 +428,7 @@ const drawCareer=()=>{
  // Huomio: valittujen pisin voittoputki
  const ws=sel.slice().sort((a,b)=>b.win_streak.n-a.win_streak.n)[0];
  if(W>=520&&ws&&ws.win_streak.n>=8){const tx=X(dt(ws.win_streak.to).getTime()),ty=Y(ws.log.filter(g=>g[0]<=ws.win_streak.to&&g[2]>g[3]).length);
-  s+=`<line x1="${tx}" y1="${ty}" x2="${tx-60}" y2="${ty-46}" stroke="#a8c6b8"/><text x="${tx-64}" y="${ty-52}" text-anchor="end" style="fill:var(--ink)">${esc(last(ws))}: ${ws.win_streak.n} voiton putki</text>`}
+  s+=`<line x1="${tx}" y1="${ty}" x2="${tx-60}" y2="${ty-46}" style="stroke:var(--mute)"/><text x="${tx-64}" y="${ty-52}" text-anchor="end" style="fill:var(--ink)">${esc(last(ws))}: ${ws.win_streak.n} voiton putki</text>`}
  cs.innerHTML=s;
 };
 if('ResizeObserver' in window)new ResizeObserver(drawCareer).observe(cs);else addEventListener('resize',drawCareer);

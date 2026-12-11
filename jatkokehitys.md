@@ -38,4 +38,4 @@ Lähes samannimiset pelaajat (esim. Palomäki Esa / Vesa, Kettunen Jukka / Juska
 Saranko Jani / Joni) ovat eri ihmisiä (Mika vahvisti 11.12.2026), eikä niitä yhdistetä.
 
 ## Mahdollisia myöhemmin
-- Vaalea teema puhelimen vaalealle tilalle (nyt sivu on aina tumma).
+- (Tehty 11.12.2026: vaalea teema seuraa laitteen vaaleaa tilaa.)
