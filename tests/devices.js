@@ -96,6 +96,21 @@ const cases = [
       if (await page.$$eval('#mtb tr[hidden]', e => e.length)) problems.push('maratontaulukon lisärivit eivät aukea');
     }
 
+    // Kausi kaudelta / Hermot: puhelimella yksi pelaaja kerrallaan välilehdillä, isommalla kaikki rinnakkain
+    const tabs = await page.evaluate(() => {
+      const shown = id => [...document.querySelectorAll(`#${id}>.card`)].filter(c => getComputedStyle(c).display !== 'none').length;
+      return { n: document.querySelectorAll('#seasons>.card').length, s: shown('seasons'), h: shown('nerves'),
+        bar: getComputedStyle(document.getElementById('kt')).display !== 'none' };
+    });
+    const narrow = r.W <= 760;
+    if (tabs.n > 1 && narrow && (tabs.s !== 1 || tabs.h !== 1 || !tabs.bar)) problems.push(`välilehdet: puhelimella näkyy ${tabs.s}/${tabs.h} korttia`);
+    if (!narrow && (tabs.s !== tabs.n || tabs.bar)) problems.push(`välilehdet: isolla näytöllä näkyy ${tabs.s}/${tabs.n} korttia`);
+    if (tabs.n > 1 && narrow) {
+      await page.click('#kt button[data-i="1"]');
+      const second = await page.evaluate(() => getComputedStyle(document.querySelectorAll('#seasons>.card')[1]).display !== 'none');
+      if (!second) problems.push('välilehdet: toinen pelaaja ei tule näkyviin');
+    }
+
     // Pelaajavalitsin: yhden pelaajan poisto vähentää pelipalloja; oma linkki ?p=<avain> näyttää vain hänet
     const keys = await page.evaluate(() => D.config.players.map(p => p.key));
     if (keys.length > 1) {

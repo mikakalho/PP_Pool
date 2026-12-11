@@ -3,20 +3,20 @@
 Toisen Fable-tarkastuksen (11.12.2026) löydökset, joita ei vielä ole korjattu.
 Ryhmät 1–4 (oikeellisuus, kieli, huumorin sävy, valitsin ja jakaminen) on korjattu.
 
-## 5. Puhelin ja asettelu
-- Läppärillä Kausi kaudelta- ja Hermot-osiot kolmeen sarakkeeseen (`minmax(22em,1fr)`), jotta kolme pelaajakorttia mahtuu rinnakkain.
-- Puhelimella Kausi kaudelta ja Hermot välilehdiksi (yksi pelaaja kerrallaan) tai kaudet `details`-lohkoihin. Kausipallot ovat nyt sivun pisin osa.
-- Cupit-osion cup-pelit oletuksena kiinni; aukeavat itsestään vain ≥ 1100 px näytöllä. Nyt Cupit on iPadilla ~7 näytöllistä.
-- Huumorilaatikon (quips) paikka korttien sisällä, tunnuslukulaatikoiden tekstien rivitys ja putkipallojen koko.
-- Tappiorenkaiden kontrasti heikko: esim. `--lo:#6f9c8a`.
-- Ilman JavaScriptiä Vastustajat-taulukoissa näkyy vain yhden pelaajan tiedot ilman nimeä: lisää pelaajan nimi otsikkoon ja kaikki pelaajat.
-- Pelaajan vaihto sulkee avatut lohkot: säilytä `details`-tila uudelleenpiirrossa.
+## 5. Puhelin ja asettelu — tehty 11.12.2026
+- Kausi kaudelta ja Hermot: isolla näytöllä pelaajat rinnakkain (3 saraketta läppärillä), puhelimella välilehdet.
+- Cup-lohkot aukeavat itsestään vain ≥ 1100 px näytöllä.
+- Tappiorenkaiden kontrasti parannettu (`--lo:#6f9c8a`), tunnuslaatikoiden tekstien rivitys tasattu.
+- Vastustajat: jokaisen valitun pelaajan taulukot omalla otsikollaan; ilman JavaScriptiä ja tulosteessa näkyvät kaikki.
+- Avatut lohkot säilyvät pelaajaa vaihdettaessa.
+- Selaimelle kerrotaan tumma teema (`color-scheme`, `theme-color`).
+- Ei muutettu: huumorilaatikon paikka (pelaajakortin tunnuslukujen alla) toimii nykyisellään.
 
-## 6. Urakäyrä
-- Katkaise viiva yli 300 päivän tauoissa ja merkitse "tauko" (Astan 9 kauden tauko näkyy nyt vinona viivana).
-- Piirrä muut seurattavat pelaajat ohuina harmaina viivoina (nyt esim. `?p=kalho` ei näytä Astaa ollenkaan).
-- Tasaväliset x-akselin merkinnät.
-- Korkeampi kaavio läppärillä: `.fig{min-height:clamp(300px,32vw,460px)}`.
+## 6. Urakäyrä — tehty 11.12.2026
+- Viiva katkeaa yli 300 päivän tauoissa, pitkät tauot merkitty sanalla "tauko".
+- Muut seurattavat pelaajat näkyvät aina ohuina harmaina viivoina.
+- Tasaväliset vuosimerkinnät (1, 2, 5 tai 10 vuoden välein).
+- Kaavio korkeampi isolla näytöllä.
 
 ## 7. Kestävyys uusille pelaajille — tehty 11.12.2026
 Testattu yhdeksällä pelaajalla (erillisessä kopiossa), joista kolme puuttuu maratontaulukosta.
