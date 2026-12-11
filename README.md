@@ -18,7 +18,7 @@ Komennot erikseen:
 
 | Komento | Mitä tekee |
 |---|---|
-| `npm run scrape` | Hakee datan. Päättyneet kaudet tulevat välimuistista (`data/raw/`), kuluva kausi, haku ja maratontaulukko aina verkosta. `python scripts/scrape.py --refresh` hakee kaiken uudelleen. |
+| `npm run scrape` | Hakee datan. Päättyneet kaudet ja ratkenneet cupit tulevat välimuistista (`data/raw/*.final.html`); kuluva kausi, cup-sivut, haku ja maratontaulukko haetaan aina verkosta eikä niitä tallenneta, joten kauden päätyttyä sen sivut haetaan kerran uudelleen. `python scripts/scrape.py --refresh` hakee kaiken uudelleen. |
 | `npm run build` | Laskee tilastot ja kirjoittaa `index.html`:n pohjasta `site/template.html`. Keskeytyy, jos kerätyt pelit eivät täsmää maratontaulukon summiin. Se tarkoittaa, että jäsennin on rikki. Varoittaa, jos pelin tulos ei vastaa sarjatason voittorajaa (mestis ja 1. div viiteen, 2. ja 3. div neljään). |
 | `npm test` | Avaa sivun 11 laite- ja selainyhdistelmällä (Chrome/Android, Safari/iOS, Firefox; läppäri, tabletti, puhelin). Tarkistaa virheet, sivuttaisvierityksen, kaavion ja haun. Kuvakaappaukset tallentuvat kansioon `tests/shots/`. |
 
