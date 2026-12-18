@@ -21629,9 +21629,38 @@
      "team": "PPP 2",
      "opponent": "VBK 1",
      "home": true,
-     "played": false,
+     "played": true,
      "walkover": false,
-     "games": []
+     "games": [
+      {
+       "player": "Väätäinen Minna",
+       "opponent": "Keinänen Pekka",
+       "for": 5,
+       "against": 2
+      },
+      {
+       "player": "Jones Oscar",
+       "opponent": "Toiviainen Teemu",
+       "for": 5,
+       "against": 4
+      },
+      {
+       "player": "Lautamo Timo",
+       "opponent": "Tuominen Santtu",
+       "for": 5,
+       "against": 4
+      },
+      {
+       "player": "Tuominen Janne",
+       "opponent": "Ghaleb Mir",
+       "for": 4,
+       "against": 5
+      }
+     ],
+     "for": 3,
+     "against": 1,
+     "frames_for": 19,
+     "frames_against": 15
     },
     {
      "date": "2027-01-07",
@@ -21647,28 +21676,36 @@
    ],
    "roster": [
     {
-     "player": "Tuominen Janne",
-     "o": 6,
-     "v": 3,
-     "h": 3,
-     "ef": 22,
-     "ea": 23
+     "player": "Jones Oscar",
+     "o": 11,
+     "v": 4,
+     "h": 7,
+     "ef": 35,
+     "ea": 45
     },
     {
-     "player": "Jones Oscar",
-     "o": 10,
+     "player": "Tuominen Janne",
+     "o": 7,
      "v": 3,
-     "h": 7,
-     "ef": 30,
-     "ea": 41
+     "h": 4,
+     "ef": 26,
+     "ea": 28
     },
     {
      "player": "Lautamo Timo",
-     "o": 9,
-     "v": 2,
+     "o": 10,
+     "v": 3,
      "h": 7,
-     "ef": 22,
-     "ea": 40
+     "ef": 27,
+     "ea": 44
+    },
+    {
+     "player": "Väätäinen Minna",
+     "o": 3,
+     "v": 1,
+     "h": 2,
+     "ef": 8,
+     "ea": 12
     },
     {
      "player": "Heinonen Jari",
@@ -21677,14 +21714,6 @@
      "h": 4,
      "ef": 11,
      "ea": 24
-    },
-    {
-     "player": "Väätäinen Minna",
-     "o": 2,
-     "v": 0,
-     "h": 2,
-     "ef": 3,
-     "ea": 10
     },
     {
      "player": "Toikkanen Mika",
@@ -22160,9 +22189,38 @@
      "team": "PP Pool Looneys",
      "opponent": "Wanhan Pankin Bilis",
      "home": true,
-     "played": false,
+     "played": true,
      "walkover": false,
-     "games": []
+     "games": [
+      {
+       "player": "Liedes Asta",
+       "opponent": "Kontra Markku",
+       "for": 4,
+       "against": 2
+      },
+      {
+       "player": "Kalho Mika",
+       "opponent": "Koskinen Jukka",
+       "for": 2,
+       "against": 4
+      },
+      {
+       "player": "Niemelä Aatu",
+       "opponent": "Kartonen Raine",
+       "for": 4,
+       "against": 2
+      },
+      {
+       "player": "Turunen Julia",
+       "opponent": "Valkeisenmäki Tero",
+       "for": 1,
+       "against": 4
+      }
+     ],
+     "for": 2,
+     "against": 2,
+     "frames_for": 11,
+     "frames_against": 12
     },
     {
      "date": "2027-01-14",
@@ -22201,11 +22259,11 @@
    "roster": [
     {
      "player": "Kalho Mika",
-     "o": 7,
+     "o": 8,
      "v": 7,
-     "h": 0,
-     "ef": 28,
-     "ea": 7
+     "h": 1,
+     "ef": 30,
+     "ea": 11
     },
     {
      "player": "Granat Nico",
@@ -22217,11 +22275,11 @@
     },
     {
      "player": "Niemelä Aatu",
-     "o": 5,
-     "v": 4,
+     "o": 6,
+     "v": 5,
      "h": 1,
-     "ef": 18,
-     "ea": 11
+     "ef": 22,
+     "ea": 13
     },
     {
      "player": "Lunden Marko",
@@ -22232,20 +22290,20 @@
      "ea": 14
     },
     {
-     "player": "Turunen Julia",
-     "o": 11,
+     "player": "Liedes Asta",
+     "o": 7,
      "v": 4,
-     "h": 7,
-     "ef": 27,
-     "ea": 39
+     "h": 3,
+     "ef": 21,
+     "ea": 19
     },
     {
-     "player": "Liedes Asta",
-     "o": 6,
-     "v": 3,
-     "h": 3,
-     "ef": 17,
-     "ea": 17
+     "player": "Turunen Julia",
+     "o": 12,
+     "v": 4,
+     "h": 8,
+     "ef": 28,
+     "ea": 43
     },
     {
      "player": "Rantanen Jesse",
@@ -25047,9 +25105,38 @@
      "team": "PP Pahat",
      "opponent": "Akateeminen Breikki",
      "home": false,
-     "played": false,
+     "played": true,
      "walkover": false,
-     "games": []
+     "games": [
+      {
+       "player": "Ukkonen Otto",
+       "opponent": "Frangen Olli",
+       "for": 4,
+       "against": 2
+      },
+      {
+       "player": "Laaksonen Juho",
+       "opponent": "Pahkuri Joni",
+       "for": 0,
+       "against": 4
+      },
+      {
+       "player": "Pitkäranta Mika",
+       "opponent": "Heikkinen Markus",
+       "for": 4,
+       "against": 0
+      },
+      {
+       "player": "Alaoja Minttu",
+       "opponent": "Hautakangas Veikko",
+       "for": 0,
+       "against": 4
+      }
+     ],
+     "for": 2,
+     "against": 2,
+     "frames_for": 8,
+     "frames_against": 10
     },
     {
      "date": "2026-12-22",
@@ -25153,28 +25240,28 @@
    ],
    "roster": [
     {
-     "player": "Alaoja Minttu",
+     "player": "Ukkonen Otto",
+     "o": 5,
+     "v": 5,
+     "h": 0,
+     "ef": 20,
+     "ea": 5
+    },
+    {
+     "player": "Pitkäranta Mika",
      "o": 6,
      "v": 5,
      "h": 1,
      "ef": 23,
-     "ea": 12
-    },
-    {
-     "player": "Ukkonen Otto",
-     "o": 4,
-     "v": 4,
-     "h": 0,
-     "ef": 16,
-     "ea": 3
-    },
-    {
-     "player": "Pitkäranta Mika",
-     "o": 5,
-     "v": 4,
-     "h": 1,
-     "ef": 19,
      "ea": 11
+    },
+    {
+     "player": "Alaoja Minttu",
+     "o": 7,
+     "v": 5,
+     "h": 2,
+     "ef": 23,
+     "ea": 16
     },
     {
      "player": "Rautiainen Saga",
@@ -25210,11 +25297,11 @@
     },
     {
      "player": "Laaksonen Juho",
-     "o": 3,
+     "o": 4,
      "v": 0,
-     "h": 3,
+     "h": 4,
      "ef": 3,
-     "ea": 12
+     "ea": 16
     }
    ]
   }

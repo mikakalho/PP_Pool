@@ -4559,6 +4559,18 @@
    "against": 1,
    "win": true,
    "walkover": false
+  },
+  {
+   "date": "2026-12-17",
+   "season": "2026-2027",
+   "division": "2. divisioona",
+   "team": "PP Pool Looneys",
+   "opponent": "Koskinen Jukka",
+   "home": true,
+   "for": 2,
+   "against": 4,
+   "win": false,
+   "walkover": false
   }
  ],
  "Lunden Marko": [
@@ -10802,6 +10814,18 @@
    "for": 3,
    "against": 4,
    "win": false,
+   "walkover": false
+  },
+  {
+   "date": "2026-12-17",
+   "season": "2026-2027",
+   "division": "2. divisioona",
+   "team": "PP Pool Looneys",
+   "opponent": "Kontra Markku",
+   "home": true,
+   "for": 4,
+   "against": 2,
+   "win": true,
    "walkover": false
   }
  ]
