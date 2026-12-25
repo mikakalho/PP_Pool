@@ -1116,363 +1116,403 @@
   ]
  },
  "PP Pahat": {
-  "date": "2026-12-22",
-  "opponent": "Mestarin Pool",
-  "home": true,
+  "date": "2026-12-30",
+  "opponent": "Mestarin Ysi",
+  "home": false,
   "division": "3. divisioona",
   "opp_matches": [
    {
-    "date": "2026-09-29",
+    "date": "2026-10-01",
     "season": "2026-2027",
     "division": "3. divisioona",
-    "team": "Mestarin Pool",
+    "team": "Mestarin Ysi",
+    "opponent": "Team Walter's 2",
+    "home": false,
+    "played": true,
+    "walkover": false,
+    "games": [
+     {
+      "player": "Tiikkaja Tomi",
+      "opponent": "Salakka Velimatti",
+      "for": 4,
+      "against": 3
+     },
+     {
+      "player": "Saari Jari",
+      "opponent": "Savolainen Teemu",
+      "for": 1,
+      "against": 4
+     },
+     {
+      "player": "Jaakkola Eko",
+      "opponent": "Vähämäki Samu",
+      "for": 1,
+      "against": 4
+     },
+     {
+      "player": "Riihimäki Toni",
+      "opponent": "Järvinen Juha",
+      "for": 2,
+      "against": 4
+     }
+    ],
+    "for": 1,
+    "against": 3,
+    "frames_for": 8,
+    "frames_against": 15
+   },
+   {
+    "date": "2026-10-06",
+    "season": "2026-2027",
+    "division": "3. divisioona",
+    "team": "Mestarin Ysi",
     "opponent": "Nekala Pool",
+    "home": false,
+    "played": true,
+    "walkover": false,
+    "games": [
+     {
+      "player": "Kannisto Jyrki",
+      "opponent": "Väyrynen Olga",
+      "for": 2,
+      "against": 4
+     },
+     {
+      "player": "Jokela Marko",
+      "opponent": "Maunuaho Sami",
+      "for": 2,
+      "against": 4
+     },
+     {
+      "player": "Vesikko Iivo",
+      "opponent": "Rautamaa Sampo",
+      "for": 1,
+      "against": 4
+     },
+     {
+      "player": "Riihimäki Toni",
+      "opponent": "Paju Tommi",
+      "for": 3,
+      "against": 4
+     }
+    ],
+    "for": 0,
+    "against": 4,
+    "frames_for": 8,
+    "frames_against": 16
+   },
+   {
+    "date": "2026-10-13",
+    "season": "2026-2027",
+    "division": "3. divisioona",
+    "team": "Mestarin Ysi",
+    "opponent": "ByP Backyard Pool",
     "home": true,
     "played": true,
     "walkover": false,
     "games": [
      {
-      "player": "Tuohisto Jani",
-      "opponent": "Maunuaho Sami",
-      "for": 1,
-      "against": 4
+      "player": "Tiikkaja Tomi",
+      "opponent": "Heinonen Janne",
+      "for": 4,
+      "against": 3
      },
      {
-      "player": "Saller Mika",
-      "opponent": "Ahoniemi Tero",
+      "player": "Jaakkola Eko",
+      "opponent": "Kokkonen Samu",
       "for": 2,
       "against": 4
      },
      {
-      "player": "Helminen Jussi",
-      "opponent": "Matikainen Antti",
-      "for": 4,
-      "against": 2
+      "player": "Kannisto Jyrki",
+      "opponent": "Lehtimäki Jesse",
+      "for": 1,
+      "against": 4
      },
      {
-      "player": "Siven Jesse",
-      "opponent": "Peltola Markku",
+      "player": "Saari Jari",
+      "opponent": "Vasenius Touko",
       "for": 4,
-      "against": 0
+      "against": 3
      }
     ],
     "for": 2,
     "against": 2,
     "frames_for": 11,
-    "frames_against": 10
+    "frames_against": 14
    },
    {
-    "date": "2026-10-08",
+    "date": "2026-10-22",
     "season": "2026-2027",
     "division": "3. divisioona",
-    "team": "Mestarin Pool",
-    "opponent": "ByP Backyard Pool",
+    "team": "Mestarin Ysi",
+    "opponent": "Pispalan Köö",
     "home": false,
     "played": true,
     "walkover": false,
     "games": [
      {
-      "player": "Jokinen Hannu",
-      "opponent": "Heinonen Janne",
+      "player": "Riihimäki Toni",
+      "opponent": "Vidgren Pekka",
+      "for": 3,
+      "against": 4
+     },
+     {
+      "player": "Jokela Marko",
+      "opponent": "Tamminen Pekka",
       "for": 1,
       "against": 4
      },
      {
-      "player": "Palmi Ville",
-      "opponent": "Vasenius Touko",
+      "player": "Jaakkola Eko",
+      "opponent": "Vidgren Seni",
       "for": 1,
       "against": 4
      },
      {
-      "player": "Javanshir Gyntai",
-      "opponent": "Kokkonen Samu",
+      "player": "Kannisto Jyrki",
+      "opponent": "Viitaniemi Jukka",
       "for": 4,
-      "against": 3
-     },
-     {
-      "player": "Saller Mika",
-      "opponent": "Lehtimäki Jesse",
-      "for": 1,
-      "against": 4
+      "against": 2
      }
     ],
     "for": 1,
     "against": 3,
-    "frames_for": 7,
-    "frames_against": 15
+    "frames_for": 9,
+    "frames_against": 14
    },
    {
-    "date": "2026-10-15",
+    "date": "2026-10-27",
     "season": "2026-2027",
     "division": "3. divisioona",
-    "team": "Mestarin Pool",
-    "opponent": "Pispalan Köö",
+    "team": "Mestarin Ysi",
+    "opponent": "Pete Pool",
     "home": true,
     "played": true,
     "walkover": false,
     "games": [
      {
-      "player": "Tuohisto Jani",
-      "opponent": "Vidgren Pekka",
-      "for": 1,
+      "player": "Jokela Marko",
+      "opponent": "Mehto Jyrki",
+      "for": 4,
+      "against": 2
+     },
+     {
+      "player": "Tiikkaja Tomi",
+      "opponent": "Mehto Roni",
+      "for": 2,
       "against": 4
      },
      {
-      "player": "Saller Mika",
-      "opponent": "Tamminen Pekka",
+      "player": "Saari Jari",
+      "opponent": "Jokinen Tomi",
+      "for": 4,
+      "against": 2
+     },
+     {
+      "player": "Jaakkola Eko",
+      "opponent": "Simola Teemu",
+      "for": 2,
+      "against": 4
+     }
+    ],
+    "for": 2,
+    "against": 2,
+    "frames_for": 12,
+    "frames_against": 12
+   },
+   {
+    "date": "2026-11-05",
+    "season": "2026-2027",
+    "division": "3. divisioona",
+    "team": "Mestarin Ysi",
+    "opponent": "Akateeminen Breikki",
+    "home": false,
+    "played": true,
+    "walkover": false,
+    "games": [
+     {
+      "player": "Jokela Marko",
+      "opponent": "Pahkuri Joni",
       "for": 3,
       "against": 4
      },
      {
-      "player": "Jokinen Hannu",
-      "opponent": "Vidgren Seni",
+      "player": "Riihimäki Toni",
+      "opponent": "Aapola Volter",
+      "for": 3,
+      "against": 4
+     },
+     {
+      "player": "Tiikkaja Tomi",
+      "opponent": "Sipilä Visa",
       "for": 4,
       "against": 3
      },
      {
-      "player": "Javanshir Gyntai",
-      "opponent": "Leskinen Seppo",
+      "player": "Saari Jari",
+      "opponent": "Rajainmäki Matti",
       "for": 2,
       "against": 4
      }
     ],
     "for": 1,
     "against": 3,
-    "frames_for": 10,
+    "frames_for": 12,
     "frames_against": 15
-   },
-   {
-    "date": "2026-10-22",
-    "season": "2026-2027",
-    "division": "3. divisioona",
-    "team": "Mestarin Pool",
-    "opponent": "Pete Pool",
-    "home": false,
-    "played": true,
-    "walkover": false,
-    "games": [
-     {
-      "player": "Saller Mika",
-      "opponent": "Hopiavuori Joni",
-      "for": 3,
-      "against": 4
-     },
-     {
-      "player": "Helminen Jussi",
-      "opponent": "Halme Antti",
-      "for": 3,
-      "against": 4
-     },
-     {
-      "player": "Jokinen Hannu",
-      "opponent": "Mehto Roni",
-      "for": 4,
-      "against": 0
-     },
-     {
-      "player": "Sairanen Janette",
-      "opponent": "Valkeejärvi Risto",
-      "for": 0,
-      "against": 4
-     }
-    ],
-    "for": 1,
-    "against": 3,
-    "frames_for": 10,
-    "frames_against": 12
-   },
-   {
-    "date": "2026-10-29",
-    "season": "2026-2027",
-    "division": "3. divisioona",
-    "team": "Mestarin Pool",
-    "opponent": "Akateeminen Breikki",
-    "home": true,
-    "played": true,
-    "walkover": false,
-    "games": [
-     {
-      "player": "Javanshir Gyntai",
-      "opponent": "Virtanen Juho",
-      "for": 4,
-      "against": 3
-     },
-     {
-      "player": "Palmi Ville",
-      "opponent": "Aapola Volter",
-      "for": 1,
-      "against": 4
-     },
-     {
-      "player": "Saller Mika",
-      "opponent": "Frangen Olli",
-      "for": 0,
-      "against": 4
-     },
-     {
-      "player": "Jokinen Hannu",
-      "opponent": "Sipilä Visa",
-      "for": 4,
-      "against": 1
-     }
-    ],
-    "for": 2,
-    "against": 2,
-    "frames_for": 9,
-    "frames_against": 12
-   },
-   {
-    "date": "2026-11-03",
-    "season": "2026-2027",
-    "division": "3. divisioona",
-    "team": "Mestarin Pool",
-    "opponent": "Pub Kivitasku 3",
-    "home": false,
-    "played": true,
-    "walkover": false,
-    "games": [
-     {
-      "player": "Jonninen Elias",
-      "opponent": "Mohammed Mustafa",
-      "for": 0,
-      "against": 4
-     },
-     {
-      "player": "Siven Jesse",
-      "opponent": "Rasulzade Hajar",
-      "for": 3,
-      "against": 4
-     },
-     {
-      "player": "Helminen Jussi",
-      "opponent": "Al-Najjar Ali",
-      "for": 0,
-      "against": 4
-     },
-     {
-      "player": "Jokinen Hannu",
-      "opponent": "Jasim Mohammad",
-      "for": 4,
-      "against": 2
-     }
-    ],
-    "for": 1,
-    "against": 3,
-    "frames_for": 7,
-    "frames_against": 14
    },
    {
     "date": "2026-11-10",
     "season": "2026-2027",
     "division": "3. divisioona",
-    "team": "Mestarin Pool",
-    "opponent": "Mestarin Ysi",
-    "home": true,
-    "played": true,
-    "walkover": false,
-    "games": [
-     {
-      "player": "Sairanen Janette",
-      "opponent": "Jokela Marko",
-      "for": 4,
-      "against": 2
-     },
-     {
-      "player": "Siven Jesse",
-      "opponent": "Jaakkola Eko",
-      "for": 0,
-      "against": 4
-     },
-     {
-      "player": "Ylönen Juha",
-      "opponent": "Saari Jari",
-      "for": 4,
-      "against": 1
-     },
-     {
-      "player": "Jokinen Hannu",
-      "opponent": "Tiikkaja Tomi",
-      "for": 4,
-      "against": 2
-     }
-    ],
-    "for": 3,
-    "against": 1,
-    "frames_for": 12,
-    "frames_against": 9
-   },
-   {
-    "date": "2026-11-17",
-    "season": "2026-2027",
-    "division": "3. divisioona",
-    "team": "Mestarin Pool",
-    "opponent": "Pub Kivitasku 1",
+    "team": "Mestarin Ysi",
+    "opponent": "Mestarin Pool",
     "home": false,
     "played": true,
     "walkover": false,
     "games": [
      {
-      "player": "Saller Mika",
-      "opponent": "Kukkonen Jere",
-      "for": 3,
+      "player": "Jokela Marko",
+      "opponent": "Sairanen Janette",
+      "for": 2,
       "against": 4
      },
      {
-      "player": "Sairanen Janette",
-      "opponent": "Raittinen Joona",
+      "player": "Jaakkola Eko",
+      "opponent": "Siven Jesse",
       "for": 4,
-      "against": 3
+      "against": 0
      },
      {
-      "player": "Jonninen Elias",
-      "opponent": "Laine Werneri",
+      "player": "Saari Jari",
+      "opponent": "Ylönen Juha",
       "for": 1,
       "against": 4
      },
      {
-      "player": "Jokinen Hannu",
+      "player": "Tiikkaja Tomi",
+      "opponent": "Jokinen Hannu",
+      "for": 2,
+      "against": 4
+     }
+    ],
+    "for": 1,
+    "against": 3,
+    "frames_for": 9,
+    "frames_against": 12
+   },
+   {
+    "date": "2026-11-19",
+    "season": "2026-2027",
+    "division": "3. divisioona",
+    "team": "Mestarin Ysi",
+    "opponent": "Pub Kivitasku 3",
+    "home": true,
+    "played": true,
+    "walkover": false,
+    "games": [
+     {
+      "player": "Kannisto Jyrki",
+      "opponent": "Rasulzade Hajar",
+      "for": 2,
+      "against": 4
+     },
+     {
+      "player": "Riihimäki Toni",
+      "opponent": "Jasim Mohammad",
+      "for": 0,
+      "against": 4
+     },
+     {
+      "player": "Jokela Marko",
+      "opponent": "Mohammed Mustafa",
+      "for": 1,
+      "against": 4
+     },
+     {
+      "player": "Vesikko Iivo",
+      "opponent": "Al-Najjar Ali",
+      "for": 0,
+      "against": 4
+     }
+    ],
+    "for": 0,
+    "against": 4,
+    "frames_for": 3,
+    "frames_against": 16
+   },
+   {
+    "date": "2026-11-24",
+    "season": "2026-2027",
+    "division": "3. divisioona",
+    "team": "Mestarin Ysi",
+    "opponent": "Pub Kivitasku 1",
+    "home": true,
+    "played": true,
+    "walkover": false,
+    "games": [
+     {
+      "player": "Jaakkola Eko",
       "opponent": "Vuorio Juuso",
+      "for": 4,
+      "against": 2
+     },
+     {
+      "player": "Kannisto Jyrki",
+      "opponent": "Laine Viljami",
+      "for": 1,
+      "against": 4
+     },
+     {
+      "player": "Saari Jari",
+      "opponent": "Kukkonen Jere",
+      "for": 1,
+      "against": 4
+     },
+     {
+      "player": "Tiikkaja Tomi",
+      "opponent": "Laine Werneri",
       "for": 4,
       "against": 1
      }
     ],
     "for": 2,
     "against": 2,
-    "frames_for": 12,
-    "frames_against": 12
+    "frames_for": 10,
+    "frames_against": 11
    },
    {
-    "date": "2026-11-26",
+    "date": "2026-12-01",
     "season": "2026-2027",
     "division": "3. divisioona",
-    "team": "Mestarin Pool",
+    "team": "Mestarin Ysi",
     "opponent": "Vastavirta Pool",
     "home": false,
     "played": true,
     "walkover": false,
     "games": [
      {
-      "player": "Siven Jesse",
-      "opponent": "Rosenberg Rudolf",
+      "player": "Jaakkola Eko",
+      "opponent": "Rinne Roni",
       "for": 4,
-      "against": 1
+      "against": 2
      },
      {
-      "player": "Javanshir Gyntai",
+      "player": "Riihimäki Toni",
       "opponent": "Ilvonen Tuomas",
       "for": 4,
-      "against": 3
+      "against": 2
      },
      {
-      "player": "Saller Mika",
-      "opponent": "Rinne Roni",
-      "for": 2,
+      "player": "Jokela Marko",
+      "opponent": "Holopainen Niko",
+      "for": 3,
       "against": 4
      },
      {
-      "player": "Jokinen Hannu",
+      "player": "Kannisto Jyrki",
       "opponent": "Sihvola Tuukka",
-      "for": 2,
+      "for": 1,
       "against": 4
      }
     ],
@@ -1482,206 +1522,182 @@
     "frames_against": 12
    },
    {
-    "date": "2026-12-01",
+    "date": "2026-12-10",
     "season": "2026-2027",
     "division": "3. divisioona",
-    "team": "Mestarin Pool",
+    "team": "Mestarin Ysi",
     "opponent": "Pool Room Poolers",
     "home": true,
     "played": true,
     "walkover": false,
     "games": [
      {
-      "player": "Ylönen Juha",
-      "opponent": "Kylmänen Seppo",
-      "for": 4,
-      "against": 1
-     },
-     {
-      "player": "Javanshir Gyntai",
+      "player": "Tiikkaja Tomi",
       "opponent": "Salonen Mika",
       "for": 1,
       "against": 4
      },
      {
-      "player": "Jokinen Hannu",
-      "opponent": "Aarikka Kai",
-      "for": 1,
+      "player": "Kannisto Jyrki",
+      "opponent": "Kyllönen Miikka",
+      "for": 2,
       "against": 4
      },
      {
-      "player": "Saller Mika",
+      "player": "Jaakkola Eko",
       "opponent": "Sallinen Markku",
+      "for": 4,
+      "against": 3
+     },
+     {
+      "player": "Jokela Marko",
+      "opponent": "Kylmänen Seppo",
       "for": 3,
       "against": 4
      }
     ],
     "for": 1,
     "against": 3,
-    "frames_for": 9,
-    "frames_against": 13
+    "frames_for": 10,
+    "frames_against": 15
    },
    {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "season": "2026-2027",
     "division": "3. divisioona",
-    "team": "Mestarin Pool",
+    "team": "Mestarin Ysi",
     "opponent": "Tampereen A-Kilta",
     "home": false,
     "played": true,
     "walkover": false,
     "games": [
      {
-      "player": "Saller Mika",
-      "opponent": "Väisänen Jari",
-      "for": 2,
-      "against": 4
-     },
-     {
-      "player": "Siven Jesse",
-      "opponent": "Mustasilta Timo",
-      "for": 2,
-      "against": 4
-     },
-     {
-      "player": "Jokinen Hannu",
-      "opponent": "Sartolahti Jari",
-      "for": 2,
-      "against": 4
-     },
-     {
-      "player": "Tuohisto Jani",
+      "player": "Jokela Marko",
       "opponent": "Kärkkäinen Tommi",
+      "for": 4,
+      "against": 2
+     },
+     {
+      "player": "Tiikkaja Tomi",
+      "opponent": "Väisänen Jari",
+      "for": 4,
+      "against": 3
+     },
+     {
+      "player": "Riihimäki Toni",
+      "opponent": "Järvinen Pauli",
+      "for": 2,
+      "against": 4
+     },
+     {
+      "player": "Kannisto Jyrki",
+      "opponent": "Mustasilta Timo",
+      "for": 0,
+      "against": 4
+     }
+    ],
+    "for": 2,
+    "against": 2,
+    "frames_for": 10,
+    "frames_against": 13
+   },
+   {
+    "date": "2026-12-22",
+    "season": "2026-2027",
+    "division": "3. divisioona",
+    "team": "Mestarin Ysi",
+    "opponent": "Nekapool 2",
+    "home": false,
+    "played": true,
+    "walkover": false,
+    "games": [
+     {
+      "player": "Kannisto Jyrki",
+      "opponent": "Karppanen Toni",
+      "for": 1,
+      "against": 4
+     },
+     {
+      "player": "Tiikkaja Tomi",
+      "opponent": "Eskola Arto",
+      "for": 0,
+      "against": 4
+     },
+     {
+      "player": "Jokela Marko",
+      "opponent": "Räisänen Sami",
+      "for": 3,
+      "against": 4
+     },
+     {
+      "player": "Jaakkola Eko",
+      "opponent": "Berglund John",
       "for": 4,
       "against": 1
      }
     ],
     "for": 1,
     "against": 3,
-    "frames_for": 10,
+    "frames_for": 8,
     "frames_against": 13
-   },
-   {
-    "date": "2026-12-15",
-    "season": "2026-2027",
-    "division": "3. divisioona",
-    "team": "Mestarin Pool",
-    "opponent": "Nekapool 2",
-    "home": true,
-    "played": true,
-    "walkover": false,
-    "games": [
-     {
-      "player": "Saller Mika",
-      "opponent": "Eskola Arto",
-      "for": 0,
-      "against": 4
-     },
-     {
-      "player": "Javanshir Gyntai",
-      "opponent": "Berglund John",
-      "for": 2,
-      "against": 4
-     },
-     {
-      "player": "Jokinen Hannu",
-      "opponent": "Räisänen Sami",
-      "for": 1,
-      "against": 4
-     },
-     {
-      "player": "Siven Jesse",
-      "opponent": "Karppanen Toni",
-      "for": 1,
-      "against": 4
-     }
-    ],
-    "for": 0,
-    "against": 4,
-    "frames_for": 4,
-    "frames_against": 16
    }
   ],
   "opp_roster": [
    {
-    "player": "Jokinen Hannu",
-    "o": 11,
-    "v": 6,
-    "h": 5,
-    "ef": 31,
+    "player": "Jaakkola Eko",
+    "o": 9,
+    "v": 5,
+    "h": 4,
+    "ef": 26,
+    "ea": 24
+   },
+   {
+    "player": "Tiikkaja Tomi",
+    "o": 9,
+    "v": 5,
+    "h": 4,
+    "ef": 25,
     "ea": 29
    },
    {
-    "player": "Javanshir Gyntai",
-    "o": 6,
-    "v": 3,
-    "h": 3,
-    "ef": 17,
-    "ea": 21
-   },
-   {
-    "player": "Ylönen Juha",
-    "o": 2,
-    "v": 2,
-    "h": 0,
-    "ef": 8,
-    "ea": 2
-   },
-   {
-    "player": "Sairanen Janette",
-    "o": 3,
-    "v": 2,
-    "h": 1,
-    "ef": 8,
-    "ea": 9
-   },
-   {
-    "player": "Siven Jesse",
+    "player": "Saari Jari",
     "o": 6,
     "v": 2,
     "h": 4,
+    "ef": 13,
+    "ea": 21
+   },
+   {
+    "player": "Jokela Marko",
+    "o": 10,
+    "v": 2,
+    "h": 8,
+    "ef": 26,
+    "ea": 36
+   },
+   {
+    "player": "Riihimäki Toni",
+    "o": 7,
+    "v": 1,
+    "h": 6,
+    "ef": 17,
+    "ea": 26
+   },
+   {
+    "player": "Kannisto Jyrki",
+    "o": 9,
+    "v": 1,
+    "h": 8,
     "ef": 14,
-    "ea": 17
+    "ea": 34
    },
    {
-    "player": "Helminen Jussi",
-    "o": 3,
-    "v": 1,
-    "h": 2,
-    "ef": 7,
-    "ea": 10
-   },
-   {
-    "player": "Tuohisto Jani",
-    "o": 3,
-    "v": 1,
-    "h": 2,
-    "ef": 6,
-    "ea": 9
-   },
-   {
-    "player": "Palmi Ville",
-    "o": 2,
-    "v": 0,
-    "h": 2,
-    "ef": 2,
-    "ea": 8
-   },
-   {
-    "player": "Jonninen Elias",
+    "player": "Vesikko Iivo",
     "o": 2,
     "v": 0,
     "h": 2,
     "ef": 1,
     "ea": 8
-   },
-   {
-    "player": "Saller Mika",
-    "o": 10,
-    "v": 0,
-    "h": 10,
-    "ef": 19,
-    "ea": 40
    }
   ]
  }

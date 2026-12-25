@@ -25145,9 +25145,38 @@
      "team": "PP Pahat",
      "opponent": "Mestarin Pool",
      "home": true,
-     "played": false,
+     "played": true,
      "walkover": false,
-     "games": []
+     "games": [
+      {
+       "player": "Isokorpi Terhi",
+       "opponent": "Saller Mika",
+       "for": 2,
+       "against": 4
+      },
+      {
+       "player": "Hietanen Eveliina",
+       "opponent": "Siven Jesse",
+       "for": 0,
+       "against": 4
+      },
+      {
+       "player": "Pitkäranta Mika",
+       "opponent": "Jokinen Hannu",
+       "for": 3,
+       "against": 4
+      },
+      {
+       "player": "Laaksonen Juho",
+       "opponent": "Tuohisto Jani",
+       "for": 3,
+       "against": 4
+      }
+     ],
+     "for": 0,
+     "against": 4,
+     "frames_for": 8,
+     "frames_against": 16
     },
     {
      "date": "2026-12-30",
@@ -25249,11 +25278,11 @@
     },
     {
      "player": "Pitkäranta Mika",
-     "o": 6,
+     "o": 7,
      "v": 5,
-     "h": 1,
-     "ef": 23,
-     "ea": 11
+     "h": 2,
+     "ef": 26,
+     "ea": 15
     },
     {
      "player": "Alaoja Minttu",
@@ -25272,22 +25301,6 @@
      "ea": 10
     },
     {
-     "player": "Isokorpi Terhi",
-     "o": 7,
-     "v": 1,
-     "h": 6,
-     "ef": 13,
-     "ea": 27
-    },
-    {
-     "player": "Hietanen Eveliina",
-     "o": 7,
-     "v": 1,
-     "h": 6,
-     "ef": 11,
-     "ea": 27
-    },
-    {
      "player": "Rantala Sabriina",
      "o": 8,
      "v": 1,
@@ -25296,12 +25309,28 @@
      "ea": 31
     },
     {
+     "player": "Isokorpi Terhi",
+     "o": 8,
+     "v": 1,
+     "h": 7,
+     "ef": 15,
+     "ea": 31
+    },
+    {
+     "player": "Hietanen Eveliina",
+     "o": 8,
+     "v": 1,
+     "h": 7,
+     "ef": 11,
+     "ea": 31
+    },
+    {
      "player": "Laaksonen Juho",
-     "o": 4,
+     "o": 5,
      "v": 0,
-     "h": 4,
-     "ef": 3,
-     "ea": 16
+     "h": 5,
+     "ef": 6,
+     "ea": 20
     }
    ]
   }
