@@ -25185,9 +25185,38 @@
      "team": "PP Pahat",
      "opponent": "Mestarin Ysi",
      "home": false,
-     "played": false,
+     "played": true,
      "walkover": false,
-     "games": []
+     "games": [
+      {
+       "player": "Isokorpi Terhi",
+       "opponent": "Riihimäki Toni",
+       "for": 4,
+       "against": 2
+      },
+      {
+       "player": "Nukari Jarno",
+       "opponent": "Saari Jari",
+       "for": 4,
+       "against": 2
+      },
+      {
+       "player": "Rautiainen Saga",
+       "opponent": "Tiikkaja Tomi",
+       "for": 4,
+       "against": 1
+      },
+      {
+       "player": "Härkin Niina",
+       "opponent": "Jaakkola Eko",
+       "for": 1,
+       "against": 4
+      }
+     ],
+     "for": 3,
+     "against": 1,
+     "frames_for": 13,
+     "frames_against": 9
     },
     {
      "date": "2027-01-05",
@@ -25294,11 +25323,27 @@
     },
     {
      "player": "Rautiainen Saga",
-     "o": 4,
-     "v": 2,
+     "o": 5,
+     "v": 3,
      "h": 2,
-     "ef": 13,
-     "ea": 10
+     "ef": 17,
+     "ea": 11
+    },
+    {
+     "player": "Isokorpi Terhi",
+     "o": 9,
+     "v": 2,
+     "h": 7,
+     "ef": 19,
+     "ea": 33
+    },
+    {
+     "player": "Nukari Jarno",
+     "o": 1,
+     "v": 1,
+     "h": 0,
+     "ef": 4,
+     "ea": 2
     },
     {
      "player": "Rantala Sabriina",
@@ -25309,20 +25354,20 @@
      "ea": 31
     },
     {
-     "player": "Isokorpi Terhi",
-     "o": 8,
-     "v": 1,
-     "h": 7,
-     "ef": 15,
-     "ea": 31
-    },
-    {
      "player": "Hietanen Eveliina",
      "o": 8,
      "v": 1,
      "h": 7,
      "ef": 11,
      "ea": 31
+    },
+    {
+     "player": "Härkin Niina",
+     "o": 1,
+     "v": 0,
+     "h": 1,
+     "ef": 1,
+     "ea": 4
     },
     {
      "player": "Laaksonen Juho",
